@@ -1,0 +1,168 @@
+{
+  "hullName": "DengHuo",
+  "hullId": "HSI_DengHuo",
+  "hullSize": "DESTROYER",
+  "spriteName": "graphics/ships/HSI_DengHuo.png",
+  "style": "HSI_TECH",
+  "height": 204,
+  "width": 152,
+  "center": [76, 102],
+  "collisionRadius": 140.5,
+  "shieldCenter": [0, 0],
+  "shieldRadius": 129.5,
+  "viewOffset": 0,
+  "builtInMods": [
+    "HSI_Halo",
+    "advancedcore",
+    "civgrade",
+  ],
+  "builtInWings": [
+    "terminator_wing"
+  ],
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 163,
+      "angle": 68.5,
+      "locations": [5, 33.5]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 163,
+      "angle": -68.5,
+      "locations": [5, -33.5]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 187,
+      "angle": -178.5,
+      "locations": [-72, 36]
+    },
+    {
+      "id": "WS0004",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 187,
+      "angle": 178.5,
+      "locations": [-72, -36]
+    },
+    {
+      "id": "LB 1",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        65, 6.5,
+        60.5, 8.5
+      ]
+    },
+    {
+      "id": "LB 2",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY",
+      "mount": "HIDDEN",
+      "arc": 360,
+      "angle": 0,
+      "locations": [
+        65.5, -5.5,
+        61, -8.5
+      ]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-68, 10],
+      "length": 41,
+      "width": 7,
+      "angle": 180,
+      "contrailSize": 7,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-68, -10],
+      "length": 41,
+      "width": 7,
+      "angle": -180,
+      "contrailSize": 7,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-54.5, 69],
+      "length": 35.294338,
+      "width": 9.70763,
+      "angle": 180,
+      "contrailSize": 9.70763,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-54.5, -69],
+      "length": 35.294338,
+      "width": 9.70763,
+      "angle": -180,
+      "contrailSize": 9.70763,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-71.5, -0.5],
+      "length": 57,
+      "width": 18,
+      "angle": -180,
+      "contrailSize": 18,
+      "style": "HSI_TECH"
+    }
+  ],
+  "bounds": [
+    -87.5, -27.5,
+    -81, -43,
+    -74.5, -45,
+    -66.5, -61,
+    -57, -63,
+    -53, -70.5,
+    -40.5, -71,
+    -42, -63,
+    -33, -63,
+    -28, -54,
+    -20.5, -39,
+    14, -40,
+    22.5, -30,
+    33, -27,
+    40, -20.5,
+    84.5, -18,
+    97.5, -11,
+    97.5, 11,
+    84.5, 18,
+    40, 20.5,
+    33, 27,
+    22.5, 30,
+    14, 40,
+    -20.5, 39,
+    -28, 54,
+    -33, 63,
+    -42, 63,
+    -40.5, 71,
+    -53, 70.5,
+    -57, 63,
+    -66.5, 61,
+    -74.5, 45,
+    -81, 43,
+    -87.5, 27.5,
+    -97.5, 20,
+    -63.5, 17,
+    -68.5, 9,
+    -68.5, -9,
+    -63.5, -17,
+    -97.5, -20
+  ]
+}

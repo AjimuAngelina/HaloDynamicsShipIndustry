@@ -1,0 +1,155 @@
+{
+  "hullName": "Sunder(HSI)",
+  "hullId": "HSI_Sunder",
+  "hullSize": "DESTROYER",
+  "spriteName": "graphics/ships/HSI_sunder.png",
+  "style": "HSI_TECH",
+  "height": 158,
+  "width": 152,
+  "center": [76, 74],
+  "collisionRadius": 104.5,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 101.5,
+  "viewOffset": 0,
+  "builtInMods": [
+    "HSI_Halo"
+  ],
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "LARGE",
+      "type": "ENERGY",
+      "mount": "HARDPOINT",
+      "arc": 0,
+      "angle": 0,
+      "locations": [37, -0]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "HARDPOINT",
+      "arc": 10,
+      "angle": 0,
+      "locations": [32.5, 30]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "HARDPOINT",
+      "arc": 10,
+      "angle": 0,
+      "locations": [32.5, -30]
+    },
+    {
+      "id": "WS0004",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HARDPOINT",
+      "arc": 10,
+      "angle": 0,
+      "locations": [29, 48]
+    },
+    {
+      "id": "WS0005",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HARDPOINT",
+      "arc": 10,
+      "angle": 0,
+      "locations": [29, -48]
+    },
+    {
+      "id": "WS0006",
+      "size": "SMALL",
+      "type": "HYBRID",
+      "mount": "TURRET",
+      "arc": 122,
+      "angle": 37,
+      "locations": [10.5, 18]
+    },
+    {
+      "id": "WS0007",
+      "size": "SMALL",
+      "type": "HYBRID",
+      "mount": "TURRET",
+      "arc": 122,
+      "angle": -37,
+      "locations": [10.5, -18]
+    },
+    {
+      "id": "WS0008",
+      "size": "SMALL",
+      "type": "HYBRID",
+      "mount": "TURRET",
+      "arc": 122,
+      "angle": 180,
+      "locations": [-49.5, -0.5]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-67.5, 23],
+      "length": 17,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 12,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-68, -24.5],
+      "length": 17,
+      "width": 14,
+      "angle": -180,
+      "contrailSize": 14,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-73, -0],
+      "length": 27.5,
+      "width": 27,
+      "angle": -180,
+      "contrailSize": 27,
+      "style": "HSI_TECH"
+    }
+  ],
+  "bounds": [
+    50.5, -7.5,
+    82, -8,
+    83, -11.5,
+    38, -24.5,
+    38, -34,
+    22, -37.5,
+    22.5, -43,
+    32.5, -44.5,
+    33, -48.5,
+    26.5, -54.5,
+    15, -54,
+    24.5, -72,
+    14, -76,
+    -66.5, -27.5,
+    -67.5, -20.5,
+    -62, -13,
+    -68.5, -12.5,
+    -73.5, -7.5,
+    -73.5, 7.5,
+    -68.5, 12.5,
+    -62, 13,
+    -67.5, 20.5,
+    -66.5, 27.5,
+    14, 76,
+    24.5, 72,
+    15, 54,
+    26.5, 54.5,
+    33, 48.5,
+    32.5, 44.5,
+    22.5, 43,
+    22, 37.5,
+    38, 34,
+    38, 24.5,
+    83, 11.5,
+    82, 8,
+    50.5, 7.5
+  ]
+}

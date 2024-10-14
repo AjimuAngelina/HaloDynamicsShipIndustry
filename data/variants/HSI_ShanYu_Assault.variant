@@ -1,0 +1,58 @@
+{
+    "displayName": "Assault",
+    "fluxCapacitors": 25,
+    "fluxVents": 46,
+    "goalVariant": true,
+    "hullId": "HSI_ShanYu",
+    "hullMods": [
+        "targetingunit",
+        "HSI_EnhancedShield"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_ShanYu_Assault",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "HWI_MassDriverM",
+                "WS0002": "HWI_MassDriverM",
+                "WS0003": "HWI_MassDriverM",
+                "WS0005": "HWI_TurbocannonM",
+                "WS0006": "HWI_TurbocannonM",
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0007": "HWI_Duality",
+                "WS0008": "HWI_Duality"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0011": "HWI_Fireworks_S",
+                "WS0012": "HWI_Fireworks_S",
+                "WS0013": "HWI_Fireworks_S",
+                "WS0014": "HWI_Fireworks_S",
+                "WS0015": "HWI_Fireworks_S",
+                "WS0016": "HWI_Fireworks_S"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS0009": "HWI_TurbocannonSPD"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS0010": "HWI_TurbocannonSPD"}
+        }
+    ],
+    "wings": ["HSI_Mayfly_Wing"]
+}

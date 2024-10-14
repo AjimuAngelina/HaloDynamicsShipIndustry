@@ -1,0 +1,16 @@
+{
+    "displayName": "Aribiter",
+    "fluxCapacitors": 0,
+    "fluxVents": 10,
+    "goalVariant": true,
+    "hullId": "HSI_Comet",
+    "hullMods": ["HSI_HardenShield"],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_Comet_Aribiter",
+    "weaponGroups": [{
+        "autofire": true,
+        "mode": "LINKED",
+        "weapons": {"WS0001": "HWI_FocusLance"}
+    }]
+}

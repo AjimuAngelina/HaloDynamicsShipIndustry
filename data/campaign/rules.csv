@@ -1,0 +1,231 @@
+id,trigger,conditions,script,text,options,notes
+#RULESET_NAME HSI,,,,,,
+,,,,,,
+# greetings,,,,,,
+greetingHSIFriendly,OpenCommLink,"$faction.id == HSI
+$faction.friendlyToPlayer","$menuState = fleetConvMain 0
+FireAll PopulateOptions",""" $personRank 向你致意，朋友。"" 
+OR
+"" 没想到能在这里遇见你，朋友。""",,
+greetingHSIHostileWeaker,OpenCommLink,"$faction.id == HSI
+$faction.hostileToPlayer
+$relativeStrength < 0",$ignorePlayerCommRequests = true 1,"""与光环动力继续敌对的下场不会太好，希望你考虑清楚了，舰长。"" $personRank 切断了通讯链接，舰队似乎打算脱离接触。
+OR
+""我以光环动力的名义要求你停止敌对行为，舰长。"" 你注意到$heOrShe的舰队正在做出撤退机动。",cutCommLink:切断通讯,
+greetingHSIHostileWeakerDefiant,OpenCommLink,"$faction.id == HSI
+$faction.hostileToPlayer
+$relativeStrength < 0
+$weakerThanPlayerButHolding",$ignorePlayerCommRequests = true 1,"""支援舰队已经在路上了，现在，我们将拖住你——以一切代价。"" $personRank 切断了通讯链接。武器开始充能。
+OR
+""我们不会动摇。""$personRank 切断了通讯链接。你侦测到对方进入了战斗状态。",cutCommLink:切断通讯,
+greetingHSIHostileStronger,OpenCommLink,"$faction.id == HSI
+$faction.hostileToPlayer
+$relativeStrength >= 0",$ignorePlayerCommRequests = true 1,"""我们将粉碎一切与理事会敌对的实体。""
+OR
+""理事会已授权使用致命武力。请立即投降。""",cutCommLink:切断通讯,
+greetingHSINeutral,OpenCommLink,"$faction.id == HSI
+$faction.neutralToPlayer","$menuState = fleetConvMain 0
+FireAll PopulateOptions","""你好，旅人。如果没有什么事的话，我还有其他任务。""
+",,
+relLevelNeutralHSI,RelationshipLevelDesc,"$faction.rel == NEUTRAL
+$faction.id == HSI",,光环动力并不觉得你有什么东西值得他们费心。,,
+relLevelFavorableHSI,RelationshipLevelDesc,"$faction.rel == FAVORABLE
+$faction.id == HSI",,舰船工业和武器工业向你提供一些常规设计。,,
+relLevelWelcomingHSI,RelationshipLevelDesc,"$faction.rel == WELCOMING
+$faction.id == HSI",,你的名字出现在理事会的报告上，舰船工业和武器工业向你出售部分轻度限制级的军火。,,
+relLevelFriendlyHSI,RelationshipLevelDesc,"$faction.rel == FRIENDLY
+$faction.id == HSI",,理事会授予你临时雇员身份，你享受大部分光环动力雇员的待遇。,,
+relLevelCooperativeHSI,RelationshipLevelDesc,"$faction.rel == COOPERATIVE
+$faction.id == HSI",,你拥有在提前预约的情况下和理事长会面的权利。这意味着理事会接纳了你——在英仙座。,,
+relLevelSuspiciousHSI,RelationshipLevelDesc,"$faction.rel == SUSPICIOUS
+$faction.id == HSI",,一个稍有摩擦的雇佣兵，不足以让光环动力做出什么反应。,,
+relLevelInhospitableHSI,RelationshipLevelDesc,"$faction.rel == INHOSPITABLE
+$faction.id == HSI",,舰船工业和武器工业拒绝与你交易。,,
+relLevelHostileHSI,RelationshipLevelDesc,"$faction.rel == HOSTILE
+$faction.id == HSI",,理事会授权对你使用致命性武力。光环动力的领域会让你寸步难行。,,
+relLevelVengefulHSI,RelationshipLevelDesc,"$faction.rel == VENGEFUL
+$faction.id == HSI",,理事会授意战争部将你列入追捕名单。一支特殊舰队似乎也在搜寻你。,,
+flavorTextMarketHSINormal,TradePanelFlavorText,"$global.tradePanelMode == MARKET
+$faction.id == HSI
+$market.id != HSI_SpaceBridge_Market","AddText ""随处可见的休闲设施，不明的能量网络和奢华的内饰把此地装饰得像一座度假圣地，但其中行色匆匆的星舰学员和舰长打破了这种伪装。"" marketFlavorTextColor
+AddText ""全副武装的警卫比对了你的身份证明，随后将你带到了市场大厅。"" marketFlavorTextColor",,,
+flavorTextMarketHSISpaceBridge,TradePanelFlavorText,"$global.tradePanelMode == MARKET
+$faction.id == HSI
+$market.id == HSI_SpaceBridge_Market","AddText ""这座设施上几乎只有科学家和警卫。偶尔也有一些期望能找到优秀合作者的人物到访。"" marketFlavorTextColor
+",,,
+convCommissionerGreetingRefuse,PickGreeting,"!$contact_printedFirstReturnGreeting
+HSIPersonIdentityCheck PersonIsTheCommissioner
+!$global.HSITC0Finished
+$isPerson","$contact_printedFirstReturnGreeting = true 0
+ShowDefaultVisual",理事长并不是那么好预约的，秘书委婉地拒绝了你的请求。,cutCommLink:离开,
+convCommissionerGreetingAccept,PickGreeting,"!$contact_printedFirstReturnGreeting
+HSIPersonIdentityCheck PersonIsTheCommissioner
+$global.HSITC0Finished
+$isPerson","$contact_printedFirstReturnGreeting = true 0
+ShowPersonVisual
+FireAll PopulateOptions","""贵安， $playerName 阁下。""",,
+barDesc_HSI,BarPrintDesc,$faction.id == HSI,ShowImageVisual space_bar,不明的能量网络在酒吧的墙壁上编织出各种图形，显然这些只是装饰用途。空气清新剂压制了各种奇怪的气味，酒座设计得低调而奢侈，其中既有看起来是高管的人物，也有压低嗓门的太空人和军官。,,
+,,,,,,
+#END greetings,,,,,,
+,,,,,,
+#StellaArena,,,,,,
+HSISA_First,PopulateOptions,"$faction.id == HSI
+$market.id == HSI_SpaceBridge_Market
+$global.HSITC0Finished
+!$global.HSISA_FCFinished
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner",,,"HSISA_FC:拜访""某人""",
+HSISA_FC0,DialogOptionSelected,$option == HSISA_FC,ShowPersonVisual,"""好久不见，$playerName 阁下。""",HSISA_FC1:这就是你说的竞技场？,
+HSISA_FC1,DialogOptionSelected,$option == HSISA_FC1,,"""如你所见，这里都我是从各处收集来的藏品——的投影。我希望你能通过战斗分析出它们的弱点。""","HSISA_FC2:你不会让我打白工的吧？
+HSISA_FC3:有点意思.",
+HSISA_FC2,DialogOptionSelected,$option == HSISA_FC2,,"""每当你打败了一支舰队都会有奖励的。有些特别的目标会有更特别的奖励。""",HSISA_FC3:有点意思.,
+HSISA_FC3,DialogOptionSelected,$option == HSISA_FC3,"$global.HSISA_FCFinished = true
+$global.HSISACredits = 1000
+$global.HSISALevel = 1","""那不如现在开始?""",HSISA_Join:访问群星竞技场,
+HSISA_Greetings,PopulateOptions,"$faction.id == HSI
+$market.id == HSI_SpaceBridge_Market
+$global.HSISA_FCFinished
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner
+",,,HSISA_Join:访问群星竞技场,
+HSISA_Main,DialogOptionSelected,$option == HSISA_Join,FireAll HSISAOptions,,,
+HSISA_Shop,HSISAOptions,,,,2:HSISA_ShopOpen:访问竞技场商店(你现在具有$global.HSISACredits点数),
+HSISA_Battle,HSISAOptions,,,,1:HSISA_BattleOpen:进行挑战($global.HSISALevel层),
+HSISA_Leave,HSISAOptions,,,,3:HSISA_LeaveOpen:离开竞技场,
+HSISA_ShopPage,DialogOptionSelected,$option == HSISA_ShopOpen,HSISAShop,"""看看你的奖励。""",,
+HSISA_BattlePage,DialogOptionSelected,$option == HSISA_BattleOpen,HSISABattle,,,
+HSISA_LeavePage,DialogOptionSelected,$option == HSISA_LeaveOpen,FireAll PopulateOptions,你想起还有其他事要做，离开了竞技场。,,
+,,,,,,
+#HPSID,,,,,,
+HSI_startTurnIn,PopulateOptions,"$isPerson
+HSIPersonIdentityCheck PersonIsHPSIDOperator
+$faction.id == HSI",,"""您好。安全部对外干员，有什么事?""","10:HSI_aiCores_startTurnIn:""我有一些ai核心...""
+11:HSI_specialShip_startTurnIn:""我有一些罕见的舰船...""
+13:HSI_surveyData_startTurnIn:""我有一些勘探数据...""",
+HSI_aiCores_disableTurnInOption,DisableTurnInCoresOptionIfNeeded,"$isPerson
+AICores personCanAcceptCores
+$faction.id == HSI score:1000","SetTooltip aiCores_startTurnIn ""你应该去找能接收这些东西的人。按照规定，这些物品不该由我处理。""
+SetEnabled aiCores_startTurnIn false",,,
+HSI_aiCores_turnInOptionSel,DialogOptionSelected,"$option == HSI_aiCores_startTurnIn
+$faction.id == HSI",FireAll HSICoresTurnInOptions,"""你找对人了。我们很乐意回收这些危险物品。""",,
+HSI_aiCores_playerHasOption,HSICoresTurnInOptions,,,AI核心据按照等级折算为5/10/20/40进度点数，同时也会影响关系。,0:HSI_aiCores_selectCores:选择提交的ai核心,
+HSI_aiCores_neverMindOption,HSICoresTurnInOptions,,,,"100:aiCores_neverMind:""我其实没有ai核心.""",
+HSI_aiCores_turnInOptionSelected,DialogOptionSelected,$option == HSI_aiCores_selectCores,HPSIDTurnIn AI_CORE selectCores,,,
+HSI_aiCores_turnInResponse,HSIAICoresTurnedIn,,FireAll PopulateOptions,"干员 $personLastName 不动声色地收下了你提交的东西。""做的很好，我会向上级报告你的贡献。""",,
+HSI_ships_turnInOptionSelected,DialogOptionSelected,$option == HSI_specialShip_startTurnIn,,"""这些舰船会根据舰船等级折算为15/30/45/60进度点数，并以原价购入，立刻到账。""","HSI_specialShip_startTurnInContinue:继续.
+HSI_specialShip_startTurnInBreak:换个话题.",
+HSI_ships_turnInOptionSelectedContinue,DialogOptionSelected,$option == HSI_specialShip_startTurnInContinue,HPSIDTurnIn SPECIAL_SHIP selectRareship,,,
+HSI_ships_turnInOptionSelectedBreak,DialogOptionSelected,$option == HSI_specialShip_startTurnInBreak,FireAll PopulateOptions,,,
+HSI_ships_turnInResponse,HSITurnedInRareShip,,FireAll PopulateOptions,"干员 $personLastName 打量了一下Tripad上的舰船状态。""做的很好。我们不会让你后悔的。""",,
+HSI_surveydata_turnInOptionSelectedContinue,DialogOptionSelected,$option == HSI_surveyData_startTurnInContinue,HPSIDTurnIn SURVEY_DATA selectSurveyData,,,
+HSI_surveydata_turnInOptionSelectedBreak,DialogOptionSelected,$option == HSI_surveyData_startTurnInBreak,FireAll PopulateOptions,,,
+HSI_surveydata_turnInOptionSelected,DialogOptionSelected,$option == HSI_surveyData_startTurnIn,,勘探数据按照等级折算为2/4/7/11/15进度点数，同时也会影响关系。,"HSI_surveyData_startTurnInContinue:继续.
+HSI_surveyData_startTurnInBreak:换个话题.",
+HSI_surveydata_turnInResponse,HSISurveyDataTurnedIn,,FireAll PopulateOptions,"干员 $personLastName 敲打了几下Tripad。""做的很好。光环动力感谢你的勘探。""",,
+,,,,,,
+#HSI_TCEvent0,,,,,,
+HSI_TC0Start,AddBarEvents,"!$global.HSITC0Started
+!$global.HSITC0Finished
+!$market.isHidden
+RepIsAtWorst HSI COOPERATIVE","AddBarEvent HSI_TC0_BarEvent ""一位与酒吧显得格格不入的少女坐在角落里，不知为何，似乎没有人注意到她。"" ""拥挤的酒吧里，不知为何出现了一个突兀的冷清角落。"" 255，140，200，255",,,
+HSI_TC0Event1,DialogOptionSelected,$option == HSI_TC0_BarEvent,"AddText ""你的到来成功地让她从tripad上移开目光。\""贵安， $playerName 阁下。看起来您终于注意到我了?\"""" 255，140，200，255
+HSISetPerson TheCommissioner
+ShowPersonVisual
+$global.HSITC0Started = true",,"HSI_TC0_1_1:沉默
+HSI_TC0_1_2:""很难想象您这样耀眼的女士会被人忽视。""",
+HSI_TC0Event2_1,DialogOptionSelected,$option == HSI_TC0_1_1,"AddText ""\""请坐吧， $playerName 阁下，不必这么拘谨。\"""" 255，140，200，255",,HSI_TC0_2:坐下,
+HSI_TC0Event2_2,DialogOptionSelected,$option == HSI_TC0_1_2,"AddText ""\""我可没想到您会这么油嘴滑舌。\""你仿佛看见她笑了一下，又好像是错觉。\""请坐吧， $playerName 阁下，不必这么……我觉得您倒也称不上拘谨。\"""" 255，140，200，255",,HSI_TC0_2:坐下,
+HSI_TC0Event3,DialogOptionSelected,$option == HSI_TC0_2,"AddText ""她的邀请似乎有某种魔力，你顺势坐在她对面。她在tripad上点了几下。\""我找上您单纯只是因为好奇。开诚布公的说，您很有趣。\"""" 255，140，200，255",,"HSI_TC0_3_1:""我可不觉得自己有趣。""
+HSI_TC0_3_2:""嗯……我确实很有趣。""",
+HSI_TC0Event4_1,DialogOptionSelected,$option == HSI_TC0_3_2,"AddText ""\""那我大可以多夸夸您。不过，我还是想试一试您的能力。\""她推来一张晶片。\""这是一点见面礼。\""她顿了顿，把手边放着的一杯酒推给了你，\""我希望您的实力能和您的口才一样好。\"""" 255，140，200，255",,"HSI_TC0_4_1:接下晶片
+HSI_TC0_4_2:""我想我不是很感兴趣。""",
+HSI_TC0Event_2,DialogOptionSelected,$option == HSI_TC0_3_1,"AddText ""\""您要是愿意，我可以慢慢和您讲。不过，我还是想试一试您的能力。\""她推来一张晶片。\""这是一点见面礼。\""她把手边的酒倒进两个空杯里，自己抿了一口，把另一杯推给了你。\""希望下次见面时，您不必如此戒备。\"""" 255，140，200，255",,"HSI_TC0_4_1:接下晶片
+HSI_TC0_4_2:""我想我不是很感兴趣。""",
+HSI_TC0Fight,DialogOptionSelected,$option == HSI_TC0_4_1,HSITCEventFight TC0,,,
+HSI_TC0Leave,DialogOptionSelected,$option == HSI_TC0_4_2,"AddText ""对方没有再说话。"" 255，140，200，255
+BarCMD returnFromEvent false",,,
+HSI_TC0End,DialogOptionSelected,$option == HSI_TC0_End,"AddText ""你骤然恍惚了一下。等你回过神来，对方已经不见了。你的Tripad上提示有一笔信用点转入，和一条奇怪的未读消息。奇怪……"" 255，140，200，255
+$global.HSITC0Finished = true",,"backToBar:""请来空间桥面谈……这是什么意思？""",
+,,,,,,
+#HSI_TCEvent1,,,,,,
+HSI_TC1_Start,PopulateOptions,"$faction.id == HSI
+$market.id == HSI_SpaceBridge_Market
+$global.HSITC0Finished
+!$global.HSITC1Accepted
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner",,,HSI_TC1_1:理事长正在等你。,
+HSI_TC1_1,DialogOptionSelected,$option == HSI_TC1_1,"AddText ""\""贵安 ， $playerName 阁下。\""理事长坐在窗边。这里可能是空间桥上视野最好的舱室之一，她的背后正是庞大的Intrusion。你盯着那片巨大的幽暗，即使对最老练的太空人来说也是极为不安的存在。\n\""我不建议您继续盯着它看，事件视界确实是很有魔力的东西。，看多了也许会导致黑洞恐惧症。\""理事长的声音从背后响起。你吃了一惊，发现不知何时她已经不在座位上了。\""抱歉，让您久等了。\"""" 255，140，200，255
+$global.HSITC1Accepted = true",,HSI_TC1_2:摇头。,
+HSI_TC1_2,DialogOptionSelected,$option == HSI_TC1_2,"AddText ""\""您上次做的很好，所以这次我想请您帮一个忙。\""她望着你，\""从上次的测试来看，您完全没有受到影响，这非常罕见。\"""" 255，140，200，255",,"HSI_TC1_3_1:""测试？""
+HSI_TC1_4_1:""可以，说吧。""
+HSI_TC1_4_2:""除非你说明白，否则我不会接受这种含糊其辞的委托。""",
+HSI_TC1_3_1,DialogOptionSelected,$option == HSI_TC1_3_1,"AddText ""\""总之不是什么大事…… $playerName 阁下，还是不要问为好。\"""" 255，140，200，255",,"HSI_TC1_4_1:""好吧，请说吧。""
+HSI_TC1_3_2:""我不打算做不明不白的委托。""",
+HSI_TC1_3_2,DialogOptionSelected,$option == HSI_TC1_3_2,"AddText ""理事长微微蹙眉。\""真是难缠呢， $playerName 阁下。\""她指向窗外的Intrusion，\""正如我们之前说到的，有些东西会影响人的心智。您上次见过了它，您没受影响，您也不会受到它同类的影响。并不是每个人都有这种天赋的。\"""" 255，140，200，255",,"HSI_TC1_4_1:""说说你的委托。""
+HSI_TC1_4_2:""我对猜谜不感兴趣。""",
+HSI_TC1_4_1,DialogOptionSelected,$option == HSI_TC1_4_1,"AddText ""\""回收一份特殊存在，我不知道它具体是什么样子。\""理事长说道，\""我只知道它非常虚弱——想必您的能力足够控制它。我恰好抽不出身，只能拜托您了。坐标会发送到你的TriPad上，它似乎并不具备转移的能力。\"""" 255，140，200，255",,"HSI_TC1_5_1:""好吧，替你跑一趟。""",
+HSI_TC1_4_2,DialogOptionSelected,$option == HSI_TC1_4_2,"AddText ""理事长思考良久，最终说道：\""是我冒昧了。请回吧，$playerName 阁下。\"""" 255，140，200，255",,cutCommLink:离开她的办公室,
+HSI_TC1_5_1,DialogOptionSelected,$option == HSI_TC1_5_1,"AddText ""\""谢谢您，$playerName 阁下。不过……正如您上次见到的那样。大部分特殊存在都相当灵敏且诡异。尽管有些冒昧，还是希望您安全为上。\""她拿出一个小巧的通讯器：\""遇到突发情况的话，请及时联系我。\"""" 255，140，200，255
+HSITC1Orders ShowMap",,cutCommLink:接过通讯器,
+HSI_TC1_6,OpenInteractionDialog,"$HSI_TC1_MeetTheKnight score:1000
+!$global.HSITC1Finished","ShowDefaultVisual
+FireBest HSITC1MeetTheKnight
+$HSI_TC1_MeetTheKnight = false","你的$shipOrFleet接近了这片残骸区。
+
+一条不败-级无畏舰和更多的小型舰船失去了动力，漂浮在真空中。",,
+HSI_TC1_6_MeetTheKnight,HSITC1MeetTheKnight,,,,HSI_TC1_7:命令传感器技师分析残骸,
+HSI_TC1_7,DialogOptionSelected,$option == HSI_TC1_7,,"传感器技师花了相当长的时间才面色古怪地向你报告。显然他正在努力说服自己：""从涂装、徽记、以及舰队构成上来看，这是同一支卢德骑士舰队。""
+
+卢德教会的这些无畏舰通常不会被随意遗弃——周围的残骸更说明了这里曾经有一场大战。传感器技师报告说没有能量读数反应，这条不败完全是空壳——尚不清楚一支这种规模的卢德骑士舰队在与什么对象交火中蒙受了如此巨大的损失。",HSI_TC1_8:接近无畏舰,
+HSI_TC1_8,DialogOptionSelected,$option == HSI_TC1_8,,"你小心翼翼地接近了这条废弃的巨舰。放大之后，你和传感器技师对视了一眼，两人都觉得这种损伤有什么地方不对。舰桥里弥漫着诡异的沉默。最终行动组长开口说：""长官，你觉不觉得这些痕迹不太像能量武器?""
+
+你点了点头。显然这些舰船装甲上的烧灼痕迹是高爆武器留下的。传感器技师开始仔细分析这些残骸的损伤模式，你把目光转向了下面的星球上。你注意到表面有几处大规模轰炸的痕迹。鉴于目前的形势，你有理由怀疑这些残骸和轰炸有关。
+
+你们在轨道上环绕了数个小时，传感器技师带来了他的最终结论：无畏舰与舰队的其余舰船相互攻击导致全军覆没。",HSI_TC1_9:准备登船,
+HSI_TC1_9,DialogOptionSelected,$option == HSI_TC1_9,"HSISetPerson Knight
+ShowPersonVisual","你决定直接从舰桥附近登陆，然后直接进入舰桥，或许那里还有能恢复运作的传感器。
+
+在你进入舰桥的时候，你看到了一抹身影。显然其他军官和陆战队员并没有看到这一幕，但你还是叫停了他们。",HSI_TC1_10:打开通讯器,
+HSI_TC1_10,DialogOptionSelected,$option == HSI_TC1_10,,"通讯器几乎立刻接通了。你举起通讯器——并期望这玩意应该不只是个通讯器。""能看见吗?""
+
+""能的。看起来……一位骑士。""你感觉对方的语气似乎非常轻松，""有点意料之外，还算好处理。我相信您能靠着口才自行解决的，$playerName 阁下。""",HSI_TC1_11:尝试交流,
+HSI_TC1_11,DialogOptionSelected,$option == HSI_TC1_11,,"一位卢德骑士，宣誓捍卫卢德的教义。遵从教会的指令，清除摩洛克的造物，以剑与锤捍卫卢德的精神。
+
+努力守护卢德教众，清理异端和邪恶造物。在数十年间，伴随着赫赫战功，疑问也日益加深。是否所有的邪恶造物都会泯灭人的精神？在漫长的征战岁月里，并非所有异端都如主教们说的那样，被机器夺去了灵魂。在这片行将就木的星域，有太多不借助机器就会被自然杀死的地方。
+
+不安随着调查加深，怀疑的阴云涌动着。现实与信仰摩擦，它始终无法和同僚一样灵活处理自己面对的事实。
+
+绝望吞噬了骑士。
+
+""我其实没想过这个时代还会有这样的信徒。""通讯器又响了起来，""也没想过还会有这样的骑士。或许等您回来可以给您一些旧地球的文学作品，偶尔也会有这样的人物出现。""","HSI_TC1_12:""我觉得现在的重点是接下去怎么做。""",
+HSI_TC1_12,DialogOptionSelected,$option == HSI_TC1_12,"SetStoryOption HSI_TC1_13_1 general ""说服骑士还有可守护的人。""","""最简单的办法，说服它守护您。""
+
+""你最好确定没什么副作用。""
+
+""通常来说……副作用也不是您该考虑的事了。不过为了避免额外的麻烦，您以后可别死了。""你似乎听出了一丝揶揄。现在该做决定了。
+","HSI_TC1_13_1:说服骑士还有可守护的人。
+HSI_TC1_13_2:说服骑士她是受蒙蔽的。",
+HSI_TC1_13_1,DialogOptionSelected,$option == HSI_TC1_13_1,,"你向骑士反复陈明它做的没错。至少不是它的错，而是那些主教——与它的同行相比，它才是一位真正的骑士。
+
+直到你说到它还有可守护的人，骑士终于抬起了头。""名字。""你听到它说。
+
+你在迟疑，但是并没有什么破局的办法。通讯器里似乎传来了一声响动。你突然决定赌一把。","HSI_TC1_14_1:""$playerName。""",
+HSI_TC1_13_2,DialogOptionSelected,$option == HSI_TC1_13_2,,"你向骑士反复陈明它做的没错。至少不是它的错，而是那些主教——与它的同行相比，它才是一位真正的骑士。
+
+直到你说到它是受人蒙蔽，骑士终于抬起了头。""名字。""你听到它说。
+
+你在迟疑，但是并没有什么破局的办法。通讯器里似乎传来了一声响动。你突然决定赌一把。","HSI_TC1_14_2:""$playerName。""",
+HSI_TC1_14_1,DialogOptionSelected,$option == HSI_TC1_14_1,"AddText ""\""我将守护你。\""你听见骑士这样说。"" 110，110，250，255
+HSITC1Orders GenKnight_SP
+AddText ""\""嗯……皆大欢喜？\""沉默了很久的通讯器又响了起来，你发现自己没有关掉它。很难想象另一头的理事长以什么表情听完了你的表演。你迅速关掉了它。"" 110，110，250，255
+$global.HSITC1Finished = true",,defaultLeave:该离开这里了。,
+HSI_TC1_14_2,DialogOptionSelected,$option == HSI_TC1_14_2,"AddText ""\""我将守护你。\""你听见骑士这样说。"" 110，110，250，255
+HSITC1Orders GenKnight
+AddText ""\""嗯……皆大欢喜？\""沉默了很久的通讯器又响了起来，你发现自己没有关掉它。很难想象另一头的理事长以什么表情听完了你的表演。你迅速关掉了它。"" 110，110，250，255
+$global.HSITC1Finished = true",,defaultLeave:该离开这里了。,
+,,,,,,
+#HSI_Stalker,,,,,,
+HSI_Stalker_Contact,PopulateOptions,"$isPerson
+HSIPersonIdentityCheck PersonIsStalkerContact
+$faction.id == HSI",,"""你好，猎手。""","HSI_Stalker_OpenShop:""看看有什么新货。""",
+HSI_Stalker_Shop,DialogOptionSelected,$option == HSI_Stalker_OpenShop,HSIStalkerShop,,,

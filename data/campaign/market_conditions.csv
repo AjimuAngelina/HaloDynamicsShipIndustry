@@ -1,0 +1,2 @@
+name,id,planetary,decivRemove,script,desc,icon,order
+供热世界,HSI_HeatingWorld,TRUE,,com.fs.starfarer.api.impl.campaign.econ.WorldIce,$market 不具备实际意义上可提供光热的恒星，为了弥补这点，光环动力修建了星球级的大型供暖网络。燃料需求量提高。,graphics/icons/markets/ice_world_wide.png,10

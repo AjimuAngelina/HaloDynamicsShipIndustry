@@ -1,0 +1,85 @@
+{   
+    "designTypeColors": {
+        "光环动力舰船工业":[120, 90, 255, 255],
+        "光环动力武器工业":[120, 90, 255, 255],
+        "光环动力科学技术部":[120, 90, 255, 255],
+        "光环动力L部门": [120, 90, 255, 255],
+        "近卫第三舰队":[200, 200, 255, 255],
+        "追猎者":[225, 75, 75, 255]
+    },
+    "graphics":{
+        "HSI_fx":{
+            "Black":"graphics/fx/HWI_Black_FX.png",
+            "FLAW":"graphics/fx/HSI_FLAW.png",
+            "Fog_Circle":"graphics/fx/HSI_Fog_Circle.png",
+            "Shield128c":"graphics/fx/HSI_shields128c.png",
+            "BlueGiant":"graphics/fx/HSI_BlueGiant.png",
+            "Contrail":"graphics/fx/HSI_Contrail.png",
+            "ContrailTough":"graphics/fx/HSI_ContrailTough.png",
+            "ContrailWeave":"graphics/fx/HSI_ContrailWeave.png",
+            "ContrailParticle":"graphics/fx/HSI_ContrailParticle.png",
+            "Empty_16px":"graphics/fx/HSI_Empty_16px.png",
+            "Grey_Noise_64px":"graphics/fx/HSI_GreyNoise_64px.png",
+            "Grey_Noise_128px":"graphics/fx/HSI_GreyNoise_128px.png",
+            "Grey_Noise_256px":"graphics/fx/HSI_GreyNoise_256px.png"
+        },
+        "HSI_Decoration":{
+            "HSI_Promise_Effect_1":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_1.png",
+            "HSI_Promise_Effect_2":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_2.png",
+            "HSI_Promise_Effect_3":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_3.png",
+            "HSI_Promise_Effect_4":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_4.png",
+            "HSI_Promise_Effect_5":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_5.png",
+            "HSI_Promise_Effect_6":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_6.png",
+            "HSI_Promise_Effect_7":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_7.png",
+            "HSI_ZhiYuan_caper00":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper00.png",
+            "HSI_ZhiYuan_caper01":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper01.png",
+            "HSI_ZhiYuan_caper02":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper02.png",
+            "HSI_ZhiYuan_caper03":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper03.png",
+            "HSI_ZhiYuan_caper04":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper04.png",
+            "HSI_ZhiYuan_caper05":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper05.png",
+            "HSI_ZhiYuan_caper06":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper06.png",
+            "HSI_ZhiYuan_caper07":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper07.png",
+            "HSI_ZhiYuan_caper08":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper08.png",
+            "HSI_ZhiYuan_caper09":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper09.png",
+            "HSI_ZhiYuan_caper010":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper010.png",
+            "HSI_ZhiYuan_caper011":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper011.png",
+            "HSI_ZhiYuan_caper012":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper012.png",
+            "HSI_ZhiYuan_caper013":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper013.png",
+            "HSI_Oath_Effect_1":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T1.png",
+            "HSI_Oath_Effect_2":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T2.png",
+            "HSI_Oath_Effect_3":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T3.png",
+            "HSI_Oath_Effect_4":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T4.png",
+            "HSI_Oath_Effect_5":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T5.png",
+            "HSI_Oath_Effect_6":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T6.png",
+            "HSI_Oath_Effect_7":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T7.png",
+            "HSI_Oath_Effect_8":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T8.png",
+        },
+        "HSI_Portraits":{
+            "HSI_TheCommisioner_Cooperate":"graphics/portraits/IP/HSI_TheCommisioner_Cooperate.png",
+            "HSI_TheCommisioner_Friendly":"graphics/portraits/IP/HSI_TheCommisioner_Friendly.png",
+            "HSI_TheCommisioner_Normal":"graphics/portraits/IP/HSI_TheCommisioner_Normal.png",
+            "HSI_TheCommisioner_Inhostile":"graphics/portraits/IP/HSI_TheCommisioner_Inhostile.png",
+            "HSI_TheCommisioner_Hostile":"graphics/portraits/IP/HSI_TheCommisioner_Hostile.png",
+            "HSI_Scythe":"graphics/portraits/IP/HSI_Scythe.png",
+            "HSI_Knight":"graphics/portraits/IP/HSI_Knight.png"
+        },
+        "fx":{
+            "HSI_Shield":"graphics/fx/HSI_Shield.png",
+            #"HSI_Shield2":"graphics/fx/HSI_Shield2.png",
+            #"HSI_Shield3":"graphics/fx/HSI_Shield3.png",
+            #"HSI_ShieldTexture":"graphics/fx/HSI_ShieldTexture.png",
+        },
+        "ui":{
+            "HSI_Icon":"graphics/hullsys/HSIHalo_icon.png",
+            "HSI_HPSID":"graphics/factions/crest_HPSID.png",
+        },
+        "illustrations":{
+            "HSI_GuradFleet3_Intro": "graphics/illustrations/HSI_GuradFleet3_Intro.png"
+        }
+    },
+    "plugins":{
+        "HSIInit":"data.scripts.HSIRenderer.HSIInitPlugin",
+		"HSICombat":"data.scripts.HSICombatPlugin"
+
+    },
+}

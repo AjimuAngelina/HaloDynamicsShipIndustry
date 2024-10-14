@@ -1,0 +1,370 @@
+{
+    "HSI_Stalker_1": {
+		"trigger_marketFaction_any": ["HSI"],
+        "trigger_marketFaction_alliedWith": false,
+
+		"trigger_memKeys_all": {
+			"$HSISS_Start":true
+	    },
+
+		"job_name": "雷霆",
+		"job_forFaction": "HSI",
+		"job_description": "击溃一支隶属于英仙座联盟的小型巡逻队。",
+		"job_comm_reply": "……",
+		"job_intel_success": "很不错，新的权限已经向你开放。",
+		"job_intel_expired": "你失败了。",
+        "job_deadline":90,
+		"job_pick_option":"……",
+		"job_credit_reward": 100000,
+		"job_reputation_reward":8,
+		"job_reward_scaling": 0,
+		"job_item_reward": {
+		},
+		"job_type":"assassination",
+		"job_show_type":true,
+		"job_show_captain": true,
+		"job_show_fleet": true,
+        "job_show_distance": "exact",
+        "job_show_arrow": true,
+
+		"target_rank": "spaceCaptain",
+        "target_post": "fleetCommander",
+
+		"target_personality": "aggressive",
+		"target_skills": { 
+			
+		    "tactical_drills":1,
+		    "coordinated_maneuvers":1,
+		    "crew_training":1,
+		    "electronic_warfare":1,
+		    "flux_regulation":1,
+
+			"helmsmanship":2,
+			"combat_endurance":2,
+			"gunnery_implants":2,
+			"damage_control":2,
+			"field_modulation":2,
+        },
+
+		"fleet_name": "可疑的英仙座联盟巡逻队",
+		"fleet_faction": "persean",
+		"fleet_flagship_variant": "gryphon_DEM",
+		"fleet_flagship_autofit": false,
+		"fleet_flagship_recoverable": true,
+
+		"fleet_no_retreat": true,
+		"fleet_scaling_multiplier": 1.2,
+		"fleet_preset_ships": {
+			"eagle_Assault": 1,
+			"monitor_Escort": 4,
+			"sunder_Assault": 3,
+            "centurion_Assault":8
+		},
+		"fleet_preset_autofit": false,
+		"fleet_transponder": false,
+		"fleet_behavior": "PASSIVE",
+        "fleet_composition_faction": "persean",
+        "fleet_composition_quality": 2,
+        
+        "location_entities":["planet"],
+		"location_distance": "CLOSE",
+		"location_prioritizeUnexplored": true,
+		"location_defaultToAnyEntity": true
+	},
+
+    "HSI_Stalker_2": {
+		"trigger_marketFaction_any": ["HSI"],
+        "trigger_marketFaction_alliedWith": false,
+
+		"trigger_memKeys_all": {
+			"$HSISS_Start":true,
+            "$HSI_Stalker_1":true
+	    },
+
+		"job_name": "雷霆",
+		"job_forFaction": "HSI",
+		"job_description": "击溃一支隶属于英仙座联盟的小型巡逻队。",
+		"job_comm_reply": "……",
+		"job_intel_success": "很不错，新的权限已经向你开放。",
+		"job_intel_expired": "你失败了。",
+        "job_deadline":180,
+		"job_pick_option":"……",
+		"job_credit_reward": 100000,
+		"job_reputation_reward":8,
+		"job_reward_scaling": 0,
+		"job_item_reward": {
+		},
+		"job_type":"obliteration",
+		"job_show_type":true,
+		"job_show_captain": true,
+		"job_show_fleet": true,
+		"job_show_distance": "exact",
+        "job_show_arrow": true,
+
+		"target_rank": "spaceCaptain",
+        "target_post": "fleetCommander",
+
+		"target_personality": "aggressive",
+		"target_skills": { 
+			
+		    "tactical_drills":1,
+		    "coordinated_maneuvers":1,
+		    "crew_training":1,
+		    "electronic_warfare":1,
+		    "flux_regulation":1,
+
+			"helmsmanship":2,
+			"combat_endurance":2,
+			"gunnery_implants":2,
+			"damage_control":2,
+			"field_modulation":2,
+        },
+
+		"fleet_name": "可疑的英仙座联盟巡逻队",
+		"fleet_faction": "persean",
+		"fleet_flagship_variant": "gryphon_DEM",
+		"fleet_flagship_autofit": false,
+		"fleet_flagship_recoverable": true,
+
+		"fleet_no_retreat": true,
+		"fleet_scaling_multiplier": 1.2,
+		"fleet_preset_ships": {
+			"eagle_Assault": 1,
+			"monitor_Escort": 4,
+			"sunder_Assault": 3,
+            "centurion_Assault":8
+		},
+		"fleet_preset_autofit": false,
+		"fleet_transponder": false,
+		"fleet_behavior": "PASSIVE",
+        "fleet_composition_faction": "persean",
+        "fleet_composition_quality": 2,
+
+		"location_distance": "CLOSE",
+        "location_entities":["planet"],
+		"location_prioritizeUnexplored": true,
+		"location_defaultToAnyEntity": true
+	},
+
+    "HSI_Stalker_3": {
+		"trigger_marketFaction_any": ["HSI"],
+        "trigger_marketFaction_alliedWith": false,
+
+		"trigger_memKeys_all": {
+			"$HSISS_Start":true,
+            "$HSI_Stalker_2":true
+	    },
+
+		"job_name": "雷霆",
+		"job_forFaction": "HSI",
+		"job_description": "击溃一支隶属于英仙座联盟的小型巡逻队。",
+		"job_comm_reply": "……",
+		"job_intel_success": "很不错，新的权限已经向你开放。",
+		"job_intel_expired": "你失败了。",
+        "job_deadline":180,
+		"job_pick_option":"……",
+		"job_credit_reward": 100000,
+		"job_reputation_reward":8,
+		"job_reward_scaling": 0,
+		"job_item_reward": {
+		},
+		"job_type":"obliteration",
+		"job_show_type":true,
+		"job_show_captain": true,
+		"job_show_fleet": true,
+		"job_show_distance": "exact",
+        "job_show_arrow": true,
+
+		"target_rank": "spaceCaptain",
+        "target_post": "fleetCommander",
+
+		"target_personality": "aggressive",
+		"target_skills": { 
+			
+		    "tactical_drills":1,
+		    "coordinated_maneuvers":1,
+		    "crew_training":1,
+		    "electronic_warfare":1,
+		    "flux_regulation":1,
+
+			"helmsmanship":2,
+			"combat_endurance":2,
+			"gunnery_implants":2,
+			"damage_control":2,
+			"field_modulation":2,
+        },
+
+		"fleet_name": "可疑的英仙座联盟巡逻队",
+		"fleet_faction": "persean",
+		"fleet_flagship_variant": "gryphon_DEM",
+		"fleet_flagship_autofit": false,
+		"fleet_flagship_recoverable": true,
+
+		"fleet_no_retreat": true,
+		"fleet_scaling_multiplier": 1.2,
+		"fleet_preset_ships": {
+			"eagle_Assault": 1,
+			"monitor_Escort": 4,
+			"sunder_Assault": 3,
+            "centurion_Assault":8
+		},
+		"fleet_preset_autofit": false,
+		"fleet_transponder": false,
+		"fleet_behavior": "PASSIVE",
+        "fleet_composition_faction": "persean",
+        "fleet_composition_quality": 2,
+
+		"location_distance": "CLOSE",
+        "location_entities":["planet"],
+		"location_prioritizeUnexplored": true,
+		"location_defaultToAnyEntity": true
+	},
+
+    "HSI_Stalker_4": {
+		"trigger_marketFaction_any": ["HSI"],
+        "trigger_marketFaction_alliedWith": false,
+
+		"trigger_memKeys_all": {
+			"$HSISS_Start":true,
+            "$HSI_Stalker_3":true
+	    },
+
+		"job_name": "雷霆",
+		"job_forFaction": "HSI",
+		"job_description": "击溃一支隶属于英仙座联盟的小型巡逻队。",
+		"job_comm_reply": "……",
+		"job_intel_success": "很不错，新的权限已经向你开放。",
+		"job_intel_expired": "你失败了。",
+        "job_deadline":180,
+		"job_pick_option":"……",
+		"job_credit_reward": 100000,
+		"job_reputation_reward":8,
+		"job_reward_scaling": 0,
+		"job_item_reward": {
+		},
+		"job_type":"obliteration",
+		"job_show_type":true,
+		"job_show_captain": true,
+		"job_show_fleet": true,
+		"job_show_distance": "exact",
+        "job_show_arrow": true,
+
+		"target_rank": "spaceCaptain",
+        "target_post": "fleetCommander",
+
+		"target_personality": "aggressive",
+		"target_skills": { 
+			
+		    "tactical_drills":1,
+		    "coordinated_maneuvers":1,
+		    "crew_training":1,
+		    "electronic_warfare":1,
+		    "flux_regulation":1,
+
+			"helmsmanship":2,
+			"combat_endurance":2,
+			"gunnery_implants":2,
+			"damage_control":2,
+			"field_modulation":2,
+        },
+
+		"fleet_name": "可疑的英仙座联盟巡逻队",
+		"fleet_faction": "persean",
+		"fleet_flagship_variant": "gryphon_DEM",
+		"fleet_flagship_autofit": false,
+		"fleet_flagship_recoverable": true,
+
+		"fleet_no_retreat": true,
+		"fleet_scaling_multiplier": 1.2,
+		"fleet_preset_ships": {
+			"eagle_Assault": 1,
+			"monitor_Escort": 4,
+			"sunder_Assault": 3,
+            "centurion_Assault":8
+		},
+		"fleet_preset_autofit": false,
+		"fleet_transponder": false,
+		"fleet_behavior": "PASSIVE",
+        "fleet_composition_faction": "persean",
+        "fleet_composition_quality": 2,
+
+		"location_distance": "CLOSE",
+        "location_entities":["planet"],
+		"location_prioritizeUnexplored": true,
+		"location_defaultToAnyEntity": true
+	},
+
+    "HSI_Stalker_5": {
+		"trigger_marketFaction_any": ["HSI"],
+        "trigger_marketFaction_alliedWith": false,
+
+		"trigger_memKeys_all": {
+			"$HSISS_Start":true,
+            "$HSI_Stalker_4":true
+	    },
+
+		"job_name": "雷霆",
+		"job_forFaction": "HSI",
+		"job_description": "击溃一支隶属于英仙座联盟的小型巡逻队。",
+		"job_comm_reply": "……",
+		"job_intel_success": "很不错，新的权限已经向你开放。",
+		"job_intel_expired": "你失败了。",
+        "job_deadline":180,
+		"job_pick_option":"……",
+		"job_credit_reward": 100000,
+		"job_reputation_reward":8,
+		"job_reward_scaling": 0,
+		"job_item_reward": {
+		},
+		"job_type":"obliteration",
+		"job_show_type":true,
+		"job_show_captain": true,
+		"job_show_fleet": true,
+		"job_show_distance": "exact",
+        "job_show_arrow": true,
+
+		"target_rank": "spaceCaptain",
+        "target_post": "fleetCommander",
+
+		"target_personality": "aggressive",
+		"target_skills": { 
+			
+		    "tactical_drills":1,
+		    "coordinated_maneuvers":1,
+		    "crew_training":1,
+		    "electronic_warfare":1,
+		    "flux_regulation":1,
+
+			"helmsmanship":2,
+			"combat_endurance":2,
+			"gunnery_implants":2,
+			"damage_control":2,
+			"field_modulation":2,
+        },
+
+		"fleet_name": "可疑的英仙座联盟巡逻队",
+		"fleet_faction": "persean",
+		"fleet_flagship_variant": "gryphon_DEM",
+		"fleet_flagship_autofit": false,
+		"fleet_flagship_recoverable": true,
+
+		"fleet_no_retreat": true,
+		"fleet_scaling_multiplier": 1.2,
+		"fleet_preset_ships": {
+			"eagle_Assault": 1,
+			"monitor_Escort": 4,
+			"sunder_Assault": 3,
+            "centurion_Assault":8
+		},
+		"fleet_preset_autofit": false,
+		"fleet_transponder": false,
+		"fleet_behavior": "PASSIVE",
+        "fleet_composition_faction": "persean",
+        "fleet_composition_quality": 2,
+
+		"location_distance": "CLOSE",
+        "location_entities":["planet"],
+		"location_prioritizeUnexplored": true,
+		"location_defaultToAnyEntity": true
+	},
+}

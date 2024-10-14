@@ -1,0 +1,10 @@
+id,name,cost mult,build time,income,upkeep,downgrade,upgrade,tags,data,image,plugin,desc,order,disruptDanger
+HSI_Home_Relay,本部支援,90,60,,14,,,"unraidable, tactical_bombardment, structure",,graphics/icons/industry/commerce_high.png,data.econ.HSIHomeRelay,"通过空间桥，光环动力得以从本星区向英仙座输出稳定的支援。
+
+大幅提高舰船质量和巡逻队规模。",3900,EXTREME
+HSI_Support,军事援助,90,60,,14,,,"unraidable, tactical_bombardment, structure",,graphics/icons/industry/commerce_high.png,data.econ.HSIMilitarySupport,"为了缓解霸主面临的窘境，光环动力理事会与霸主达成了数项军事援助协议。尽管相当部分是来自于封存的退役战舰，对当下的霸主来说也是不错的助力。
+
+提高舰船质量和巡逻队数量。",4000,EXTREME
+HSI_GF3_HQ,近卫军团,90,60,,14,,,"unraidable,military, structure",,graphics/icons/industry/high_command.png,data.econ.HSIGF.HSI_GF3_HQ,近卫第三舰队在Intrusion的另一侧随时备战。这里并不像看起来的那么脆弱。,4100,EXTREME
+,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,

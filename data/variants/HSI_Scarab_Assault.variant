@@ -1,0 +1,41 @@
+{
+    "displayName": "Assault",
+    "fluxCapacitors": 0,
+    "fluxVents": 4,
+    "goalVariant": true,
+    "hullId": "HSI_Scarab",
+    "hullMods": [
+        "safetyoverrides",
+        "HSI_HardenShield"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_Scarab_Assault",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "lightdualac",
+                "WS0002": "lightdualac"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS0003": "HWI_IonLance",
+                "WS0004": "HWI_IonLance",
+                "WS0005": "HWI_IonLance"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0006": "HWI_TurbocannonSPD",
+                "WS0007": "HWI_TurbocannonSPD"
+            }
+        }
+    ]
+}

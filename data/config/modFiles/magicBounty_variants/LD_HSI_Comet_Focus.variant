@@ -1,0 +1,26 @@
+{
+    "displayName": "Focus",
+    "fluxCapacitors": 0,
+    "fluxVents": 5,
+    "goalVariant": false,
+    "hullId": "HSI_Comet",
+    "hullMods": [
+        "advancedoptics",
+        "hardened_subsystems",
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "suppressedMods": [],
+    "variantId": "LD_HSI_Comet_Focus",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "HWI_FocusLance",
+            }
+        },
+    ],
+    "wings": [],
+    "modules": [],
+}

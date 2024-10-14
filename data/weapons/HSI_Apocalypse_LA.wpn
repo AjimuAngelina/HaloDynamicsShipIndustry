@@ -1,0 +1,43 @@
+{
+  "id": "HSI_Apocalypse_LA",
+  "specClass": "projectile",
+  "projectileSpecId": "canister_flak_proj",
+  "type": "MISSILE",
+  "size": "SMALL",
+  "turretSprite": "graphics/weapons/Apocalypse/HSI_Apocalypse_LA.png",
+  "hardpointSprite": "graphics/weapons/Apocalypse/HSI_Apocalypse_LA.png",
+  "everyFrameEffect": "data.weapons.scripts.HSIApocalypseLA",
+  "turretOffsets": [
+    6.5,
+    -14.5
+  ],
+  "turretAngleOffsets": [
+    -59
+  ],
+  "hardpointOffsets": [
+    11,
+    -14.5
+  ],
+  "hardpointAngleOffsets": [
+    -60.5
+  ],
+  "barrelMode": "ALTERNATING",
+  "animationType": "SMOKE",
+  "smokeSpec": {
+    "particleSizeMin": 0,
+    "particleSizeRange": 0,
+    "cloudParticleCount": 0,
+    "cloudDuration": 0,
+    "cloudRadius": 0,
+    "blowbackParticleCount": 0,
+    "blowbackDuration": 0,
+    "blowbackLength": 0,
+    "blowbackSpread": 0,
+    "particleColor": [
+      190,
+      180,
+      160,
+      95
+    ]
+  }
+}

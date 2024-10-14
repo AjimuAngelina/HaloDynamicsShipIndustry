@@ -1,0 +1,59 @@
+{
+    "displayName": "Support",
+    "fluxCapacitors": 30,
+    "fluxVents": 18,
+    "hullId": "HSI_Camelot",
+    "hullMods": [
+        "safetyoverrides",
+        "unstable_injector",
+        "hardenedshieldemitter",
+        "converted_hangar",
+        "heavyarmor",
+        "reinforcedhull",
+        "axialrotation"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_Camelot_Support",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS 000": "devastator"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 002": "devastator"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 001": "devastator"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 003": "devastator"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 004": "heavymg"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 005": "heavymg"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 006": "heavymg",
+                "WS 007": "heavymg"
+            }
+        }
+    ],
+    "wings": ["sarissa_wing"]
+}

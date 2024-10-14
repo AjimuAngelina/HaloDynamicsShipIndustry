@@ -1,0 +1,24 @@
+{
+    "displayName": "Assault",
+    "fluxCapacitors": 0,
+    "fluxVents": 4,
+    "goalVariant": true,
+    "hullId": "HSI_Wolf",
+    "hullMods": [
+        "HSI_EnhancedShield",
+        "safetyoverrides"
+    ],
+    "variantId": "HSI_Wolf_Assault",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 000": "typhoon",
+                "WS 001": "typhoon",
+                "WS 002": "irpulse",
+                "WS 003": "irpulse"
+            }
+        }
+    ]
+}

@@ -1,0 +1,76 @@
+{
+    "displayName": "Support",
+    "fluxCapacitors": 25,
+    "fluxVents": 22,
+    "goalVariant": true,
+    "hullId": "HSI_Conquest",
+    "hullMods": [
+        "HSI_HardenShield",
+        "targetingunit"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_Conquest_Support",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0011": "HWI_Astesia",
+                "WS0012": "HWI_Astesia"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "HWI_Duality",
+                "WS0004": "HWI_Arbiter",
+                "WS0005": "HWI_Arbiter",
+                "WS0007": "HWI_heavyneedler",
+                "WS0009": "HWI_heavyneedler",
+                "WS0014": "HWI_lightneedler"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0008": "HWI_Duality",
+                "WS0010": "HWI_Duality"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0021": "gazerpod",
+                "WS0022": "gazerpod"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0013": "HWI_Wingman",
+                "WS0017": "HWI_Wingman",
+                "WS0018": "HWI_Wingman",
+                "WS0019": "HWI_Wingman",
+                "WS0020": "HWI_Wingman"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS0002": "HWI_Wingman"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0015": "HWI_Wingman",
+                "WS0016": "HWI_Wingman"
+            }
+        }
+    ]
+}

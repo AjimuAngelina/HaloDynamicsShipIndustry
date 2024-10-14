@@ -1,0 +1,8 @@
+id,variant,tags,tier,rarity,fleet pts,op cost,formation,range,attackRunRange,attackPositionOffset,num,role,role desc,refit,base value,,,,,,,,,,,,,number
+HSI_Thor_Wing,HSI_Thor_Assault,"bomber4, bomber,HSI_bp",3,0.5,6,18,V,4000,900,-200,2,BOMBER,轰炸机,12,14000,,,,,,,,,,,,,
+HSI_ButterFly_Wing,HSI_ButterFly_variant,"support3, drone, high, auto_fighter,restricted,no_sell",4,,4,0,CLAW,0,700,,2,SUPPORT,具现实体,10,20000,,,,,,,,,,,,,
+HSI_Maid_Wing,HSI_Maid_variant,"support1, drone, auto_fighter, merc,HSI_bp",1,,1,2,V,0,600,,4,SUPPORT,浮游无人机,3,3500,,,,,,,,,,,,,
+HSI_Flanker_Wing,HSI_Flanker_Assault,"fighter2, fighter, high,merc,HSI_bp,rapid_reform, leader_no_swarm, wingmen_no_swarm",2,,3,8,V,4000,1200,-600,4,INTERCEPTOR,截击机,7,8000,,,,,,,,,,,,,
+HSI_Mayfly_Wing,HSI_Mayfly_Support,"support3,merc,HSI_bp,high,stay_in_front_of_ship",2,,1,9,CLAW,2000,600,,3,SUPPORT,支援机,10,8000,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HSI_Apocalyse_Wing,HSI_Apocalyse_variant,"fighter5, fighter, merc,HSI_bp,HSI_DGS,auto_fighter",3,0.2,8,20,V,4000,400,-200,1,FIGHTER,无人战斗单元,22,20000,,,,,,,,,,,,,

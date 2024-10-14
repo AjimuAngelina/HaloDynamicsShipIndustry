@@ -1,0 +1,238 @@
+{
+  "hullName": "Wolf",
+  "hullId": "HSI_Wolf",
+  "hullSize": "FRIGATE",
+  "spriteName": "graphics/ships/HSI_wolf.png",
+  "style": "HSI_TECH",
+  "height": 59,
+  "width": 108,
+  "center": [54, 26.5],
+  "collisionRadius": 96,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 78,
+  "viewOffset": 0,
+  "builtInMods": [
+    "HSI_Halo",
+    "HSI_LightTorpDesign"
+  ],
+  "builtInWeapons": {
+    "WS0002": "HSI_wolf_LED"
+  },
+  "weaponSlots": [
+    {
+      "id": "WS 000",
+      "size": "MEDIUM",
+      "type": "MISSILE",
+      "mount": "HARDPOINT",
+      "arc": 0,
+      "angle": 0,
+      "locations": [15.5, 22]
+    },
+    {
+      "id": "WS 001",
+      "size": "MEDIUM",
+      "type": "MISSILE",
+      "mount": "HARDPOINT",
+      "arc": 0,
+      "angle": 0,
+      "locations": [15.5, -22]
+    },
+    {
+      "id": "WS 002",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "HARDPOINT",
+      "arc": 0,
+      "angle": 0,
+      "locations": [6.5, 44]
+    },
+    {
+      "id": "WS 003",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "HARDPOINT",
+      "arc": 0,
+      "angle": 0,
+      "locations": [6.5, -44]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 10,
+      "angle": -0,
+      "locations": [-12, -0]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-27.5, 23],
+      "length": 19.5,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 12,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-27.5, -23],
+      "length": 19.5,
+      "width": 12,
+      "angle": -180,
+      "contrailSize": 12,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-27, -23],
+      "length": 35.5,
+      "width": 3,
+      "angle": -180,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-27, 23],
+      "length": 35.5,
+      "width": 3,
+      "angle": 180,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-23, 36],
+      "length": 11.5,
+      "width": 9,
+      "angle": 180,
+      "contrailSize": 9,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-23, -36],
+      "length": 11.5,
+      "width": 9,
+      "angle": -180,
+      "contrailSize": 9,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-23, 36],
+      "length": 18.5,
+      "width": 3,
+      "angle": 180,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-23, -36],
+      "length": 18.5,
+      "width": 3,
+      "angle": -180,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-21.5, -0],
+      "length": 35.5,
+      "width": 3,
+      "angle": 180,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-21.5, -0],
+      "length": 15,
+      "width": 11,
+      "angle": 180,
+      "contrailSize": 11,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-33.5, -23],
+      "length": 11,
+      "width": 1,
+      "angle": -90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-33.5, 23],
+      "length": 11,
+      "width": 1,
+      "angle": 90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-33.5, -23],
+      "length": 11,
+      "width": 1,
+      "angle": 90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-33.5, 23],
+      "length": 11,
+      "width": 1,
+      "angle": -90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-37.5, -23],
+      "length": 8,
+      "width": 1,
+      "angle": -90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-37.5, 23],
+      "length": 8,
+      "width": 1,
+      "angle": 90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-37.5, -23],
+      "length": 8,
+      "width": 1,
+      "angle": 90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-37.5, 23],
+      "length": 8,
+      "width": 1,
+      "angle": -90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    }
+  ],
+  "bounds": [
+    -21, -3,
+    -24, -10,
+    -21, -37,
+    -9, -53.5,
+    3.5, -53.5,
+    8.5, -38,
+    32, -29,
+    24, -27,
+    23.5, -12,
+    13.5, -9.5,
+    16.5, -5,
+    16.5, 5,
+    13.5, 9.5,
+    23.5, 12,
+    24, 27,
+    32, 29,
+    8.5, 38,
+    3.5, 53.5,
+    -9, 53.5,
+    -21, 37,
+    -24, 10,
+    -21, 3
+  ]
+}

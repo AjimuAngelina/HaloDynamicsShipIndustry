@@ -1,0 +1,188 @@
+{
+  "hullName": "Yunyan",
+  "hullId": "HSI_YunYan",
+  "hullSize": "FRIGATE",
+  "spriteName": "graphics/ships/HSI_YunYan.png",
+  "style": "HSI_TECH",
+  "height": 107,
+  "width": 146,
+  "center": [73, 53],
+  "collisionRadius": 100,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 94,
+  "viewOffset": 0,
+  "builtInMods": [
+    "HSI_Halo"
+  ],
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 62,
+      "angle": 0,
+      "locations": [11.5, 36]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 62,
+      "angle": 0,
+      "locations": [11.5, -36]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 88,
+      "angle": -26.5,
+      "locations": [-12, -49]
+    },
+    {
+      "id": "WS0004",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 88,
+      "angle": 26.5,
+      "locations": [-12, 49]
+    },
+    {
+      "id": "WS0005",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 167,
+      "angle": -116.5,
+      "locations": [-17.5, -28.5]
+    },
+    {
+      "id": "WS0006",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "TURRET",
+      "arc": 167,
+      "angle": 116.5,
+      "locations": [-17.5, 28.5]
+    },
+    {
+      "id": "WS0007",
+      "size": "MEDIUM",
+      "type": "UNIVERSAL",
+      "mount": "HARDPOINT",
+      "arc": 7,
+      "angle": 0,
+      "locations": [27, -0]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-39.5, -26],
+      "length": 40,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 12,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-39.5, 26],
+      "length": 40,
+      "width": 12,
+      "angle": -180,
+      "contrailSize": 12,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-33.5, -0],
+      "length": 26,
+      "width": 21,
+      "angle": 180,
+      "contrailSize": 21,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-36.5, -0],
+      "length": 1.5,
+      "width": 28,
+      "angle": 180,
+      "contrailSize": 28,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-45.5, 44],
+      "length": 28.5,
+      "width": 27,
+      "angle": -180,
+      "contrailSize": 27,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-45.5, -44],
+      "length": 28.5,
+      "width": 27,
+      "angle": 180,
+      "contrailSize": 27,
+      "style": "HSI_TECH"
+    }
+  ],
+  "bounds": [
+    40.5, -5.5,
+    29, -12.5,
+    28, -20.5,
+    46, -21,
+    53, -28,
+    52.5, -32.5,
+    5.5, -48,
+    5, -54,
+    13, -54.5,
+    16.5, -58.5,
+    16.5, -61,
+    -16, -69,
+    -21, -72,
+    -33.5, -71.5,
+    -47.5, -61.5,
+    -47.5, -58.5,
+    -33.5, -58.5,
+    -33.5, -54.5,
+    -39, -54.5,
+    -45, -49,
+    -45, -38,
+    -33.5, -33.5,
+    -39, -29.5,
+    -39, -22.5,
+    -27.5, -16,
+    -28, -7,
+    -32, -3,
+    -32, 3,
+    -28, 7,
+    -27.5, 16,
+    -39, 22.5,
+    -39, 29.5,
+    -33.5, 33.5,
+    -45, 38,
+    -45, 49,
+    -39, 54.5,
+    -33.5, 54.5,
+    -33.5, 58.5,
+    -47.5, 58.5,
+    -47.5, 61.5,
+    -33.5, 71.5,
+    -21, 72,
+    -16, 69,
+    16.5, 61,
+    16.5, 58.5,
+    13, 54.5,
+    5, 54,
+    5.5, 48,
+    52.5, 32.5,
+    53, 28,
+    46, 21,
+    28, 20.5,
+    29, 12.5,
+    40.5, 5.5
+  ]
+}

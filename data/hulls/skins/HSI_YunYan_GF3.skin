@@ -1,0 +1,17 @@
+{
+	"baseHullId":"HSI_YunYan",
+	"skinHullId":"HSI_YunYan_GF3",
+	"hullName":"云烟(近卫三)",
+	"descriptionPrefix":"隶属于近卫第三舰队的改装型号。为快速反应作战的目的考虑，强化了超空间航行能力和对复杂自然环境的抗性。",
+	"tags":["GF3_bp","no_dealer","no_sell","no_bp_drop"],
+	"tech":"近卫第三舰队",
+	"spriteName":"graphics/ships/HSI_YunYan_J.png",
+	"baseValueMult":1.2,
+	"removeWeaponSlots":[], 		# ids
+	"removeEngineSlots":[], 		# indices, as engine slots have no id in the .ship file
+	"removeBuiltInMods":[], 		# hullmod ids
+	"removeBuiltInWeapons":[], 		# weapon slot ids
+	"ordnancePoints":65,
+	"fleetPoints":5,
+	"builtInMods":["HSI_GuardFleet3"], 
+}

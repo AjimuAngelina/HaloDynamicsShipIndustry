@@ -1,0 +1,83 @@
+{
+  "hullName": "Wraith",
+  "hullId": "HSI_Wraith",
+  "hullSize": "FIGHTER",
+  "spriteName": "graphics/ships/HSI_Wraith.png",
+  "style": "HSI_TECH",
+  "height": 64,
+  "width": 48,
+  "center": [24, 32],
+  "collisionRadius": 46,
+  "shieldCenter": [0, 0],
+  "shieldRadius": 40.5,
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 0,
+      "locations": [13, 15.5]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": -0,
+      "locations": [13, -15.5]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "ENERGY",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 0,
+      "locations": [28.5, -0]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-12, -0],
+      "length": 25.5,
+      "width": 5,
+      "angle": 180,
+      "contrailSize": 5,
+      "style": "HSI_TECH"
+    }
+  ],
+  "bounds": [
+    -5, -1,
+    -25, -4,
+    -14, -7,
+    -31, -16,
+    -16.5, -17,
+    0, -10,
+    -5, -6,
+    2, -6,
+    5, -9.5,
+    2.5, -20,
+    19.5, -23,
+    21.5, -20.5,
+    10, -4,
+    27, -2,
+    27, 2,
+    10, 4,
+    21.5, 20.5,
+    19.5, 23,
+    2.5, 20,
+    5, 9.5,
+    2, 6,
+    -5, 6,
+    0, 10,
+    -16.5, 17,
+    -31, 16,
+    -14, 7,
+    -25, 4,
+    -5, 1
+  ]
+}

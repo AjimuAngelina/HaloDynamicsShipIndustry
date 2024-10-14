@@ -1,0 +1,57 @@
+{
+    "displayName": "Support",
+    "fluxCapacitors": 15,
+    "fluxVents": 13,
+    "goalVariant": true,
+    "hullId": "HSI_Eagle",
+    "hullMods": [
+        "converted_hangar",
+        "targetingunit",
+        "HSI_EnhancedShield",
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_Eagle_Support",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS0005": "ionbeam"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0012": "heatseeker",
+                "WS0013": "heatseeker"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS0004": "gravitonbeam"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "HWI_MassDriverM",
+                "WS0002": "HWI_MassDriverM",
+                "WS0003": "HWI_MassDriverM"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0006": "HWI_TurbocannonSPD",
+                "WS0007": "HWI_TurbocannonSPD",
+                "WS0008": "HWI_Wingman",
+                "WS0009": "HWI_Wingman",
+                "WS0010": "HWI_TurbocannonSPD",
+                "WS0011": "HWI_TurbocannonSPD"
+            }
+        }
+    ],
+    "wings": ["broadsword_wing"]
+}

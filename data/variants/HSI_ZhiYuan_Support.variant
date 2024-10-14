@@ -1,0 +1,43 @@
+{
+    "displayName": "Support",
+    "fluxCapacitors": 10,
+    "fluxVents": 0,
+    "goalVariant": true,
+    "hullId": "HSI_ZhiYuan",
+    "hullMods": [
+        "converted_hangar",
+        "HSI_HardenShield",
+        "targetingunit"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_ZhiYuan_Support",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS0009": "HWI_Phenomenon"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0005": "heatseeker",
+                "WS0006": "heatseeker"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "HWI_Wingman",
+                "WS0002": "HWI_Wingman",
+                "WS0003": "HWI_Wingman",
+                "WS0004": "HWI_Wingman",
+                "WS0007": "HWI_Wingman",
+                "WS0008": "HWI_Wingman"
+            }
+        }
+    ],
+    "wings": ["broadsword_wing"]
+}

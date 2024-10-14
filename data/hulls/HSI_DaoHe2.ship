@@ -1,0 +1,154 @@
+{
+    "hullName": "DaoHe2",
+    "hullId": "HSI_DaoHe2",
+    "hullSize": "CAPITAL_SHIP",
+    "style": "HSI_TECH",
+    "spriteName": "graphics/ships/HSI_BigOilTank.png",
+    "height": 376,
+    "width": 168,
+    "center": [
+        84, 188
+    ],
+    "collisionRadius": 257.5,
+    "coversColor": "",
+    "shieldCenter": [
+        0, 0
+    ],
+    "shieldRadius": 209,
+    "viewOffset": 0,
+    "builtInMods": [
+        "HSI_Halo",
+        "HSI_SparePartProduction"
+    ],
+    "builtInWings": [],
+    "builtInModules": null,
+    "weaponSlots": [],
+    "engineSlots": [
+        {
+            "location": [
+                -186.5, 37.5
+            ],
+            "length": 59.5,
+            "width": 18,
+            "angle": 180,
+            "contrailSize": 12,
+            "style": "HSI_TECH"
+        },
+        {
+            "location": [
+                -186.5, -37.5
+            ],
+            "length": 59.5,
+            "width": 18,
+            "angle": 180,
+            "contrailSize": 12,
+            "style": "HSI_TECH"
+        },
+        {
+            "location": [
+                -173.5, -56.5
+            ],
+            "length": 59.5,
+            "width": 18,
+            "angle": 180,
+            "contrailSize": 12,
+            "style": "HSI_TECH"
+        },
+        {
+            "location": [
+                -173.5, 56.5
+            ],
+            "length": 59.5,
+            "width": 18,
+            "angle": 180,
+            "contrailSize": 12,
+            "style": "HSI_TECH"
+        },
+        {
+            "location": [
+                -153.5, -73
+            ],
+            "length": 30.5,
+            "width": 9,
+            "angle": 180,
+            "contrailSize": 12,
+            "style": "HSI_TECH"
+        },
+        {
+            "location": [
+                -153.5, 73
+            ],
+            "length": 30.5,
+            "width": 9,
+            "angle": 180,
+            "contrailSize": 12,
+            "style": "HSI_TECH"
+        },
+        {
+            "location": [
+                -173, 10
+            ],
+            "length": 59.5,
+            "width": 18,
+            "angle": 180,
+            "contrailSize": 12,
+            "style": "HSI_TECH"
+        },
+        {
+            "location": [
+                -173, -10
+            ],
+            "length": 59.5,
+            "width": 18,
+            "angle": 180,
+            "contrailSize": 12,
+            "style": "HSI_TECH"
+        }
+    ],
+    "bounds": [
+             186,     -9.5,
+           169.5,      -43,
+           141.5,    -67.5,
+             -18,    -64.5,
+             -28,      -53,
+        
+             -40,      -65,
+             -89,    -60.5,
+             -89,      -66,
+          -120.5,      -70,
+          -120.5,    -78.5,
+        
+            -138,    -84.5,
+            -153,    -76.5,
+            -153,      -69,
+            -172,      -63,
+          -171.5,    -50.5,
+        
+            -187,      -45,
+          -185.5,    -23.5,
+            -169,    -21.5,
+            -169,     21.5,
+          -185.5,     23.5,
+        
+            -187,       45,
+          -171.5,     50.5,
+            -172,       63,
+            -153,       69,
+            -153,     76.5,
+        
+            -138,     84.5,
+          -120.5,     78.5,
+          -120.5,       70,
+             -89,       66,
+             -89,     60.5,
+        
+             -40,       65,
+             -28,       53,
+             -18,     64.5,
+           141.5,     67.5,
+           169.5,       43,
+        
+             186,      9.5
+    # 36 points total.
+    ]
+}

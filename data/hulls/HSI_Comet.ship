@@ -1,0 +1,131 @@
+{
+  "hullName": "Comet",
+  "hullId": "HSI_Comet",
+  "hullSize": "FRIGATE",
+  "spriteName": "graphics/ships/HSI_Comet.png",
+  "style": "HSI_TECH",
+  "height": 52,
+  "width": 55,
+  "center": [27.5, 26.5],
+  "collisionRadius": 48,
+  "shieldCenter": [0, -0],
+  "shieldRadius": 43.5,
+  "viewOffset": 0,
+  "builtInMods": [
+    "HSI_Halo",
+    "HSI_LeviathanHunter"
+  ],
+  "builtInWeapons": {
+    "WS0002": "HWI_Comet_Deco6",
+    "WS0003": "HWI_Comet_Deco7",
+    "WS0004": "HWI_Comet_Deco4",
+    "WS0005": "HWI_Comet_Deco5",
+    "WS0006": "HWI_Comet_Deco3",
+    "WS0007": "HWI_Comet_Deco2"
+  },
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "LARGE",
+      "type": "ENERGY",
+      "mount": "HARDPOINT",
+      "arc": 0,
+      "angle": 0,
+      "locations": [16.5, -0]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": -0,
+      "locations": [15.5, 21.5]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": 0,
+      "locations": [15.5, -21.5]
+    },
+    {
+      "id": "WS0004",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": 0,
+      "locations": [-1.5, 22]
+    },
+    {
+      "id": "WS0005",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": -0,
+      "locations": [-1.5, -22]
+    },
+    {
+      "id": "WS0006",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": 0,
+      "locations": [-7.5, 33.5]
+    },
+    {
+      "id": "WS0007",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": -0,
+      "locations": [-7.5, -33.5]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-26.5, 11.5],
+      "length": 25.5,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 12,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-26.5, -11.5],
+      "length": 25.5,
+      "width": 12,
+      "angle": -180,
+      "contrailSize": 12,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-24, -0],
+      "length": 39,
+      "width": 11,
+      "angle": -180,
+      "contrailSize": 11,
+      "style": "HSI_TECH"
+    }
+  ],
+  "bounds": [
+    19.5, -4.5,
+    24, -16,
+    -8.5, -26.5,
+    -19.5, -26.5,
+    -19.5, -18.5,
+    -25.5, -17.5,
+    -25.5, 17.5,
+    -19.5, 18.5,
+    -19.5, 26.5,
+    -8.5, 26.5,
+    24, 16,
+    19.5, 4.5
+  ]
+}

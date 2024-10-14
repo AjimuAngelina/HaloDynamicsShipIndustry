@@ -1,0 +1,32 @@
+{
+    "displayName": "Strike",
+    "fluxCapacitors": 10,
+    "fluxVents": 14,
+    "goalVariant": true,
+    "hullId": "HSI_Qiming_GF3",
+    "hullMods": [
+        "HSI_HardenShield",
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_Qiming_GF3_Strike",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS0003": "HWI_IonLanceM",
+                "WS0004": "HWI_Duality"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "HWI_lightneedler",
+                "WS0002": "HWI_lightneedler"
+            }
+        }
+    ],
+    "wings": ["HSI_Thor_Wing"]
+}

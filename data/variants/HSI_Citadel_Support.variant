@@ -1,0 +1,59 @@
+{
+    "displayName": "Support",
+    "fluxCapacitors": 0,
+    "fluxVents": 2,
+    "goalVariant": true,
+    "hullId": "HSI_Citadel",
+    "hullMods": [
+        "missleracks",
+        "eccm"
+    ],
+    "modules": [{"CITADEL": "HSI_Camelot_Support"}],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_Citadel_Support",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 000": "dragon",
+                "WS 001": "dragon",
+                "WS 002": "dragon",
+                "WS 003": "dragon",
+                "WS 004": "dragon",
+                "WS 005": "dragon"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 008": "HWI_Wingman",
+                "WS 009": "HWI_Wingman",
+                "WS 012": "HWI_Wingman",
+                "WS 013": "HWI_TurbocannonSPD"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 006": "HWI_Wingman"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 007": "HWI_Wingman"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 010": "HWI_Wingman"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 011": "HWI_Wingman"}
+        }
+    ]
+}

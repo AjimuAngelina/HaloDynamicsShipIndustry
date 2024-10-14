@@ -1,0 +1,23 @@
+{
+    "displayName": "Support",
+    "fluxCapacitors": 15,
+    "fluxVents": 10,
+    "goalVariant": true,
+    "hullId": "HSI_Spade",
+    "hullMods": [
+        "converted_hangar",
+        "HSI_HardenShield",
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "HSI_Spade_Support",
+    "weaponGroups": [{
+        "autofire": true,
+        "mode": "LINKED",
+        "weapons": {
+            "WS0001": "HWI_IonLanceM",
+            "WS0002": "HWI_IonLanceM"
+        }
+    }],
+    "wings": ["broadsword_wing"]
+}

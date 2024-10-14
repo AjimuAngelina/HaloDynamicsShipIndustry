@@ -1,0 +1,179 @@
+{
+    "hullName": "Camelot",
+    "hullId": "HSI_Camelot",
+    "hullSize": "CRUISER",
+    "style": "HSI_TECH",
+    "spriteName": "graphics/ships/HSI_Citadel_Turret.png",
+    "height": 135,
+    "width": 135,
+    "center": [
+        67.5, 67.5
+    ],
+    "collisionRadius": 299.5,
+    "coversColor": "",
+    "shieldCenter": [
+        0, 0
+    ],
+    "shieldRadius": 293,
+    "viewOffset": 0,
+    "builtInMods": [
+        "HSI_Halo",
+    ],
+    "builtInWings": [],
+    "builtInModules": null,
+    "weaponSlots": [
+        {
+            "id": "WS 000",
+            "size": "LARGE",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 90,
+            "locations": [
+                    -0.5,       41
+            ]
+        },
+        {
+            "id": "WS 001",
+            "size": "LARGE",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 270,
+            "locations": [
+                    -0.5,      -41
+            ]
+        },
+        {
+            "id": "WS 002",
+            "size": "LARGE",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 0,
+            "locations": [
+                      39,      0.5
+            ]
+        },
+        {
+            "id": "WS 003",
+            "size": "LARGE",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 180,
+            "locations": [
+                     -39,      0.5
+            ]
+        },
+        {
+            "id": "WS 004",
+            "size": "MEDIUM",
+            "type": "HYBRID",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 45,
+            "locations": [
+                      31,       43
+            ]
+        },
+        {
+            "id": "WS 005",
+            "size": "MEDIUM",
+            "type": "HYBRID",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 315,
+            "locations": [
+                      31,      -43
+            ]
+        },
+        {
+            "id": "WS 006",
+            "size": "MEDIUM",
+            "type": "HYBRID",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 135,
+            "locations": [
+                     -32,       43
+            ]
+        },
+        {
+            "id": "WS 007",
+            "size": "MEDIUM",
+            "type": "HYBRID",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 235,
+            "locations": [
+                     -32,      -43
+            ]
+        },
+        {
+            "id": "WS 008",
+            "size": "SMALL",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 0,
+            "locations": [
+                      45,     27.5
+            ]
+        },
+        {
+            "id": "WS 009",
+            "size": "SMALL",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 0,
+            "locations": [
+                      45,    -26.5
+            ]
+        },
+        {
+            "id": "WS 010",
+            "size": "SMALL",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 180,
+            "locations": [
+                   -45.5,    -26.5
+            ]
+        },
+        {
+            "id": "WS 011",
+            "size": "SMALL",
+            "type": "BALLISTIC",
+            "mount": "TURRET",
+            "arc": 150,
+            "angle": 180,
+            "locations": [
+                   -45.5,     27.5
+            ]
+        }
+    ],
+    "engineSlots": [],
+    "bounds": [
+           -66.5,       -6,
+             -62,    -24.5,
+           -40.5,    -52.5,
+           -12.5,      -65,
+              13,      -65,
+        
+              42,    -51.5,
+              61,      -27,
+              66,        0,
+              61,       27,
+              42,     51.5,
+        
+              13,       65,
+           -12.5,       65,
+           -40.5,     52.5,
+             -62,     24.5,
+           -66.5,        6
+    # 15 points total.
+    ]
+}

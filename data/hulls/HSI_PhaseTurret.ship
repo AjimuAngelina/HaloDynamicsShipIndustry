@@ -1,0 +1,37 @@
+{
+  "hullName": "PhaseMine",
+  "hullId": "HSI_PhaseTurret",
+  "hullSize": "FRIGATE",
+  "spriteName": "graphics/weapons/HSI_PhaseMine.png",
+  "style": "HSI_TECH",
+  "height": 24,
+  "width": 24,
+  "center": [12, 12],
+  "collisionRadius": 19,
+  "shieldCenter": [0, 0],
+  "shieldRadius": 16.5,
+  "viewOffset": 0,
+
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "BUILT_IN",
+      "mount": "TURRET",
+      "arc": 360,
+      "angle": 0,
+      "locations": [0, 0.5]
+    }
+  ],
+  "engineSlots": [],
+  "bounds": [
+    -11, -5.5,
+    -5.5, -11.5,
+    6, -11.5,
+    10.5, -5.5,
+    10.5, 5.5,
+    6, 11.5,
+    -5.5, 11.5,
+    -11, 5.5
+  ]
+}

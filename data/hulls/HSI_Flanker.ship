@@ -1,0 +1,141 @@
+{
+  "hullName": "Flanker",
+  "hullId": "HSI_Flanker",
+  "hullSize": "FIGHTER",
+  "spriteName": "graphics/ships/HSI_Mourning.png",
+  "style": "HSI_TECH",
+  "height": 40,
+  "width": 48,
+  "center": [24, 20],
+  "collisionRadius": 32.5,
+  "shieldCenter": [0, 0],
+  "shieldRadius": 29.5,
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "id": "WS0001",
+      "size": "SMALL",
+      "type": "UNIVERSAL",
+      "mount": "TURRET",
+      "arc": 360,
+      "angle": 0,
+      "locations": [2.5, -0]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "SYSTEM",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 31,
+      "locations": [19, 6.5]
+    },
+    {
+      "id": "WS0003",
+      "size": "SMALL",
+      "type": "SYSTEM",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": -31,
+      "locations": [19, -6.5]
+    },
+    {
+      "id": "WS0004",
+      "size": "SMALL",
+      "type": "SYSTEM",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 147.5,
+      "locations": [-8, 14]
+    },
+    {
+      "id": "WS0005",
+      "size": "SMALL",
+      "type": "SYSTEM",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": -147.5,
+      "locations": [-8, -14]
+    }
+  ],
+  "engineSlots": [
+    {
+      "location": [-10, -0],
+      "length": 34,
+      "width": 6,
+      "angle": 180,
+      "contrailSize": 6,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-24, 0.5],
+      "length": 8,
+      "width": 1,
+      "angle": 90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-24, -0.5],
+      "length": 8,
+      "width": 1,
+      "angle": -90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-28, 0.5],
+      "length": 15,
+      "width": 1,
+      "angle": 90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-28, -0.5],
+      "length": 15,
+      "width": 1,
+      "angle": -90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-31.5, -0],
+      "length": 6.5,
+      "width": 1,
+      "angle": 90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-31.5, 0],
+      "length": 6.5,
+      "width": 1,
+      "angle": -90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    }
+  ],
+  "bounds": [
+    -1.5, -3.5,
+    -18.5, -8.5,
+    -19, -12.5,
+    -8, -13,
+    -8, -22,
+    -4.5, -23,
+    9, -11,
+    13.5, -9.5,
+    20, -5,
+    12.5, -3.5,
+    12.5, 3.5,
+    20, 5,
+    13.5, 9.5,
+    9, 11,
+    -4.5, 23,
+    -8, 22,
+    -8, 13,
+    -19, 12.5,
+    -18.5, 8.5,
+    -1.5, 3.5
+  ]
+}
