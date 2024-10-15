@@ -25,4 +25,5 @@ IFF压制器,HSI_IFFDisruptor,,0.2,,,,,,3,0.04,1,10,2,8,,,,,,,,,,TRUE,,,graphics
 航行引擎,HSI_TravelJump,1,,,,,,,,,2,,2,0,TRUE,,,,TRUE,TRUE,TRUE,TRUE,TRUE,,,,graphics/icons/hullsys/burn_drive.png
 超光速引擎,HSI_HyperJump,1,,,,,,,,,2,,0.2,0,TRUE,,,,TRUE,TRUE,TRUE,TRUE,TRUE,,,,graphics/icons/hullsys/burn_drive.png
 无畏冲锋,HSI_DreadnoughtCharge,1,,,,,,,,,1,3,1,10,TRUE,,,,,TRUE,TRUE,TRUE,TRUE,,,,graphics/icons/hullsys/burn_drive.png
-,,,,,,,,,,,,,,,,,,,,,,,,,,,
+深潜,HSI_DeepDive,,,,,,,,3,0.08,0.5,5,0.5,2,,,,,TRUE,,,,,TRUE,,,graphics/icons/hullsys/phase_cloak.png
+空间风,HSI_SpaceStorm,1,,,,,,,2,0.05,1.5,0.05,1.5,10,,,,,TRUE,,,,,TRUE,,,graphics/icons/hullsys/temporal_shell.png

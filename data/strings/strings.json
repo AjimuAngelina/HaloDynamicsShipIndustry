@@ -136,6 +136,12 @@
 
 		"HSILuminarFlowHints":"能量屏障正在应用装甲计算",
 
+		"HSISpaceWind": "受到伤害降低",
+
+		"HSIDeepDive": "进入深潜，机动性和最大航速提高",
+
+		"HSIUTimeFlow": "时流改变：",
+
 		"HSIOutOfRange":"超出范围",
 		"HSINoTarget":"无目标",
 		"HSIUsable":"可用"

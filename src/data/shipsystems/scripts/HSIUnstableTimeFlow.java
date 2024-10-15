@@ -2,6 +2,7 @@ package data.shipsystems.scripts;
 
 import java.awt.Color;
 
+import data.kit.HSII18nUtil;
 import org.lwjgl.util.vector.Vector2f;
 
 import com.fs.starfarer.api.Global;
@@ -90,7 +91,7 @@ public class HSIUnstableTimeFlow extends BaseShipSystemScript {
         if (index == 0) {
             float passiveLevel = 0;
             if(passive != null&&passive.isActive()) passiveLevel = 33f;
-            return new StatusData("time flow altered "
+            return new StatusData(HSII18nUtil.getShipSystemString("HSIUTimeFlow")
                     + (int) ((float) (Math.sin(fader.getBrightness() * 2f * Math.PI)) * 15f + 5f
                             + effectLevel * TIME_MULT+passiveLevel)
                     + " %", false);

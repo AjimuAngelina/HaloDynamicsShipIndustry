@@ -29,7 +29,7 @@ public class HSITravelJump extends BaseShipSystemScript {
         } else {
             return;
         }
-        if (once) {
+        if (once||Global.getCombatEngine().isSimulation()) {
             if (!landed) {
                 Vector2f land = evaluateLandLocationForStart(ship);
                 ship.getLocation().set(land);
@@ -82,8 +82,8 @@ public class HSITravelJump extends BaseShipSystemScript {
     }
 
     protected Vector2f evaluateLandLocationForStart(ShipAPI ship) {
-        float dist = Math.min(ship.getMaxSpeedWithoutBoost() + 600f, 700f)
-                * (engine.getContext().getInitialDeploymentBurnDuration() + 4f);
+        float dist = Math.min(Global.getCombatEngine().getMapHeight()*0.33f,Math.min(ship.getMaxSpeedWithoutBoost() + 600f, 700f)
+                * (engine.getContext().getInitialDeploymentBurnDuration() + 4f));
         Vector2f base = ship.getLocation();
         Vector2f extend = (Vector2f) Misc.getUnitVectorAtDegreeAngle(ship.getFacing()).scale(dist);
         Vector2f predictedLandLocation = Vector2f.add(extend, base, null);

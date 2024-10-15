@@ -8,6 +8,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
+import data.kit.HSII18nUtil;
 
 public class HSIDeepDive extends BaseShipSystemScript {
     private ShipAPI ship;
@@ -83,6 +84,13 @@ public class HSIDeepDive extends BaseShipSystemScript {
         ship.getMutableStats().getDeceleration().unmodify(id);
         ship.getMutableStats().getMaxTurnRate().unmodify(id);
         ship.getMutableStats().getTurnAcceleration().unmodify(id);
+    }
+
+    public StatusData getStatusData(int index, State state, float effectLevel) {
+        if (index == 0) {
+            return new StatusData(HSII18nUtil.getShipSystemString("HSIDeepDive"), false);
+        }
+        return null;
     }
 
 }
