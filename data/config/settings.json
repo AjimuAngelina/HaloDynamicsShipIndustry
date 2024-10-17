@@ -24,13 +24,6 @@
             "Grey_Noise_256px":"graphics/fx/HSI_GreyNoise_256px.png"
         },
         "HSI_Decoration":{
-            "HSI_Promise_Effect_1":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_1.png",
-            "HSI_Promise_Effect_2":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_2.png",
-            "HSI_Promise_Effect_3":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_3.png",
-            "HSI_Promise_Effect_4":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_4.png",
-            "HSI_Promise_Effect_5":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_5.png",
-            "HSI_Promise_Effect_6":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_6.png",
-            "HSI_Promise_Effect_7":"graphics/fx/Decoration/HSI_Promise/HSI_Promise_7.png",
             "HSI_ZhiYuan_caper00":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper00.png",
             "HSI_ZhiYuan_caper01":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper01.png",
             "HSI_ZhiYuan_caper02":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper02.png",
@@ -45,14 +38,6 @@
             "HSI_ZhiYuan_caper011":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper011.png",
             "HSI_ZhiYuan_caper012":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper012.png",
             "HSI_ZhiYuan_caper013":"graphics/fx/Decoration/HSI_ZhiYuan/HSI_ZhiYuan_caper013.png",
-            "HSI_Oath_Effect_1":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T1.png",
-            "HSI_Oath_Effect_2":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T2.png",
-            "HSI_Oath_Effect_3":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T3.png",
-            "HSI_Oath_Effect_4":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T4.png",
-            "HSI_Oath_Effect_5":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T5.png",
-            "HSI_Oath_Effect_6":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T6.png",
-            "HSI_Oath_Effect_7":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T7.png",
-            "HSI_Oath_Effect_8":"graphics/fx/Decoration/HSI_Oath/HSI_Oath_T8.png",
         },
         "HSI_Portraits":{
             "HSI_TheCommisioner_Cooperate":"graphics/portraits/IP/HSI_TheCommisioner_Cooperate.png",
