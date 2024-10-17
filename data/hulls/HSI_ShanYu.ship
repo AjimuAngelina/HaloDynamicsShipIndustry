@@ -16,6 +16,9 @@
     "HSI_TimeAnchor",
     "HSI_HiddenHardpoint"
   ],
+  "builtInWeapons": {
+    "WS0017": "HSI_LED"
+  },
   "weaponSlots": [
     {
       "id": "WS0001",
@@ -33,7 +36,7 @@
       "mount": "TURRET",
       "arc": 302,
       "angle": 0,
-      "locations": [62, 0]
+      "locations": [62.5, -0]
     },
     {
       "id": "WS0003",
@@ -42,7 +45,7 @@
       "mount": "TURRET",
       "arc": 290,
       "angle": 0,
-      "locations": [23, -0]
+      "locations": [24.5, -0]
     },
     {
       "id": "WS0004",
@@ -51,7 +54,7 @@
       "mount": "TURRET",
       "arc": 180,
       "angle": 180,
-      "locations": [-72.5, 0]
+      "locations": [-74, -0]
     },
     {
       "id": "WS0005",
@@ -96,7 +99,7 @@
       "mount": "TURRET",
       "arc": 170,
       "angle": 106.5,
-      "locations": [-53, 50.5]
+      "locations": [-52.5, 49.5]
     },
     {
       "id": "WS0010",
@@ -105,7 +108,7 @@
       "mount": "TURRET",
       "arc": 170,
       "angle": -106.5,
-      "locations": [-53, -50.5]
+      "locations": [-52.5, -49.5]
     },
     {
       "id": "WS0011",
@@ -172,121 +175,18 @@
         -102.5, 2,
         -102.5, -2
       ]
+    },
+    {
+      "id": "WS0017",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 290,
+      "angle": 0,
+      "locations": [-7, -0.5]
     }
   ],
   "engineSlots": [
-    {
-      "location": [-120.5, 32.5],
-      "length": 30.5,
-      "width": 10,
-      "angle": 180,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-120.5, -32.5],
-      "length": 30.5,
-      "width": 10,
-      "angle": 180,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-113.5, 47],
-      "length": 50,
-      "width": 15,
-      "angle": 180,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-113.5, -47],
-      "length": 50,
-      "width": 15,
-      "angle": 180,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-95.5, 77.5],
-      "length": 30.5,
-      "width": 10,
-      "angle": 146,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-95.5, -77.5],
-      "length": 30.5,
-      "width": 10,
-      "angle": 214,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-114.5, 50.5],
-      "length": 18.5,
-      "width": 7,
-      "angle": 180,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-114.5, -50.5],
-      "length": 18.5,
-      "width": 7,
-      "angle": 180,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-114.5, 42.5],
-      "length": 18.5,
-      "width": 7,
-      "angle": 180,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-114.5, -42.5],
-      "length": 18.5,
-      "width": 7,
-      "angle": 180,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-98, 75],
-      "length": 11.5,
-      "width": 4,
-      "angle": 146,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-98, -75],
-      "length": 11.5,
-      "width": 4,
-      "angle": 214,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-94, 81],
-      "length": 11.5,
-      "width": 4,
-      "angle": 146,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-94, -81],
-      "length": 11.5,
-      "width": 4,
-      "angle": 214,
-      "contrailSize": 12,
-      "style": "HSI_TECH"
-    },
     {
       "location": [78, -43.5],
       "length": 0.176474,
@@ -334,6 +234,166 @@
       "angle": 90,
       "contrailSize": 3,
       "style": "HSI_TECH"
+    },
+    {
+      "location": [-114, 47],
+      "length": 68,
+      "width": 3,
+      "angle": 180,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-114, -47],
+      "length": 68,
+      "width": 3,
+      "angle": -180,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-121.5, 32.5],
+      "length": 39.5,
+      "width": 2,
+      "angle": 180,
+      "contrailSize": 2,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-121.5, -32.5],
+      "length": 39.5,
+      "width": 2,
+      "angle": -180,
+      "contrailSize": 2,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-95.5, -78],
+      "length": 37.285648,
+      "width": 3.020255,
+      "angle": -142.5,
+      "contrailSize": 3.020255,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-95.5, 78],
+      "length": 37.285648,
+      "width": 3.020255,
+      "angle": 142.5,
+      "contrailSize": 3.020255,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-121.5, -32.5],
+      "length": 25.281847,
+      "width": 17.329542,
+      "angle": -178.5,
+      "contrailSize": 17.329542,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-121.5, 32.5],
+      "length": 25.281847,
+      "width": 17.329542,
+      "angle": 178.5,
+      "contrailSize": 17.329542,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-115, -46.5],
+      "length": 39,
+      "width": 20,
+      "angle": -180,
+      "contrailSize": 20,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-115, 46.5],
+      "length": 39,
+      "width": 20,
+      "angle": 180,
+      "contrailSize": 20,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-95, 77.5],
+      "length": 22.820696,
+      "width": 21.699387,
+      "angle": 142.5,
+      "contrailSize": 21.699387,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-95, -77.5],
+      "length": 22.820696,
+      "width": 21.699387,
+      "angle": -142.5,
+      "contrailSize": 21.699387,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-130, -47.5],
+      "length": 2,
+      "width": 50,
+      "angle": -180,
+      "contrailSize": 50,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-130, 47.5],
+      "length": 2,
+      "width": 50,
+      "angle": 180,
+      "contrailSize": 50,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-135, -47],
+      "length": 1,
+      "width": 31,
+      "angle": -180,
+      "contrailSize": 31,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-135, 47],
+      "length": 1,
+      "width": 31,
+      "angle": 180,
+      "contrailSize": 31,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-139.5, -33],
+      "length": 0.5,
+      "width": 24,
+      "angle": -180,
+      "contrailSize": 24,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-139.5, 33],
+      "length": 0.5,
+      "width": 24,
+      "angle": 180,
+      "contrailSize": 24,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-143.5, -33],
+      "length": 0.5,
+      "width": 18,
+      "angle": -180,
+      "contrailSize": 18,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-143.5, 33],
+      "length": 0.5,
+      "width": 18,
+      "angle": 180,
+      "contrailSize": 18,
+      "style": "HSI_TECH"
     }
   ],
   "bounds": [
@@ -351,7 +411,7 @@
     -91.5, -82,
     -78, -77,
     -76.5, -85,
-    -37, -81.5,
+    -26, -83,
     -14.5, -68,
     2.5, -51,
     -5.5, -48.5,
@@ -376,8 +436,8 @@
     -5.5, 48.5,
     2.5, 51,
     -14.5, 68,
-    -37, 81.5,
-    -37, 85,
+    -26, 83,
+    -36.5, 89,
     -76.5, 85,
     -78, 77,
     -91.5, 82,

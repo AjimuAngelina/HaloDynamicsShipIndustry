@@ -4,9 +4,9 @@
   "hullSize": "FRIGATE",
   "spriteName": "graphics/ships/HSI_Comet.png",
   "style": "HSI_TECH",
-  "height": 52,
-  "width": 55,
-  "center": [27.5, 26.5],
+  "height": 66,
+  "width": 86,
+  "center": [43, 28.5],
   "collisionRadius": 48,
   "shieldCenter": [0, -0],
   "shieldRadius": 43.5,
@@ -31,7 +31,7 @@
       "mount": "HARDPOINT",
       "arc": 0,
       "angle": 0,
-      "locations": [16.5, -0]
+      "locations": [14.5, -0]
     },
     {
       "id": "WS0002",
@@ -40,7 +40,7 @@
       "mount": "TURRET",
       "arc": 0,
       "angle": -0,
-      "locations": [15.5, 21.5]
+      "locations": [20, 20]
     },
     {
       "id": "WS0003",
@@ -49,7 +49,7 @@
       "mount": "TURRET",
       "arc": 0,
       "angle": 0,
-      "locations": [15.5, -21.5]
+      "locations": [20, -20.5]
     },
     {
       "id": "WS0004",
@@ -58,7 +58,7 @@
       "mount": "TURRET",
       "arc": 0,
       "angle": 0,
-      "locations": [-1.5, 22]
+      "locations": [4, 24]
     },
     {
       "id": "WS0005",
@@ -67,7 +67,7 @@
       "mount": "TURRET",
       "arc": 0,
       "angle": -0,
-      "locations": [-1.5, -22]
+      "locations": [1.5, -26]
     },
     {
       "id": "WS0006",
@@ -76,7 +76,7 @@
       "mount": "TURRET",
       "arc": 0,
       "angle": 0,
-      "locations": [-7.5, 33.5]
+      "locations": [3, 34]
     },
     {
       "id": "WS0007",
@@ -85,47 +85,115 @@
       "mount": "TURRET",
       "arc": 0,
       "angle": -0,
-      "locations": [-7.5, -33.5]
+      "locations": [3.5, -34.5]
     }
   ],
   "engineSlots": [
     {
-      "location": [-26.5, 11.5],
-      "length": 25.5,
-      "width": 12,
+      "location": [-20, 25],
+      "length": 20.5,
+      "width": 1,
       "angle": 180,
-      "contrailSize": 12,
+      "contrailSize": 1,
       "style": "HSI_TECH"
     },
     {
-      "location": [-26.5, -11.5],
-      "length": 25.5,
-      "width": 12,
+      "location": [-20, -25],
+      "length": 20.5,
+      "width": 1,
       "angle": -180,
-      "contrailSize": 12,
+      "contrailSize": 1,
       "style": "HSI_TECH"
     },
     {
-      "location": [-24, -0],
-      "length": 39,
+      "location": [-24, -0.5],
+      "length": 37.5,
+      "width": 2,
+      "angle": -180,
+      "contrailSize": 2,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-20, 25],
+      "length": 11,
+      "width": 9,
+      "angle": 180,
+      "contrailSize": 9,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-20, -25],
+      "length": 11,
+      "width": 9,
+      "angle": -180,
+      "contrailSize": 9,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-24, -0.5],
+      "length": 24,
       "width": 11,
       "angle": -180,
       "contrailSize": 11,
       "style": "HSI_TECH"
+    },
+    {
+      "location": [-30, -0],
+      "length": 15,
+      "width": 1,
+      "angle": -90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-30, 0],
+      "length": 15,
+      "width": 1,
+      "angle": 90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-33, -0.5],
+      "length": 9,
+      "width": 1,
+      "angle": -90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-33, 0.5],
+      "length": 9,
+      "width": 1,
+      "angle": 90,
+      "contrailSize": 1,
+      "style": "HSI_TECH"
     }
   ],
   "bounds": [
-    19.5, -4.5,
-    24, -16,
-    -8.5, -26.5,
-    -19.5, -26.5,
-    -19.5, -18.5,
-    -25.5, -17.5,
-    -25.5, 17.5,
-    -19.5, 18.5,
-    -19.5, 26.5,
-    -8.5, 26.5,
-    24, 16,
-    19.5, 4.5
+    28.5, -6.5,
+    21.5, -10,
+    21, -20,
+    6, -24.5,
+    3.5, -35.5,
+    -11.5, -35.5,
+    -12.5, -30,
+    -16, -29,
+    -25, -17.5,
+    -25.5, -10,
+    -21.5, -5.5,
+    -23.5, -3,
+    -23.5, 3,
+    -21.5, 5.5,
+    -25.5, 10,
+    -25, 17.5,
+    -16, 29,
+    -12.5, 30,
+    -11.5, 35.5,
+    3.5, 35.5,
+    6, 24.5,
+    21, 20,
+    21.5, 10,
+    28.5, 6.5
   ]
 }

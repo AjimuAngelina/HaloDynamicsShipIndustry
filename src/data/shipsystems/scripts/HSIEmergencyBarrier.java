@@ -1,11 +1,11 @@
 package data.shipsystems.scripts;
 
+import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
 
 import data.hullmods.HSITurbulanceShieldListenerV2;
-import data.kit.HSII18nUtil;
 
 public class HSIEmergencyBarrier extends BaseShipSystemScript {
     private ShipAPI ship;
@@ -31,6 +31,9 @@ public class HSIEmergencyBarrier extends BaseShipSystemScript {
                     shield.getShield().getRegenCooldownTimer().setBrightness(1f);
                 }*/
             }
+        }
+        if(effectLevel>0&&shield!=null){
+            shield.getRenderData().advance(-Global.getCombatEngine().getElapsedInLastFrame()*4f);
         }
     }
 

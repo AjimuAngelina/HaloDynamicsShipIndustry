@@ -17,7 +17,8 @@
     "ecm"
   ],
   "builtInWeapons": {
-    "WS 004": "HWI_Disruptor"
+    "WS 004": "HWI_Disruptor",
+    "WS00A": "HSI_LED"   
   },
   "weaponSlots": [
     {
@@ -82,6 +83,15 @@
       "arc": 0,
       "angle": 160,
       "locations": [-9, 0.5]
+    },
+    {
+      "id": "WS00A",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 0,
+      "angle": 0,
+      "locations": [6.5, -0]
     }
   ],
   "engineSlots": [

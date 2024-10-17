@@ -15,7 +15,7 @@
 	"hardpointAngleOffsets":[0],	
 	"fringeColor":[255,255,255,255],
 	"coreColor":[255,255,255,255],
-	"glowColor":[125,255,125,255],
+	"glowColor":[204,255,255,255],
 	"width":1.0,
 	"textureType":ROUGH,
 	"textureScrollSpeed":1.0,

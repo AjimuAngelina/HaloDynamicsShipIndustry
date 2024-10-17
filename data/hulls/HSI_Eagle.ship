@@ -14,10 +14,9 @@
   "builtInMods": [
     "HSI_Halo"
   ],
-   "builtInWeapons": {
-        "WS0014": "HSI_RapidBlinker",
-        "WS0015": "HSI_RapidBlinker"
-   },
+  "builtInWeapons": {
+    "WS0016": "HSI_LED"
+  },
   "weaponSlots": [
     {
       "id": "WS0001",
@@ -137,22 +136,13 @@
       "locations": [-40, -73]
     },
     {
-      "id": "WS0014",
+      "id": "WS0016",
       "size": "SMALL",
       "type": "DECORATIVE",
       "mount": "TURRET",
-      "arc": 10,
-      "angle": -0,
-      "locations": [-16.5, -79.5]
-    },
-    {
-      "id": "WS0015",
-      "size": "SMALL",
-      "type": "DECORATIVE",
-      "mount": "TURRET",
-      "arc": 10,
+      "arc": 53,
       "angle": 0,
-      "locations": [-16.5, 79.5]
+      "locations": [-12, -0.5]
     }
   ],
   "engineSlots": [
@@ -266,6 +256,38 @@
       "width": 23,
       "angle": -180,
       "contrailSize": 23,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-116, 40],
+      "length": 1.5,
+      "width": 34,
+      "angle": 180,
+      "contrailSize": 34,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-116, -40],
+      "length": 1.5,
+      "width": 34,
+      "angle": -180,
+      "contrailSize": 34,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-123, 40],
+      "length": 2,
+      "width": 24,
+      "angle": 180,
+      "contrailSize": 24,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-123, -40],
+      "length": 2,
+      "width": 24,
+      "angle": -180,
+      "contrailSize": 24,
       "style": "HSI_TECH"
     }
   ],

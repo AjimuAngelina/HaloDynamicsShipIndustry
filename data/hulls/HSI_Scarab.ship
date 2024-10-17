@@ -14,6 +14,9 @@
   "builtInMods": [
     "HSI_Halo"
   ],
+  "builtInWeapons": {
+    "WS00A": "HSI_LED"
+  },
   "weaponSlots": [
     {
       "id": "WS0001",
@@ -67,7 +70,7 @@
       "mount": "TURRET",
       "arc": 143,
       "angle": 162.5,
-      "locations": [-23, 32.5]
+      "locations": [-20, 33]
     },
     {
       "id": "WS0007",
@@ -76,99 +79,146 @@
       "mount": "TURRET",
       "arc": 143,
       "angle": -162.5,
-      "locations": [-22.5, -32]
+      "locations": [-20, -32.5]
+    },
+    {
+      "id": "WS00A",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 290,
+      "angle": 0,
+      "locations": [-7, -0.5]
     }
   ],
   "engineSlots": [
     {
-      "location": [-30, 49.5],
+      "location": [-27, 52],
       "length": 22,
       "width": 16,
-      "angle": 144.5,
+      "angle": 180,
       "contrailSize": 16,
       "style": "HSI_TECH"
     },
     {
-      "location": [-30, -49.5],
+      "location": [-27, -52],
       "length": 22,
       "width": 16,
-      "angle": -144.5,
+      "angle": -180,
       "contrailSize": 16,
       "style": "HSI_TECH"
     },
     {
-      "location": [-46.5, 27],
-      "length": 18.485588,
-      "width": 6.718052,
+      "location": [-43.5, 33],
+      "length": 26,
+      "width": 15,
       "angle": 180,
-      "contrailSize": 6.718052,
+      "contrailSize": 15,
       "style": "HSI_TECH"
     },
     {
-      "location": [-46.5, -27],
-      "length": 18.485588,
-      "width": 6.718052,
+      "location": [-43.5, -33],
+      "length": 26,
+      "width": 15,
       "angle": -180,
-      "contrailSize": 6.718052,
+      "contrailSize": 15,
       "style": "HSI_TECH"
     },
     {
-      "location": [-48, 18.5],
-      "length": 30,
-      "width": 10,
+      "location": [-44.5, 32.5],
+      "length": 35.5,
+      "width": 3,
       "angle": 180,
-      "contrailSize": 10,
+      "contrailSize": 3,
       "style": "HSI_TECH"
     },
     {
-      "location": [-48, -18.5],
-      "length": 30,
-      "width": 10,
+      "location": [-44.5, -32.5],
+      "length": 35.5,
+      "width": 3,
       "angle": -180,
-      "contrailSize": 10,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-26.5, 51.5],
+      "length": 35.5,
+      "width": 3,
+      "angle": 180,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-26.5, -51.5],
+      "length": 35.5,
+      "width": 3,
+      "angle": -180,
+      "contrailSize": 3,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-44, -0.5],
+      "length": 57.5,
+      "width": 2,
+      "angle": -180,
+      "contrailSize": 2,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-42.5, -0.5],
+      "length": 31,
+      "width": 24,
+      "angle": -180,
+      "contrailSize": 24,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-50, -1],
+      "length": 1.5,
+      "width": 43,
+      "angle": -180,
+      "contrailSize": 43,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-55, -1],
+      "length": 1,
+      "width": 37,
+      "angle": -180,
+      "contrailSize": 37,
       "style": "HSI_TECH"
     }
   ],
   "bounds": [
-    45, 0,
-    32, -7,
-    17.5, -20.5,
-    28, -20,
-    39.5, -15,
-    75, -13,
-    44, -32,
-    37, -38.5,
-    18.5, -46,
-    15.5, -43,
-    0, -43.5,
-    12, -64.5,
-    8, -68,
-    -2, -61.5,
-    -9, -62,
-    -38, -34,
-    -38.5, -29,
-    -47, -32,
-    -48, -17,
-    -42.5, -11.5,
-    -42.5, 11.5,
-    -48, 17,
-    -47, 32,
-    -38.5, 29,
-    -38, 34,
-    -9, 62,
-    -2, 61.5,
-    8, 68,
-    12, 64.5,
-    0, 43.5,
-    15.5, 43,
-    18.5, 46,
-    37, 38.5,
-    44, 32,
-    75, 13,
-    39.5, 15,
-    28, 20,
-    17.5, 20.5,
-    32, 7,
-    45, -0
+    34, -3.5,
+    26.5, -11,
+    63.5, -12,
+    67, -18.5,
+    38.5, -44,
+    16, -46,
+    8.5, -53.5,
+    10.5, -62,
+    -11, -62,
+    -24, -56.5,
+    -24, -48,
+    -40.5, -37.5,
+    -41.5, -30,
+    -37.5, -23.5,
+    -46, -17.5,
+    -46, 17.5,
+    -37.5, 23.5,
+    -41.5, 30,
+    -40.5, 37.5,
+    -24, 48,
+    -24, 56.5,
+    -11, 62,
+    10.5, 62,
+    8.5, 53.5,
+    16, 46,
+    38.5, 44,
+    67, 18.5,
+    63.5, 12,
+    26.5, 11,
+    34, 3.5
   ]
 }

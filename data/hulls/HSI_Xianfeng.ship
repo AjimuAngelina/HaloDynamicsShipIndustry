@@ -16,7 +16,8 @@
     "HSI_HiddenHardpoint"
   ],
   "builtInWeapons": {
-    "WS0008": "HWI_Counter"
+    "WS0008": "HWI_Counter",
+    "WS00A": "HSI_LED"
   },
   "weaponSlots": [
     {
@@ -132,6 +133,15 @@
         22, 1,
         18, -7
       ]
+    },
+    {
+      "id": "WS00A",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 135,
+      "angle": 0,
+      "locations": [-14.5, -0]
     }
   ],
   "engineSlots": [
@@ -228,6 +238,70 @@
       "length": 52.5,
       "width": 29,
       "angle": -180,
+      "contrailSize": 29,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-97, 70.5],
+      "length": 3.5,
+      "width": 45,
+      "angle": -180,
+      "contrailSize": 45,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-97, -70.5],
+      "length": 3.5,
+      "width": 45,
+      "angle": 180,
+      "contrailSize": 45,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-104.5, 70],
+      "length": 2.5,
+      "width": 36,
+      "angle": -180,
+      "contrailSize": 36,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-104.5, -70],
+      "length": 2.5,
+      "width": 36,
+      "angle": 180,
+      "contrailSize": 36,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-108.5, 18.5],
+      "length": 2,
+      "width": 32,
+      "angle": -180,
+      "contrailSize": 32,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-108.5, -18.5],
+      "length": 2,
+      "width": 32,
+      "angle": 180,
+      "contrailSize": 32,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-114.5, 18.5],
+      "length": 1.5,
+      "width": 29,
+      "angle": -180,
+      "contrailSize": 29,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-114.5, -18.5],
+      "length": 1.5,
+      "width": 29,
+      "angle": 180,
       "contrailSize": 29,
       "style": "HSI_TECH"
     }

@@ -1,12 +1,12 @@
 {
-	"id":"HalopoweredShipIndustry", # internal id
+	"id":"HaloDynamicsShipIndustry", # internal id
 	"name":"光环动力舰船工业", # displayed to the player
 	"author":"Ajimu,\n 知足, 提供了海量精美的贴图和特效\nScythe,提供了li解和部分建议\n",
 	"version":"2.0.0",
 	"description":"跨越星区抵达英仙座的巨型企业,尽管声称其目的是追查速子科技的技术下落和重启星门,不少行为仍令人起疑。",
 	"gameVersion":"0.97a-RC11",
 	"jars": [
-		"jars/HalopoweredShipIndustry.jar"
+		"jars/HaloDynamicsShipIndustry.jar"
 	  ],	
 	  "dependencies": [
 		{"id": "lw_lazylib", "name": "LazyLib"},

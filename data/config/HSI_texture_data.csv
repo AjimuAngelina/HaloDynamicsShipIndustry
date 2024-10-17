@@ -116,3 +116,9 @@ HSI_Xianfeng_GF3,ship,,1,material,graphics/material/HSI_Xianfeng_material.png
 HSI_YunYan_GF3,ship,,1,normal,graphics/normal/HSI_YunYan_normal.png
 HSI_YunYan_GF3,ship,,1,surface,graphics/surface/HSI_YunYan_surface.png
 HSI_YunYan_GF3,ship,,1,material,graphics/material/HSI_YunYan_material.png
+HWI_Arbiter,turret,,1,normal,graphics/normal/WPN/HWI_Arbiter_turret_base_normal.png
+HWI_FocusLance,turret,,1,normal,graphics/normal/WPN/HWI_FocusLance_turret_base_M_normal.png
+HSI_Maid,ship,,1,normal,graphics/normal/LPC/HSI_Maid_normal.png
+HSI_Mayfly,ship,,1,normal,graphics/normal/LPC/HSI_Mayfly_normal.png
+HSI_Flanker,ship,,1,normal,graphics/normal/LPC/HSI_Mourning_normal.png
+HSI_Thor,ship,,1,normal,graphics/normal/LPC/HSI_Thor_normal.png

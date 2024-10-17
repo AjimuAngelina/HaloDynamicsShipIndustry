@@ -17,8 +17,7 @@
     "advancedcore"
   ],
   "builtInWeapons": {
-    "WS0009": "HSI_FengYue_LED2",
-    "WS0010": "HSI_FengYue_LED1"
+    "WS0009": "HSI_LED"
   },
   "weaponSlots": [
     {
@@ -188,15 +187,6 @@
         156, -43.5,
         156, -52
       ]
-    },
-    {
-      "id": "WS0010",
-      "size": "SMALL",
-      "type": "DECORATIVE",
-      "mount": "TURRET",
-      "arc": 26,
-      "angle": 0,
-      "locations": [45, 0.5]
     },
     {
       "id": "WS0009",
