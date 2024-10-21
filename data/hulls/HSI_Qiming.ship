@@ -3,7 +3,7 @@
   "hullId": "HSI_Qiming",
   "hullSize": "DESTROYER",
   "spriteName": "graphics/ships/HSI_Qiming.png",
-  "style": "HSI_TECH",
+  "style": "HIGH_TECH",
   "height": 166,
   "width": 140,
   "center": [70, 76],
@@ -104,46 +104,6 @@
       "style": "HSI_TECH"
     },
     {
-      "location": [-37.5, -54],
-      "length": 6.717515,
-      "width": 13.435029,
-      "angle": -135,
-      "contrailSize": 13.435029,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-37.5, 54],
-      "length": 6.717515,
-      "width": 13.435029,
-      "angle": 135,
-      "contrailSize": 13.435029,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-32, 58.5],
-      "length": 13.081475,
-      "width": 9.192388,
-      "angle": 135,
-      "contrailSize": 9.192388,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-32.5, -58.5],
-      "length": 6.717515,
-      "width": 13.435029,
-      "angle": -135,
-      "contrailSize": 13.435029,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-32.5, 58.5],
-      "length": 6.717515,
-      "width": 13.435029,
-      "angle": 135,
-      "contrailSize": 13.435029,
-      "style": "HSI_TECH"
-    },
-    {
       "location": [-69, 27],
       "length": 35.273907,
       "width": 30.773459,
@@ -197,6 +157,38 @@
       "width": 26.908627,
       "angle": -179,
       "contrailSize": 26.908627,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-33, 59.5],
+      "length": 14.849242,
+      "width": 4.242641,
+      "angle": 135,
+      "contrailSize": 4.242641,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-33, -59.5],
+      "length": 14.849242,
+      "width": 4.242641,
+      "angle": -135,
+      "contrailSize": 4.242641,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-39, -54.5],
+      "length": 14.849242,
+      "width": 4.242641,
+      "angle": -135,
+      "contrailSize": 4.242641,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-39, 54.5],
+      "length": 14.849242,
+      "width": 4.242641,
+      "angle": 135,
+      "contrailSize": 4.242641,
       "style": "HSI_TECH"
     }
   ],

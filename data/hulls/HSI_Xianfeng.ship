@@ -60,7 +60,7 @@
       "id": "WS0005",
       "size": "MEDIUM",
       "type": "MISSILE",
-      "mount": "TURRET",
+      "mount": "HARDPOINT",
       "arc": 8,
       "angle": 0,
       "locations": [19, -64]
@@ -69,9 +69,9 @@
       "id": "WS0006",
       "size": "MEDIUM",
       "type": "MISSILE",
-      "mount": "TURRET",
+      "mount": "HARDPOINT",
       "arc": 8,
-      "angle": -0,
+      "angle": 0,
       "locations": [19, 64]
     },
     {

@@ -1,9 +1,9 @@
 {
 	"id":"HSI_DreadnoughtCharge",
 	"type":"ENGINE_MOD",
-	"aiType":"BURN_DRIVE_TOGGLE",
+	"aiType":"BURN_DRIVE",
 	
-	"statsScript":"data.shipsystems.scripts.TravelDriveStats",
+	"statsScript":"data.shipsystems.scripts.HSIDreadnoughtCharge",
 	
 	#"jitterColor":[255,255,255,35],
 	#"jitterCopies":4,
@@ -30,6 +30,6 @@
 	"outOfUsesSound":"engine_disabled",
 	
 	"aiHints":{
-		"averageSpeedIncrease":600,
+		"averageSpeedIncrease":700,
 	}
 }

@@ -13,10 +13,10 @@ public class HSIHiddenHardpoints extends BaseHullMod{
 
     public void advanceInCombat(ShipAPI ship, float amount) {
         for(WeaponAPI w:ship.getAllWeapons()){
-            if(w.isDecorative()) return;
-            if(w.getSlot().isStationModule()) return;
-            if(w.getSlot().isHardpoint()&&w.getType().equals(WeaponType.MISSILE)){
-                if(Math.abs(w.getSlot().getAngle())<1){
+            if(w.isDecorative()) continue;
+            if(w.getSlot().isStationModule()) continue;
+            if(w.getSlot().isHardpoint()&&(w.getType().equals(WeaponType.MISSILE)||w.getType().equals(WeaponType.COMPOSITE)||w.getType().equals(WeaponType.SYNERGY)||w.getType().equals(WeaponType.UNIVERSAL))){
+                //if(Math.abs(w.getSlot().getAngle())<1){
                     if(w.getSprite()!=null){
                         w.getSprite().setSize(0, 0);
                     }
@@ -38,7 +38,7 @@ public class HSIHiddenHardpoints extends BaseHullMod{
                     for(Vector2f fp:w.getSpec().getHardpointFireOffsets()){
                         fp.set(0,0);
                     }
-                }
+                //}
             }
         }
         ship.getLargeHardpointCover().setSize(0, 0);

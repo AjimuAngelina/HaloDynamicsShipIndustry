@@ -122,3 +122,12 @@ HSI_Maid,ship,,1,normal,graphics/normal/LPC/HSI_Maid_normal.png
 HSI_Mayfly,ship,,1,normal,graphics/normal/LPC/HSI_Mayfly_normal.png
 HSI_Flanker,ship,,1,normal,graphics/normal/LPC/HSI_Mourning_normal.png
 HSI_Thor,ship,,1,normal,graphics/normal/LPC/HSI_Thor_normal.png
+HWI_Comet_Deco2,weapon,,1,normal,graphics/normal/WPN/HSI_Comet_2_normal.png
+HWI_Comet_Deco2,weapon,,1,normal,graphics/normal/WPN/HSI_Comet_3_normal.png
+HWI_Comet_Deco2,weapon,,1,normal,graphics/normal/WPN/HSI_Comet_4_normal.png
+HWI_Comet_Deco2,weapon,,1,normal,graphics/normal/WPN/HSI_Comet_5_normal.png
+HWI_Comet_Deco2,weapon,,1,normal,graphics/normal/WPN/HSI_Comet_6_normal.png
+HWI_Comet_Deco2,weapon,,1,normal,graphics/normal/WPN/HSI_Comet_7_normal.png
+HSI_Vision,ship,,1,normal,graphics/normal/HSI_Oath_T_normal.png
+HSI_Vision,ship,,1,surface,graphics/surface/HSI_Oath_T_surface.png
+HSI_Vision,ship,,1,material,graphics/material/HSI_Oath_T_material.png

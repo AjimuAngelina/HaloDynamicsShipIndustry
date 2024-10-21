@@ -1,5 +1,6 @@
 package data.scripts;
 
+import data.ai.HSIAutoFirePlugins.HSIThreatAnalysisPDAI;
 import org.dark.shaders.light.LightData;
 import org.dark.shaders.util.ShaderLib;
 import org.dark.shaders.util.TextureData;
@@ -49,9 +50,9 @@ public class HSIModPlugin extends BaseModPlugin {
        * return new PluginPick<MissileAIPlugin>(new HSILAAMAI(launchingShip, missile),
        * CampaignPlugin.PickPriority.MOD_SPECIFIC);
        */
-      /*case "HWI_POS_Shot2":
+      case "HWI_POS_Shot2":
         return new PluginPick<MissileAIPlugin>(new HSIPOSAI(missile, launchingShip),
-            CampaignPlugin.PickPriority.MOD_SPECIFIC);*/
+            CampaignPlugin.PickPriority.MOD_SPECIFIC);
 
       case "HWI_MGSystem_M":
         return new PluginPick<MissileAIPlugin>(
@@ -59,10 +60,10 @@ public class HSIModPlugin extends BaseModPlugin {
                 .getAutofirePlugin(missile.getWeapon()).getTargetMissile(), missile),
             CampaignPlugin.PickPriority.MOD_SPECIFIC);
 
-      case "HWI_POS_Shot2":
-        return new PluginPick<MissileAIPlugin>(
-            new HSIBaseMissileAI(launchingShip.getShipTarget(), missile),
-            CampaignPlugin.PickPriority.MOD_SPECIFIC);
+      //case "HWI_POS_Shot2":
+        //return new PluginPick<MissileAIPlugin>(
+            //new HSIBaseMissileAI(launchingShip.getShipTarget(), missile),
+            //CampaignPlugin.PickPriority.MOD_SPECIFIC);
     }
     return null;
   }
@@ -77,9 +78,9 @@ public class HSIModPlugin extends BaseModPlugin {
      * }
      */
     switch (weapon.getId()) {
-      case "HWI_Duality":
-        return new PluginPick<AutofireAIPlugin>(new HWIThreatAnalysisPDAI(weapon),
-            CampaignPlugin.PickPriority.MOD_SPECIFIC);
+      //case "HWI_Duality":
+        //return new PluginPick<AutofireAIPlugin>(new HSIThreatAnalysisPDAI(weapon),
+           // CampaignPlugin.PickPriority.MOD_SPECIFIC);
       case "HWI_Wingman":
         return new PluginPick<AutofireAIPlugin>(new HWIAdvancedPDAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
       case "HWI_Crosswind":

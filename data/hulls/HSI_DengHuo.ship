@@ -5,17 +5,20 @@
   "spriteName": "graphics/ships/HSI_DengHuo.png",
   "style": "HSI_TECH",
   "height": 204,
-  "width": 152,
-  "center": [76, 102],
+  "width": 122,
+  "center": [61, 101],
   "collisionRadius": 140.5,
-  "shieldCenter": [0, 0],
+  "shieldCenter": [0, -0],
   "shieldRadius": 129.5,
   "viewOffset": 0,
   "builtInMods": [
     "HSI_Halo",
     "advancedcore",
-    "civgrade",
+    "civgrade"
   ],
+  "builtInWeapons": {
+    "WS00A": "HSI_LED"
+  },
   "builtInWings": [
     "terminator_wing"
   ],
@@ -27,7 +30,7 @@
       "mount": "TURRET",
       "arc": 163,
       "angle": 68.5,
-      "locations": [5, 33.5]
+      "locations": [47.5, 19.5]
     },
     {
       "id": "WS0002",
@@ -36,7 +39,7 @@
       "mount": "TURRET",
       "arc": 163,
       "angle": -68.5,
-      "locations": [5, -33.5]
+      "locations": [47.5, -19]
     },
     {
       "id": "WS0003",
@@ -45,7 +48,7 @@
       "mount": "TURRET",
       "arc": 187,
       "angle": -178.5,
-      "locations": [-72, 36]
+      "locations": [-52.5, 24]
     },
     {
       "id": "WS0004",
@@ -54,7 +57,7 @@
       "mount": "TURRET",
       "arc": 187,
       "angle": 178.5,
-      "locations": [-72, -36]
+      "locations": [-53.5, -23.5]
     },
     {
       "id": "LB 1",
@@ -64,8 +67,8 @@
       "arc": 360,
       "angle": 0,
       "locations": [
-        65, 6.5,
-        60.5, 8.5
+        9, 3,
+        13.5, 5.5
       ]
     },
     {
@@ -76,93 +79,129 @@
       "arc": 360,
       "angle": 0,
       "locations": [
-        65.5, -5.5,
-        61, -8.5
+        14.5, -8,
+        9, -4.5
       ]
+    },
+    {
+      "id": "WS00A",
+      "size": "SMALL",
+      "type": "DECORATIVE",
+      "mount": "TURRET",
+      "arc": 163,
+      "angle": 1,
+      "locations": [6, -0]
     }
   ],
   "engineSlots": [
     {
-      "location": [-68, 10],
-      "length": 41,
-      "width": 7,
+      "location": [-73.5, -1],
+      "length": 32,
+      "width": 24,
+      "angle": -180,
+      "contrailSize": 24,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-79.5, 19.5],
+      "length": 32,
+      "width": 24,
+      "angle": -180,
+      "contrailSize": 24,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-79.5, -19.5],
+      "length": 32,
+      "width": 24,
       "angle": 180,
-      "contrailSize": 7,
+      "contrailSize": 24,
       "style": "HSI_TECH"
     },
     {
-      "location": [-68, -10],
-      "length": 41,
-      "width": 7,
+      "location": [-79.5, 19],
+      "length": 49.442371,
+      "width": 5.639834,
       "angle": -180,
-      "contrailSize": 7,
+      "contrailSize": 5.639834,
       "style": "HSI_TECH"
     },
     {
-      "location": [-54.5, 69],
-      "length": 35.294338,
-      "width": 9.70763,
+      "location": [-79.5, -19],
+      "length": 49.442371,
+      "width": 5.639834,
       "angle": 180,
-      "contrailSize": 9.70763,
+      "contrailSize": 5.639834,
       "style": "HSI_TECH"
     },
     {
-      "location": [-54.5, -69],
-      "length": 35.294338,
-      "width": 9.70763,
+      "location": [-74, -1],
+      "length": 40,
+      "width": 6,
       "angle": -180,
-      "contrailSize": 9.70763,
+      "contrailSize": 6,
       "style": "HSI_TECH"
     },
     {
-      "location": [-71.5, -0.5],
-      "length": 57,
-      "width": 18,
+      "location": [-89, 19],
+      "length": 3,
+      "width": 38,
       "angle": -180,
-      "contrailSize": 18,
+      "contrailSize": 38,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-89, -19],
+      "length": 3,
+      "width": 38,
+      "angle": 180,
+      "contrailSize": 38,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-94.5, 19],
+      "length": 2,
+      "width": 26,
+      "angle": -180,
+      "contrailSize": 26,
+      "style": "HSI_TECH"
+    },
+    {
+      "location": [-94.5, -19],
+      "length": 2,
+      "width": 26,
+      "angle": 180,
+      "contrailSize": 26,
       "style": "HSI_TECH"
     }
   ],
   "bounds": [
-    -87.5, -27.5,
-    -81, -43,
-    -74.5, -45,
-    -66.5, -61,
-    -57, -63,
-    -53, -70.5,
-    -40.5, -71,
-    -42, -63,
-    -33, -63,
-    -28, -54,
-    -20.5, -39,
-    14, -40,
-    22.5, -30,
-    33, -27,
-    40, -20.5,
-    84.5, -18,
-    97.5, -11,
-    97.5, 11,
-    84.5, 18,
-    40, 20.5,
-    33, 27,
-    22.5, 30,
-    14, 40,
-    -20.5, 39,
-    -28, 54,
-    -33, 63,
-    -42, 63,
-    -40.5, 71,
-    -53, 70.5,
-    -57, 63,
-    -66.5, 61,
-    -74.5, 45,
-    -81, 43,
-    -87.5, 27.5,
-    -97.5, 20,
-    -63.5, 17,
-    -68.5, 9,
-    -68.5, -9,
-    -63.5, -17,
-    -97.5, -20
+    60.5, -10,
+    82.5, -11.5,
+    83, -22,
+    53.5, -33,
+    69, -36,
+    69.5, -43,
+    43.5, -42.5,
+    41, -34.5,
+    25, -38,
+    20.5, -43,
+    -23, -45.5,
+    -25.5, -50.5,
+    -43.5, -51,
+    -53, -45,
+    -53, -41.5,
+    -79, -27,
+    -79, 27,
+    -53, 41.5,
+    -53, 45,
+    -43.5, 51,
+    -25.5, 50.5,
+    -23, 45.5,
+    20.5, 43,
+    25, 38,
+    83, 22,
+    82.5, 11.5,
+    60.5, 10
   ]
 }

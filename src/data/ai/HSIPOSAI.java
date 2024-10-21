@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import com.fs.starfarer.api.util.WeightedRandomPicker;
 import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -21,6 +22,10 @@ import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 
 public class HSIPOSAI implements MissileAIPlugin {
+
+    public enum MODE{
+        SAVE,REPAIR,DEFENSE,REVENGE;
+    }
     public static final String KEY = "HSIPOSAI";
     private ShipAPI source;
     private MissileAPI missile;
@@ -37,6 +42,12 @@ public class HSIPOSAI implements MissileAIPlugin {
     public HSIPOSAI(MissileAPI missile, ShipAPI launchingShip) {
         this.missile = missile;
         source = launchingShip;
+    }
+
+    private MODE getMode(ShipAPI launchingShip){
+        WeightedRandomPicker<MODE> picker = new WeightedRandomPicker<>();
+
+        return picker.pick();
     }
 
     @Override

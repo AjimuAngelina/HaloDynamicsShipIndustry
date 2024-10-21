@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import com.fs.starfarer.api.util.IntervalUtil;
 import org.dark.shaders.distortion.DistortionShader;
 import org.dark.shaders.distortion.RippleDistortion;
 import org.lazywizard.lazylib.VectorUtils;
@@ -289,11 +290,7 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
     }
 
     protected boolean checkSurvival() {
-        if (!ship.isAlive()) {
-            ship.removeListener(this);
-            return true;
-        }
-        return false;
+        return !ship.isAlive();
     }
 
     protected void regen(float amount) {
@@ -660,28 +657,55 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
     }
 
     public class HSIShieldRenderData {
-        private FaderUtil spread = new FaderUtil(0, 14f);
         private TimeoutTracker<HSIShieldHitData> hitData = new TimeoutTracker<HSIShieldHitData>();
 
+        private boolean reverseSpread = false;
+
+        private IntervalUtil reverseTimer;
+
+        private float elapsed = 0f;
+
         public HSIShieldRenderData() {
-            spread.fadeIn();
-            spread.setBounce(true, true);
+
         }
 
         public void advance(float amount) {
-            spread.advance(amount);
-            if (spread.getBrightness() == 1 || spread.isFadingOut()) {
-                spread.forceOut();
+            if(!reverseSpread) {
+                elapsed+=amount;
+            }else{
+                elapsed-=24.5f*amount;
+                if(reverseTimer!=null){
+                    reverseTimer.advance(amount);
+                    if(reverseTimer.intervalElapsed()){
+                        reverseTimer = null;
+                        reverseSpread = false;
+                    }
+                }
+            }
+            if(elapsed>=14f){
+                elapsed-=14f;
+            }
+            if(elapsed<0f){
+                elapsed+=14f;
             }
             hitData.advance(amount);
         }
 
         public float getSpreadLevel() {
-            return spread.getBrightness();
+            return elapsed/14f;
         }
 
         public TimeoutTracker<HSIShieldHitData> getHitData() {
             return hitData;
+        }
+
+        public void setReverseSpread(boolean reverseSpread) {
+            this.reverseSpread = reverseSpread;
+        }
+
+        public void setReverseSpreadForTime(boolean reverseSpread,float time){
+            this.reverseSpread = reverseSpread;
+            reverseTimer = new IntervalUtil(time,time);
         }
     }
 }

@@ -1,5 +1,6 @@
 package data.hullmods;
 
+import com.fs.starfarer.api.util.Misc;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.combat.AIUtils;
 
@@ -22,5 +23,9 @@ public class HSIApocalypse extends BaseHullMod {
         ship.getMutableStats().getHullDamageTakenMult().modifyMult("HSI_Apocalypse",(1f-(1f-shield.getShield().getShieldLevel())*0.2f));
         ship.getMutableStats().getArmorDamageTakenMult().modifyMult("HSI_Apocalypse",(1f-(1f-shield.getShield().getShieldLevel())*0.2f));
         ship.getMutableStats().getEffectiveArmorBonus().modifyFlat("HSI_Apocalypse",50f*(1f-shield.getShield().getShieldLevel()));
+
+        if(ship.getShipTarget()!=null&&ship.getSystem().canBeActivated()&&Math.abs(MathUtils.getShortestRotation(ship.getFacing(), Misc.getAngleInDegrees(ship.getLocation(),ship.getShipTarget().getLocation())))<5f&&ship.getWing()!=null&&ship.getWing().getSourceShip()!=null&&!ship.getWing().getSourceShip().isPullBackFighters()){
+            ship.useSystem();
+        }
     }
 }

@@ -13,50 +13,27 @@
   "viewOffset": 0,
   "weaponSlots": [
     {
-      "id": "WS0001",
-      "size": "SMALL",
-      "type": "UNIVERSAL",
-      "mount": "TURRET",
-      "arc": 360,
-      "angle": 0,
-      "locations": [2.5, -0]
-    },
-    {
-      "id": "WS0002",
-      "size": "SMALL",
-      "type": "SYSTEM",
-      "mount": "HIDDEN",
-      "arc": 0,
-      "angle": 31,
-      "locations": [19, 6.5]
-    },
-    {
-      "id": "WS0003",
-      "size": "SMALL",
-      "type": "SYSTEM",
-      "mount": "HIDDEN",
-      "arc": 0,
-      "angle": -31,
-      "locations": [19, -6.5]
-    },
-    {
-      "id": "WS0004",
-      "size": "SMALL",
-      "type": "SYSTEM",
-      "mount": "HIDDEN",
-      "arc": 0,
-      "angle": 147.5,
-      "locations": [-8, 14]
-    },
-    {
-      "id": "WS0005",
-      "size": "SMALL",
-      "type": "SYSTEM",
-      "mount": "HIDDEN",
-      "arc": 0,
-      "angle": -147.5,
-      "locations": [-8, -14]
-    }
+                "id": "WS 000",
+                "size": "SMALL",
+                "type": "MISSILE",
+                "mount": "HIDDEN",
+                "arc": 0,
+                "angle": 0,
+                "locations": [
+                        15.5,      6.5
+                ]
+            },
+            {
+                "id": "WS 001",
+                "size": "SMALL",
+                "type": "MISSILE",
+                "mount": "HIDDEN",
+                "arc": 0,
+                "angle": 0,
+                "locations": [
+                        15.5,     -6.5
+                ]
+            }
   ],
   "engineSlots": [
     {

@@ -27,14 +27,16 @@ public class HSIEmergencyBarrier extends BaseShipSystemScript {
         } else {
             if (effectLevel >= 1) {
                 shield.getShield().addExtraShield(shield.getShield().getShieldCap() * BARRIER);
+                float time = (7f+shield.getRenderData().getSpreadLevel())*14f/24.5f;
+                shield.getRenderData().setReverseSpreadForTime(true,time);
                 /*if(shield.getShield().isShieldRegenBlocked()){
                     shield.getShield().getRegenCooldownTimer().setBrightness(1f);
                 }*/
             }
         }
-        if(effectLevel>0&&shield!=null){
-            shield.getRenderData().advance(-Global.getCombatEngine().getElapsedInLastFrame()*4f);
-        }
+        //if(effectLevel>0&&shield!=null){
+        //    shield.getRenderData().advance(-Global.getCombatEngine().getElapsedInLastFrame()*8f);
+        //}
     }
 
     public void unapply(MutableShipStatsAPI stats, String id) {

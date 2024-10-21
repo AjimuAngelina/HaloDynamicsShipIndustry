@@ -16,11 +16,15 @@ public class HSIThreatSharedData {
 
     public float getDMGToThis() {
         float sum = 0;
+        List<DamagingProjectileAPI> toRemove = new ArrayList<>();
         for (DamagingProjectileAPI proj : projs) {
             if (Global.getCombatEngine().isEntityInPlay(proj)) {
                 sum += proj.getDamageAmount();
+            }else{
+                toRemove.add(proj);
             }
         }
+        projs.removeAll(toRemove);
         return sum;
     }
 

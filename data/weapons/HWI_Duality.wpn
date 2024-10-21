@@ -10,6 +10,7 @@
   "turretGunSprite": "graphics/weapons/HWI_Duality_turret_recoil.png",
   "hardpointSprite": "graphics/weapons/HWI_Duality_hardpoint.png",
   "hardpointGunSprite": "graphics/weapons/HWI_Duality_hardpoint_recoil.png",
+  "everyFrameEffect": "data.weapons.scripts.HWIMGSystemWeapon",
   "visualRecoil": 5,
   "renderHints": [
     RENDER_BARREL_BELOW

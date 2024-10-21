@@ -47,9 +47,8 @@ public class HSIProtocalAssault extends HSIBaseWeaponModEffect{
     @Override
     public String getDescriptionParam(int index, ShipAPI.HullSize hullSize) {
         if(index==0) return (int)BUFF+"%";
-        if(index==1) return (int)BUFF+"%";
-        if(index==2) return (int)(lim*100f)+"%";
-        if(index==3) return (int)(600)+"";
+        if(index==1) return (int)(lim*100f)+"%";
+        if(index==2) return (int)(600)+"";
         return null;
     }
 }

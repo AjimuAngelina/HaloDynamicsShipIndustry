@@ -10,6 +10,12 @@ public class HSIAutoFireTargetingUnitData {
 
     private float dist;
 
+    public HSIAutoFireTargetingUnitData(CombatEntityAPI target,float score,float dist){
+        setTarget(target);
+        setScore(score);
+        setDist(dist);
+    }
+
     public CombatEntityAPI getTarget() {
         return target;
     }

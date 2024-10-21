@@ -29,6 +29,8 @@ public class HSISiegeModeAI implements ShipSystemAIScript {
 	private TimeoutTracker<Object> SiegeKeeper = new TimeoutTracker<>();
 	private static final Object KEY = new Object();
 
+	//private WeaponAPI mainWeapon;
+
 	public void init(ShipAPI ship, ShipSystemAPI system, ShipwideAIFlags flags, CombatEngineAPI engine) {
 		this.ship = ship;
 		this.flags = flags;
@@ -37,6 +39,7 @@ public class HSISiegeModeAI implements ShipSystemAIScript {
 		manager = engine.getFleetManager(ship.getOwner());
 		for (WeaponAPI weapon : ship.getAllWeapons()) {
 			range = Math.max(range, weapon.getRange());
+			//if(!weapon.isDecorative()) mainWeapon = weapon;
 		}
 	}
 
@@ -46,6 +49,7 @@ public class HSISiegeModeAI implements ShipSystemAIScript {
 		if (system.isCoolingDown())
 			return;
 		boolean shouldSiege = false;
+		if(!ship.getMutableStats().getWeaponRangeMultPastThreshold().isUnmodified()) return;
 		CombatTaskManagerAPI tasks = manager.getTaskManager(false);
 		AssignmentInfo assignment = tasks.getAssignmentFor(ship);
 		if (assignment != null && (assignment.getType() == CombatAssignmentType.CAPTURE

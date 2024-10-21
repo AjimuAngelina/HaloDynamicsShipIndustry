@@ -16,7 +16,8 @@ name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hid
 备件生产,HSI_SparePartProduction,2,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,data.hullmods.LogisticsMod.HSISparePartProduction,"舰队进入战斗消耗的战备值减少 %s ，最多累计至 %s 。
 舰队""战斗自动护理系统""可用数量 %s 。",,,graphics/icons/hullmods/HSI_SparePartProduction.png
 巨兽猎手,HSI_LeviathanHunter,2,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,data.hullmods.HSILeviathanHunter,"战术系统完全启动时，射程提高到 %s 。
-对主力舰和巡洋舰的伤害提高 %s 。",,,graphics/icons/hullmods/HSI_LeviathanHunter.png
+对主力舰和巡洋舰的伤害提高 %s 。
+安装 %s 时，战术系统无法启动，舰船进入机动模式，获得 %s 的最大航速和 %s 的机动性加成。",,,graphics/icons/hullmods/HSI_LeviathanHunter.png
 轻型雷击设计,HSI_LightTorpDesign,2,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,data.hullmods.HSILightTorpDesign,"制导导弹武器的装配点提高 %s 。可装填导弹无法再装填，获得相当于 %s 秒的备弹。
 
 与扩展发射架不兼容。
