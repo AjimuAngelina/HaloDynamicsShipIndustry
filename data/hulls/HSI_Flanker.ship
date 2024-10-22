@@ -11,6 +11,9 @@
   "shieldCenter": [0, 0],
   "shieldRadius": 29.5,
   "viewOffset": 0,
+  "builtInMods": [
+      "HSI_ReturnFighter"
+    ],
   "weaponSlots": [
     {
                 "id": "WS 000",
