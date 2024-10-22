@@ -217,6 +217,10 @@ public class HSIHaloV2 extends BaseHullMod {
                 desc.setColor(b);
             }
         }
+        tooltip.addSectionHeading(HSII18nUtil.getHullModString("HSIAdaption"), Alignment.MID,
+                opad + 7f);
+        LabelAPI desc2 = tooltip.addPara(HSII18nUtil.getHullModString("HSIAdaptionText"), opad, c,HSII18nUtil.getHullModString("HSIAdaption"));
+        desc2.setColor(b);
         for (HSIShieldModEffect se : LFD.getshieldModEffects(ship)) {
             HullModSpecAPI spec = se.getSpec();
             tooltip.addSectionHeading(spec.getDisplayName(),

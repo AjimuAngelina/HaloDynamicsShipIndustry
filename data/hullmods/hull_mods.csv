@@ -41,7 +41,7 @@ E.G.O,HSI_EGO,2,0,光环动力L部门,"special, no_drop, no_drop_salvage",,,,TRU
 ,,,,,,,,,,,,,,,,,,,
 #normal#,,,,,,,,,,,,,,,,,,,
 势不可挡,HSI_PowerOverwhelming,2,,光环动力舰船工业,"defensive,offensive",,15000,,TRUE,,5,10,15,25,data.hullmods.ShieldMod.HSIPowerOverwhelming,提高 %s 屏障容量，降低 %s 屏障恢复率。,,,graphics/icons/hullmods/HSI_PowerOverwhelming.png
-武器工业适配套件,HSI_WeaponIndAdaption,3,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,25000,,TRUE,TRUE,0,0,0,0,data.hullmods.HSIWeaponIndAdaption,将部分武器改装为武器工业提供的改造型号。,,,graphics/icons/hullmods/HSI_WeaponIndAdaption.png
+武器工业适配套件,HSI_WeaponIndAdaption,3,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,25000,TRUE,,,0,0,0,0,data.hullmods.HSIWeaponIndAdaption,将部分武器改装为武器工业提供的改造型号。,,,graphics/icons/hullmods/HSI_WeaponIndAdaption.png
 武器工业升级套件,HSI_WeaponIndUpgrades,3,,光环动力舰船工业,"special,req_spaceport,no_drop, no_drop_salvage",,35000,,TRUE,,5,8,14,20,data.hullmods.HSIWeaponIndUpgrades,激活武器的 %s 效果。,,,graphics/icons/hullmods/HSI_WeaponIndUpgrades.png
 硬化屏障,HSI_HardenShield,2,,光环动力舰船工业,"defensive,HSI_bp",,12000,,,,5,10,15,25,data.hullmods.ShieldMod.HSIHardenShield,"提高 %s 屏障强度，降低 %s 最大容量。
 超过 %s 的伤害降低 %s 或 %s ，取最高值。

@@ -159,7 +159,7 @@ public class HWIMGSystemWeapon implements EveryFrameWeaponEffectPlugin {
     public static class HWIMGSystemDataProvider{
         public static Map<String,HWIMGSystemData> data = new HashMap<>();
         static{
-            data.put("HWI_Duality",new HWIMGSystemData(2f,4,"HWI_MGSystem_M",0.25f,1100f,new ArrayList<Vector2f>(Arrays.asList(new Vector2f(-6,6)))));
+            data.put("HWI_Duality",new HWIMGSystemData(2f,4,"HWI_MGSystem_M",0.15f,1100f,new ArrayList<Vector2f>(Arrays.asList(new Vector2f(-6,6)))));
         }
     }
 

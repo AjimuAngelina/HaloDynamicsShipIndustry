@@ -56,7 +56,7 @@ public class HSITCEventFight extends BaseCommandPlugin{
                     defenders.getFleetData().addFleetMember("HSI_Weaver_Strike");
                     defenders.getFleetData().addFleetMember("HSI_Weaver_Strike");
                     defenders.getMemoryWithoutUpdate().set(MemFlags.MEMORY_KEY_NO_SHIP_RECOVERY, true);
-                    defenders.setName("猎手"); // 切换名字
+                    defenders.setName("猎物"); // 切换名字
                     defenders.setNoFactionInName(true); // 不显示势力
                     if (defenders.getInflater() instanceof DefaultFleetInflater) { // 不知道干啥 但是原版舰队有
                         DefaultFleetInflater dfi = (DefaultFleetInflater) defenders.getInflater();
@@ -89,6 +89,7 @@ public class HSITCEventFight extends BaseCommandPlugin{
                     extra1.setVariant(copy1, false, false); // 设置装配（不更新的）
                     extra1.setCaptain(ps1);
                     extra1.getRepairTracker().setCR(1f); // 为所有成员回满cr
+                    extra1.getStats().getHullDamageTakenMult().modifyMult("HSI_TC_EVENT_USE",0.25f);
 
                     dialog.setInteractionTarget(defenders);
 
@@ -134,7 +135,7 @@ public class HSITCEventFight extends BaseCommandPlugin{
                                     for (FleetMemberAPI member : Global.getSector().getPlayerFleet()
                                             .getMembersWithFightersCopy()) {
                                         member.getRepairTracker().setMothballed(false);
-                                        member.getRepairTracker().setCR(0.7f);
+                                        member.getRepairTracker().setCR(1f);
                                     }
                                     // battle_occured = true;
                                     // event.optionSelected("", OptionId.END);
@@ -157,7 +158,7 @@ public class HSITCEventFight extends BaseCommandPlugin{
                                     for (FleetMemberAPI member : Global.getSector().getPlayerFleet()
                                             .getMembersWithFightersCopy()) {
                                         member.getRepairTracker().setMothballed(false);
-                                        member.getRepairTracker().setCR(0.7f);
+                                        member.getRepairTracker().setCR(1f);
                                     }
                                     dialog.setPlugin(originalPlugin);
                                     dialog.setInteractionTarget(entity);

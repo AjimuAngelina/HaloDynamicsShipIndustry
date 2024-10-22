@@ -252,7 +252,12 @@
 		"HSI_ProtocalMeltdown_NoAMP": "不能安装高散射增幅器",
 
 		"HSIAdaption":"武器工业改装套组",
-		"HSIAdaptionText":"武器工业为舰载维护设施提供了可快速改装部分武器的套件蓝图。部分武器安装后会自动转换为改造版本，并可进一步升级。",
+		"HSIAdaptionText":"武器工业为舰载维护设施提供了可快速改装部分武器的套件蓝图。部分武器安装后会自动转换为改造版本。详情见 %s 模组。",
+		"HSIAdaptionText_mjolnir": "雷神炮。无改动。",
+		"HSIAdaptionText_needler": "轻/重型针刺。持续DPS不变，改为弹匣武器。",
+		"HSIAdaptionText_iral": "ir自动长矛。现在是点防御武器，射程降低，命中时造成小额破片伤害。",
+		"HSIAdaptionText_guardian": "保卫者PD。开火间隔提高。移除弹匣。",
+		"HSIAdaptionText_autopulse": "自动脉冲激光。伤害、幅伤比提高，射速、弹匣和弹匣恢复速度降低，dps略微降低。",
 
 		"HSIUpgrades":"可升级武器",
 		"HSIUpgradesEffect":"升级",
@@ -265,6 +270,7 @@
 		"HSIUpgradesHWI_mjolnir":"启用自动装填,但是伤害降低 33% ",
 		"HSIUpgradesEmpty":"没有可用的升级。安装具有升级词条的武器以适用此插件效果。",
 		"HSIUpgradesListTitle":"当前所有的可升级武器",
+
 
 		"HSIElegyHeading0":"灵视",
 		"HSIElegyDesc0":"锁定当前目标和附近结构最低的另一个敌对目标，这些目标受到 %s 伤害。",

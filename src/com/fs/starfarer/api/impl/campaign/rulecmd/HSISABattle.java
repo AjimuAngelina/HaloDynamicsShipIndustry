@@ -71,7 +71,7 @@ public class HSISABattle extends BaseCommandPlugin {
                 entity.getLocation(),
                 factionId,
                 null,
-                FleetTypes.PATROL_SMALL,
+                FleetTypes.PATROL_LARGE,
                 combat, // combatPts
                 0, // freighterPts
                 0, // tankerPts

@@ -49,7 +49,7 @@ public class HSIDeepDive extends BaseShipSystemScript {
             ship.setExtraAlphaMult(1 - ((ship.getOwner() == 0) ? ALPHA_MULT : 0.9f) * effectLevel);
             ship.setApplyExtraAlphaToEngines(true);
             ship.setForceHideFFOverlay(true);
-            //ship.setDrone(true);
+            ship.setDrone(true);
             if (engine.getPlayerShip() != null && engine.getPlayerShip().getShipTarget() == ship) {
                 engine.getPlayerShip().setShipTarget(null);
             }
@@ -77,7 +77,7 @@ public class HSIDeepDive extends BaseShipSystemScript {
         ship.setAlphaMult(1f);
         stats.getHullDamageTakenMult().unmodify(id);
         ship.setForceHideFFOverlay(false);
-        //ship.setDrone(false);
+        ship.setDrone(false);
         ship.setHullSize(shipSize);
         ship.getMutableStats().getMaxSpeed().unmodify(id);
         ship.getMutableStats().getAcceleration().unmodify(id);

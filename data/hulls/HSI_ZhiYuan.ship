@@ -18,7 +18,8 @@
     "viewOffset": 0,
     "builtInMods": [
         "HSI_Halo",
-        "HSI_Drift"
+        "HSI_Drift",
+        "HSI_DisplacerExtendFx"
     ],
     "builtInWeapons": {
         "WS0009": "HWI_Phenomenon",

@@ -479,9 +479,9 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 		for (FleetMemberAPI m : playerFleet.getMembersWithFightersCopy()) {
 			if (m.isFighterWing())
 				continue;
-			if (m.getHullSpec().getHints().contains(ShipTypeHints.UNBOARDABLE)
-					|| m.getHullSpec().getHints().contains(ShipTypeHints.HIDE_IN_CODEX)
-					|| m.getHullSpec().getTags().contains("restricted"))
+			if ((m.getHullSpec().getHints().contains(ShipTypeHints.UNBOARDABLE)
+					|| m.getHullSpec().getHints().contains(ShipTypeHints.HIDE_IN_CODEX))
+					&& m.getHullSpec().getTags().contains("restricted"))
 				rareships.add(m);
 		}
 		return rareships;
