@@ -5,34 +5,28 @@
   "type": "BALLISTIC",
   "mountTypeOverride": "HYBRID",
   "size": "MEDIUM",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HWIMGSystemWeapon",
   "displayArcRadius": 500,
   "turretSprite": "graphics/weapons/HWI_Duality_turret.png",
   "turretGunSprite": "graphics/weapons/HWI_Duality_turret_recoil.png",
   "hardpointSprite": "graphics/weapons/HWI_Duality_hardpoint.png",
   "hardpointGunSprite": "graphics/weapons/HWI_Duality_hardpoint_recoil.png",
-  "everyFrameEffect": "data.weapons.scripts.HWIMGSystemWeapon",
   "visualRecoil": 5,
   "renderHints": [
     RENDER_BARREL_BELOW
   ],
   "turretOffsets": [
-    12.5,
-    -0.5,
-    14.5,
-    -3.5
+    17,
+    -5.5
   ],
   "turretAngleOffsets": [
-    0,
     0
   ],
   "hardpointOffsets": [
-    19.5,
-    -0.5,
-    21.5,
-    -3.5
+    26,
+    -5.5
   ],
   "hardpointAngleOffsets": [
-    0,
     0
   ],
   "barrelMode": "ALTERNATING",

@@ -1,0 +1,13 @@
+{
+	"id":"HSI_UplinkFireControl",
+	"type":"STAT_MOD",
+	"aiType":"CUSTOM",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIFullEngageAI",
+	
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIUplikeFireControl",
+	
+
+	"useSound":"system_temporalshell",
+	"deactivateSound":"system_temporalshell_off",
+	"outOfUsesSound":"gun_out_of_ammo",
+}

@@ -4,7 +4,7 @@
 	#"missileType":"MISSILE",
 	#"missileType":"HEATSEEKER",
 	"missileType":"CIRCLE_TARGET",
-	"onFireEffect":"com.fs.starfarer.api.impl.combat.dem.DEMEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HSIDancingButterflyOnfire",
 	"behaviorSpec":{"behavior":"CUSTOM",
 		"circleRadius":[0,50],
 		"angledApproachDist":[900,1200],
@@ -45,18 +45,18 @@
 				    "style":"CUSTOM",
 					"styleSpec":{
 						"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
-						"engineColor":[255,255,255,255],
-						"contrailDuration":1,
-						"contrailWidthMult":1,
-						"contrailWidthAddedFractionAtEnd":2.5,  # can be negative. makes trail spread out/narrow at the end
+						"engineColor":[255,255,255,0],
+						"contrailDuration":0,
+						"contrailWidthMult":0,
+						"contrailWidthAddedFractionAtEnd":0,  # can be negative. makes trail spread out/narrow at the end
 						"contrailMinSeg":5, # min segment length, in pixels
 						"contrailMaxSpeedMult":0.5f,
 						"contrailAngularVelocityMult":0.5f,
-						"contrailColor":[255,255,255,75],
+						"contrailColor":[255,255,255,0],
 						"type":"SMOKE" # GLOW or SMOKE; additive or regular blend mode
 					},
-				    "width":4.0,
-				    "length":20.0,
+				    "width":0.0,
+				    "length":0.0,
 				    "angle":180.0},
 				    ]
 }

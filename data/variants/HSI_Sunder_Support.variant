@@ -1,12 +1,15 @@
 {
     "displayName": "Support",
-    "fluxCapacitors": 10,
+    "fluxCapacitors": 18,
     "fluxVents": 0,
     "goalVariant": true,
     "hullId": "HSI_Sunder",
     "hullMods": [
-        "converted_hangar",
         "HSI_EnhancedShield",
+        "advancedoptics",
+        "targetingunit",
+        "converted_hangar",
+        "HSI_ProtocalSuppression"
     ],
     "permaMods": [],
     "sMods": [],
@@ -20,36 +23,19 @@
         {
             "autofire": false,
             "mode": "LINKED",
-            "weapons": {"WS0002": "HWI_Wingman"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0003": "HWI_Wingman"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0006": "HWI_Wingman"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0007": "HWI_Wingman"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0008": "HWI_Wingman"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
             "weapons": {
                 "WS0004": "HWI_Stella",
                 "WS0005": "HWI_Stella"
             }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0006": "taclaser",
+                "WS0007": "taclaser"
+            }
         }
     ],
-    "wings": ["broadsword_wing"]
+    "wings": ["HSI_Maid_wing"]
 }

@@ -1,35 +1,27 @@
 package com.fs.starfarer.api.impl.campaign.rulecmd;
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.campaign.CargoAPI;
+import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.CargoAPI.CargoItemType;
-import com.fs.starfarer.api.campaign.CargoPickerListener;
-import com.fs.starfarer.api.campaign.CargoStackAPI;
-import com.fs.starfarer.api.campaign.FactionAPI;
-import com.fs.starfarer.api.campaign.InteractionDialogAPI;
-import com.fs.starfarer.api.campaign.SpecialItemData;
-import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
-import com.fs.starfarer.api.impl.campaign.ids.Strings;
 import com.fs.starfarer.api.impl.campaign.rulecmd.HSISAShopComm.Type;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Misc.Token;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
 
-import data.kit.HSII18nUtil;
+import java.util.*;
 
 public class HSISAShop extends BaseCommandPlugin {
 
     public static Map<HSISAShopComm, Integer> COMM = new HashMap<>();
     static {
-        COMM.put(new HSISAShopComm("ButterFly", "HSI_T_01_68", Type.SHIP, 8000, 1), 1);
-        COMM.put(new HSISAShopComm("FM", "HWI_FirstMantitude", Type.WEAPON, 4000, 1), 2);
-        COMM.put(new HSISAShopComm("POS", "HWI_POS_Pod", Type.WEAPON, 1000, 1), 4);
+        COMM.put(new HSISAShopComm("ButterFly", "HSI_T_01_68", Type.SHIP, 9, 1), 1);
+        COMM.put(new HSISAShopComm("FM", "HWI_FirstMantitude", Type.WEAPON, 3, 1), 2);
+        //COMM.put(new HSISAShopComm("POS", "HWI_POS_Pod", Type.WEAPON, 1, 2), 2);
+        COMM.put(new HSISAShopComm("DAYTIME","HSI_DayTime_wing",Type.FIGHTER,5,1),1);
+        COMM.put(new HSISAShopComm("AB", "HWI_ArcBlaster", Type.WEAPON, 2, 1), 1);
+        //COMM.put(new HSISAShopComm("Apostle", "HSI_Apostle", Type.SHIP, 0, 1,"$HSI_TTMission_Finished"), 1);
     }
 
     public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Token> params,
@@ -51,6 +43,11 @@ public class HSISAShop extends BaseCommandPlugin {
         Iterator<HSISAShopComm> comms = COMM.keySet().iterator();
         while (comms.hasNext()) {
             HSISAShopComm c = comms.next();
+            if(!Objects.equals(c.globalFlag, "NAN")){
+                if(!global.contains(c.globalFlag)){
+                    continue;
+                }
+            }
             if (global.contains("$HSISA_" + c.id)) {
                 int num = global.getInt("$HSISA_" + c.id);
                 if (num > 0) {
@@ -64,6 +61,9 @@ public class HSISAShop extends BaseCommandPlugin {
                             break;
                         case WEAPON:
                             cargo.addItems(CargoItemType.WEAPONS, c.spec, num);
+                            break;
+                        case FIGHTER:
+                            cargo.addItems(CargoItemType.FIGHTER_CHIP,c.spec,num);
                             break;
                         default:
                             break;
@@ -84,6 +84,9 @@ public class HSISAShop extends BaseCommandPlugin {
                             break;
                         case WEAPON:
                             cargo.addItems(CargoItemType.WEAPONS, c.spec, num);
+                            break;
+                        case FIGHTER:
+                            cargo.addItems(CargoItemType.FIGHTER_CHIP,c.spec,num);
                             break;
                         default:
                             break;
@@ -120,6 +123,12 @@ public class HSISAShop extends BaseCommandPlugin {
                         }
                     }
                     break;
+                case FIGHTER:
+                    if (stack.isFighterWingStack()) {
+                        if (stack.getFighterWingSpecIfWing().getId().equals(c.spec)) {
+                            return c;
+                        }
+                    }
                 default:
                     break;
 

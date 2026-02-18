@@ -1,32 +1,31 @@
 {
     "displayName": "Support",
-    "fluxCapacitors": 0,
-    "fluxVents": 5,
-    "goalVariant": true,
+    "fluxCapacitors": 50,
+    "fluxVents": 21,
     "hullId": "HSI_FengYue",
+    "goalVariant": true,
     "hullMods": [
-        "HSI_DGS",
-        "missleracks",
-        "HSI_HardenShield"
+        "HSI_HardenShield",
+        "HSI_ProtocalSuppression"
     ],
     "permaMods": [],
     "sMods": [],
     "variantId": "HSI_FengYue_Support",
     "weaponGroups": [
         {
-            "autofire": false,
+            "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0001": "squall",
-                "WS0002": "squall"
+                "WS0001": "HWI_tachyonlance",
+                "WS0002": "HWI_tachyonlance"
             }
         },
         {
-            "autofire": false,
+            "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0003": "HWI_Fireworks_M",
-                "WS0004": "HWI_Fireworks_M"
+                "WS0003": "HWI_hveldriver",
+                "WS0004": "HWI_hveldriver"
             }
         },
         {
@@ -36,21 +35,16 @@
                 "WS0005": "HWI_Duality",
                 "WS0006": "HWI_Duality"
             }
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0007": "HWI_TurbocannonSPD"}
         }
     ],
     "wings": [
-        "HSI_Apocalyse_Wing",
-        "HSI_Apocalyse_Wing",
-        "HSI_Thor_Wing",
-        "HSI_Thor_Wing",
-        "HSI_Apocalyse_Wing",
-        "HSI_Apocalyse_Wing",
-        "HSI_Thor_Wing",
-        "HSI_Thor_Wing"
+        "HSI_Flanker_wing",
+        "HSI_Flanker_wing",
+        "HSI_Flanker_wing",
+        "HSI_Flanker_wing",
+        "HSI_Flanker_wing",
+        "HSI_Flanker_wing",
+        "HSI_Flanker_wing",
+        "HSI_Flanker_wing"
     ]
 }

@@ -3,7 +3,7 @@
   "specClass": "beam",
   "type": "ENERGY",
   "size": "LARGE",
-  "beamEffect": "data.weapons.scripts.beam.HWIFMBeamEffect",
+  "beamEffect": "org.ajimu.HaloDynamics.weapons.scripts.beam.HWIFMBeamEffect",
   "collisionClass": "RAY",
   "collisionClassByFighter": "RAY_FIGHTER",
   "turretSprite": "graphics/weapons/HWI_FM_turret.png",
@@ -16,24 +16,21 @@
   ],
   "hitGlowRadius": 350,
   "turretOffsets": [
-    26,
+    21,
     0
   ],
   "turretAngleOffsets": [
     0
   ],
   "hardpointOffsets": [
-    33,
+    35,
     0
   ],
   "hardpointAngleOffsets": [
     0
   ],
   "fringeColor": [
-    85,
-    110,
-    255,
-    225
+    85,110,255,225
   ],
   "coreColor": [
     205,

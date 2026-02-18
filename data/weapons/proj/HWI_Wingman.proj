@@ -22,7 +22,10 @@
 									 "useDetailedExplosion":false,
 									 "useDetailedExplosionColorAlpha":false,
 									 },
-					"onExplosionEffect":"data.weapons.scripts.proj.HWIWingmanEffect",
+					"onExplosionEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIWingmanEffect",
+					"droneId":"HSI_Wingman",
+					"weaponId":"pdburst",
+					"defaultAI":false
 	},
 	#"maxFlightTime":10,
 	"sprite":"graphics/missiles/HWI_WingmanDEM.png",

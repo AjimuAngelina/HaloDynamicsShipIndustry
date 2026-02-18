@@ -6,7 +6,7 @@
   "mountTypeOverride": "HYBRID",
   "size": "LARGE",
   "turretSprite": "graphics/weapons/HWI_HammerOfHumanity.png",
-  "everyFrameEffect": "data.weapons.scripts.HWIHOHWeapon",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HWIHOHWeapon",
   "hardpointSprite": "graphics/fx/empty.png",
   "renderHints": [
     RENDER_BARREL_BELOW
@@ -41,5 +41,8 @@
       255,
       245
     ]
-  }
+  },
+  "fireSoundOne":"high_intensity_laser_loop",
+  #"fireSoundTwo":"gigacannon_fire",
+  "fireSoundTwo":"plasma_cannon_fire",
 }

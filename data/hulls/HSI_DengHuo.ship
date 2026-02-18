@@ -16,12 +16,12 @@
     "advancedcore",
     "civgrade"
   ],
-  "builtInWeapons": {
-    "WS00A": "HSI_LED"
-  },
   "builtInWings": [
     "terminator_wing"
   ],
+  "builtInWeapons": {
+    "WS00A": "HSI_LED"
+  },
   "weaponSlots": [
     {
       "id": "WS0001",
@@ -100,79 +100,55 @@
       "width": 24,
       "angle": -180,
       "contrailSize": 24,
-      "style": "HSI_TECH"
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-79.5, 19.5],
-      "length": 32,
-      "width": 24,
-      "angle": -180,
-      "contrailSize": 24,
-      "style": "HSI_TECH"
+      "location": [-80, 20.5],
+      "length": 54.554645,
+      "width": 12.048312,
+      "angle": 179.5,
+      "contrailSize": 12.048312,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-79.5, -19.5],
-      "length": 32,
-      "width": 24,
-      "angle": 180,
-      "contrailSize": 24,
-      "style": "HSI_TECH"
+      "location": [-80, -20.5],
+      "length": 54.554645,
+      "width": 12.048312,
+      "angle": -179.5,
+      "contrailSize": 12.048312,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-79.5, 19],
-      "length": 49.442371,
-      "width": 5.639834,
-      "angle": -180,
-      "contrailSize": 5.639834,
-      "style": "HSI_TECH"
+      "location": [-80, 19.5],
+      "length": 37.620743,
+      "width": 27.344444,
+      "angle": 179.5,
+      "contrailSize": 27.344444,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-79.5, -19],
-      "length": 49.442371,
-      "width": 5.639834,
-      "angle": 180,
-      "contrailSize": 5.639834,
-      "style": "HSI_TECH"
+      "location": [-80, -19.5],
+      "length": 37.620743,
+      "width": 27.344444,
+      "angle": -179.5,
+      "contrailSize": 27.344444,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-74, -1],
-      "length": 40,
-      "width": 6,
-      "angle": -180,
-      "contrailSize": 6,
-      "style": "HSI_TECH"
+      "location": [-82, 20],
+      "length": 6.822634,
+      "width": 73.883736,
+      "angle": 179.5,
+      "contrailSize": 73.883736,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-89, 19],
-      "length": 3,
-      "width": 38,
-      "angle": -180,
-      "contrailSize": 38,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-89, -19],
-      "length": 3,
-      "width": 38,
-      "angle": 180,
-      "contrailSize": 38,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-94.5, 19],
-      "length": 2,
-      "width": 26,
-      "angle": -180,
-      "contrailSize": 26,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-94.5, -19],
-      "length": 2,
-      "width": 26,
-      "angle": 180,
-      "contrailSize": 26,
-      "style": "HSI_TECH"
+      "location": [-82, -20],
+      "length": 6.822634,
+      "width": 73.883736,
+      "angle": -179.5,
+      "contrailSize": 73.883736,
+      "style": "HSI_TECH_PARTICLE"
     }
   ],
   "bounds": [

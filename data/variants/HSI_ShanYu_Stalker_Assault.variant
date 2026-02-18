@@ -1,63 +1,54 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 37,
-    "fluxVents": 50,
+    "fluxCapacitors": 50,
+    "fluxVents": 40,
     "goalVariant": true,
     "hullId": "HSI_ShanYu_Stalker",
     "hullMods": [
-        "HSI_ProtocalAssault",
-        "missleracks",
+        "missile_autoloader",
+        "HSI_EnhancedShield",
+        "HSI_ProtocalAssault"
     ],
     "permaMods": [],
     "sMods": [],
-    "suppressedMods": [],
     "variantId": "HSI_ShanYu_Stalker_Assault",
     "weaponGroups": [
         {
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS0001": "heavyblaster",
+                "WS0011": "HWI_Fireworks_S",
+                "WS0012": "HWI_Fireworks_S",
+                "WS0014": "HWI_Fireworks_S",
+                "WS0015": "HWI_Fireworks_S",
+                "WS0016": "HWI_Fireworks_S"
             }
         },
         {
             "autofire": false,
             "mode": "LINKED",
-            "weapons": {
-                "WS0012": "reaper",
-                "WS0011": "reaper",
-                "WS0014": "reaper",
-                "WS0013": "reaper",
-                "WS0016": "reaper",
-                "WS0015": "reaper",
-            }
+            "weapons": {"WS0002": "HWI_heavyblaster"}
         },
         {
-            "autofire": true,
+            "autofire": false,
             "mode": "LINKED",
-            "weapons": {
-                "WS0003": "HWI_heavyneedler",
-                "WS0002": "HWI_heavyneedler",
-            }
+            "weapons": {"WS0003": "HWI_ionpulser"}
         },
         {
-            "autofire": true,
+            "autofire": false,
             "mode": "LINKED",
-            "weapons": {
-                "WS0005": "heavyblaster",
-                "WS0006": "heavyblaster",
-            }
+            "weapons": {"WS0001": "HWI_ionpulser"}
         },
         {
-            "autofire": true,
+            "autofire": false,
             "mode": "LINKED",
-            "weapons": {
-                "WS0004": "HWI_Duality",
-            }
+            "weapons": {"WS0005": "HWI_heavyblaster"}
         },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS0006": "HWI_heavyblaster"}
+        }
     ],
-    "wings": [
-        "HSI_Mayfly_Wing",
-    ],
-    "modules": [],
+    "wings": ["sarissa_wing"]
 }

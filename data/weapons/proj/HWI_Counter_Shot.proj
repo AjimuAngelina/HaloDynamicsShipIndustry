@@ -2,12 +2,12 @@
 	"id":"HWI_Counter_Shot",
 	"specClass":"missile",
 	"missileType":"BOMB",
-	"onFireEffect":"data.weapons.scripts.proj.HWITimeFuseProjectile",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWITimeFuseProjectile",
 	"sprite":"graphics/missiles/rift_torpedo.png",
 	"size":[14,14],	
 	"center":[7,7],
 	"collisionRadius":8,
-	"collisionClass":"MISSILE_NO_FF",
+	"collisionClass":"PROJECTILE_FIGHTER",
 	"explosionColor":[95,95,255,255],  # purely visual, will get a white additively blended core on top of this color
 	"explosionRadius":200, # purely visual
 	"fizzleOnReachingWeaponRange":true,
@@ -23,7 +23,7 @@
 					"range":0,
 					"vsMissileRange":0,
 					"explosionSpec":{"duration":0.12f,
-									 "radius":150,
+									 "radius":200,
 					 				"coreRadius":125,# full damage within core radius - also equal to proximity fuse range
 									 "collisionClass":PROJECTILE_FIGHTER,
 									 "collisionClassByFighter":PROJECTILE_FIGHTER,

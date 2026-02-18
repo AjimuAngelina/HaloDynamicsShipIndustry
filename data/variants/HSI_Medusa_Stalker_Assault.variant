@@ -1,58 +1,42 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 20,
-    "fluxVents": 20,
+    "fluxCapacitors": 14,
+    "fluxVents": 16,
     "goalVariant": true,
     "hullId": "HSI_Medusa_Stalker",
     "hullMods": [
         "HSI_EnhancedShield",
-        "targetingunit",
+        "converted_hangar",
+        "HSI_ProtocalAssault"
     ],
     "permaMods": [],
     "sMods": [],
-    "suppressedMods": [],
     "variantId": "HSI_Medusa_Stalker_Assault",
     "weaponGroups": [
         {
-            "autofire": true,
+            "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS0001": "heavyblaster",
+                "WS0008": "HWI_amblaster",
+                "WS0009": "HWI_amblaster"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0002": "ionpulser",
+                "WS0001": "HWI_ionpulser",
+                "WS0002": "HWI_ionpulser"
             }
         },
         {
-            "autofire": true,
+            "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS0009": "HWI_lightneedler",
-                "WS0008": "HWI_lightneedler",
+                "WS0003": "HWI_amblaster",
+                "WS0004": "HWI_amblaster"
             }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0003": "HWI_IonLance",
-                "WS0004": "HWI_IonLance",
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0005": "mininglaser",
-                "WS0007": "mininglaser",
-                "WS0006": "mininglaser",
-            }
-        },
+        }
     ],
-    "wings": [],
-    "modules": [],
+    "wings": ["HSI_Maid_wing"]
 }

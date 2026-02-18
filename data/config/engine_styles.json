@@ -14,8 +14,8 @@
 		"glowSizeMult":0.5f,
 		"glowAlternateColor":[50,50,255,50],
 		"engineColor":[100,165,255,255],
-		"contrailCampaignColor":[100,165,255,75],
-	},	
+		"contrailCampaignColor":[100,165,255,255]
+},
 	"HSI_TECH_CONTRAIL":{
 		"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
 		"contrailDuration":1.5,
@@ -34,7 +34,7 @@
 		"glowAlternateColor":[50,50,255,255],
 		"engineColor":[100,165,255,100],
 		"contrailCampaignColor":[100,165,255,75],
-	},	
+	},
 	"HSI_PURE_CONTRAIL":{
 		"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
 		"contrailDuration":2.0f,
@@ -50,9 +50,78 @@
 		"glowOutline":"graphics/fx/empty.png",
 		"omegaMode":true,
 		"glowSizeMult":0.5f,
-		"glowAlternateColor":[255,105,115,220],
-		"engineColor":[255,105,115,220],
-		"contrailCampaignColor":[255,105,115,220],
+		"glowAlternateColor":[50,50,255,50],
+		"engineColor":[100,165,255,255],
+		"contrailCampaignColor":[100,165,255,255],
+	},
+	"HSI_TECH_PARTICLE":{
+		#"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
+		"contrailColor":[100,165,255,0],
+		"type":"GLOW", # GLOW or SMOKE; additive or regular blend mode
+		"contrailParticleSizeMult":3,
+		"contrailParticleDuration":1,
+		"contrailParticleFinalSizeMult":2f,
+		"contrailMaxSpeedMult":2f,
+		"contrailAngularVelocityMult":0.5f,
+		"glowSprite":"graphics/fx/HSI_TechParticleGlow.png",
+		"glowOutline":"graphics/fx/HSI_TechParticleFlame.png",
+		"omegaMode":true,
+		"glowSizeMult":0.5f,
+		"glowAlternateColor":[50,50,255,50],
+		"engineColor":[100,165,255,255],
+		"contrailCampaignColor":[100,165,255,75],
 	},	
+	"HSI_TECH_PARTICLE_2":{
+		#"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
+		"contrailColor":[100,165,255,0],
+		"type":"GLOW", # GLOW or SMOKE; additive or regular blend mode
+		"contrailParticleSizeMult":3,
+		"contrailParticleDuration":1,
+		"contrailParticleFinalSizeMult":2f,
+		"contrailMaxSpeedMult":2f,
+		"contrailAngularVelocityMult":0.5f,
+		"glowSprite":"graphics/fx/HSI_TechParticleGlow.png",
+		"glowOutline":"graphics/fx/empty.png",
+		"omegaMode":true,
+		"glowSizeMult":0.5f,
+		"glowAlternateColor":[50,50,255,50],
+		"engineColor":[100,165,255,255],
+		"contrailCampaignColor":[100,165,255,75],
+	},
+	"HSI_TECH_PARTICLE_CONTRAIL":{
+	"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
+	"contrailColor":[100,165,255,0],
+	"type":"GLOW", # GLOW or SMOKE; additive or regular blend mode
+	"contrailDuration":3.0f,
+	"contrailWidthMult":4f,
+	"contrailWidthAddedFractionAtEnd":0f,  # can be negative. makes trail spread out/narrow at the end
+	"contrailMinSeg":5, # min segment length, in pixels
+	"contrailMaxSpeedMult":1.25f,
+	"contrailAngularVelocityMult":1.25f,
+	"glowSprite":"graphics/fx/HSI_TechParticleGlow.png",
+	"glowOutline":"graphics/fx/HSI_TechParticleFlame.png",
+	"omegaMode":true,
+	"glowSizeMult":0.5f,
+	"glowAlternateColor":[50,50,255,50],
+	"engineColor":[100,165,255,255],
+	"contrailCampaignColor":[100,165,255,75],
+	},
+"HSI_TECH_PARTICLE_3":{
+#"mode":"QUAD_STRIP", # PARTICLES or QUAD_STRIP, determines which params are used
+"contrailColor":[225, 75, 75, 0],
+"type":"GLOW", # GLOW or SMOKE; additive or regular blend mode
+"contrailParticleSizeMult":3,
+"contrailParticleDuration":1,
+"contrailParticleFinalSizeMult":2f,
+"contrailMaxSpeedMult":2f,
+"contrailAngularVelocityMult":0.5f,
+"glowSprite":"graphics/fx/HSI_TechParticleGlow.png",
+"glowOutline":"graphics/fx/empty.png",
+"omegaMode":true,
+"glowSizeMult":0.5f,
+"glowAlternateColor":[200, 25, 25,50],
+"engineColor":[253, 44, 44, 255],
+"contrailCampaignColor":[253, 44, 44, 255],
+}
 }
 

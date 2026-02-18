@@ -4,22 +4,22 @@
   "projectileSpecId": "canister_flak_proj",
   "type": "MISSILE",
   "size": "SMALL",
-  "everyFrameEffect": "data.weapons.scripts.HSIApocalypseLA",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HSIApocalypseLA",
   "turretSprite": "graphics/weapons/Apocalypse/HSI_Apocalypse_LA.png",
   "hardpointSprite": "graphics/weapons/Apocalypse/HSI_Apocalypse_LA.png",
   "turretOffsets": [
-    17.5,
+    17,
     -10
   ],
   "turretAngleOffsets": [
-    -38.5
+    -90
   ],
   "hardpointOffsets": [
-    11,
-    -14.5
+    34,
+    -11
   ],
   "hardpointAngleOffsets": [
-    -60.5
+    -90
   ],
   "barrelMode": "ALTERNATING",
   "animationType": "SMOKE",

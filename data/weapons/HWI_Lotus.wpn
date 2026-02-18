@@ -1,0 +1,54 @@
+{
+  "id": "HWI_Lotus",
+  "specClass": "projectile",
+  "projectileSpecId": "HWI_Lotus_shot",
+  "type": "MISSILE",
+  "mountTypeOverride": "HYBRID",
+  "size": "LARGE",
+  "turretSprite": "graphics/weapons/HWI_Lotus/HWI_Lotus_turret00.png",
+  "hardpointSprite": "graphics/weapons/HWI_Lotus/HWI_Lotus_hardpoint00.png",
+  "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.HWILotusEffect",
+  "turretOffsets": [
+    4,
+    3,
+    4,
+    -3
+  ],
+  "turretAngleOffsets": [
+    0,
+    0
+  ],
+  "hardpointOffsets": [
+    14,
+    3,
+    14,
+    -3
+  ],
+  "hardpointAngleOffsets": [
+    0,
+    0
+  ],
+  "barrelMode": "ALTERNATING",
+  "numFrames":6,
+  "frameRate":0,
+  "autocharge": true,
+  "animationType": "SMOKE",
+  "smokeSpec": {
+    "particleSizeMin": 10,
+    "particleSizeRange": 14,
+    "cloudParticleCount": 3,
+    "cloudDuration": 1.5,
+    "cloudRadius": 12,
+    "blowbackParticleCount": 3,
+    "blowbackDuration": 0.45,
+    "blowbackLength": 20,
+    "blowbackSpread": 6,
+    "particleColor": [
+      190,
+      180,
+      160,
+      95
+    ]
+  },
+  "fireSoundTwo": "annihilator_fire"
+}

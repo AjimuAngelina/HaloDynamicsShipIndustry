@@ -1,7 +1,7 @@
 {
     "hullName": "ShuoYeYu",
     "hullId": "HSI_ShuoYeYu",
-    "hullSize": "CAPITAL_SHIP",
+    "hullSize": "CRUISER",
     "style": "HSI_TECH",
     "spriteName": "graphics/ships/HSI_ShuoYeYu.png",
     "height": 319,
@@ -21,7 +21,7 @@
         "HSI_HiddenHardpoint"
     ],
     "builtInWings": [],
-    "builtInModules": null,
+     
     "weaponSlots": [
         {
             "id": "WS0001",
@@ -221,7 +221,7 @@
             "width": 10,
             "angle": 180,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -231,7 +231,7 @@
             "width": 10,
             "angle": 180,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -241,7 +241,7 @@
             "width": 15,
             "angle": 180,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -251,7 +251,7 @@
             "width": 15,
             "angle": 180,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -261,7 +261,7 @@
             "width": 10,
             "angle": 146,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -271,7 +271,7 @@
             "width": 10,
             "angle": 214,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -281,7 +281,7 @@
             "width": 7,
             "angle": 180,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -291,7 +291,7 @@
             "width": 7,
             "angle": 180,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -301,7 +301,7 @@
             "width": 7,
             "angle": 180,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -311,7 +311,7 @@
             "width": 7,
             "angle": 180,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -321,7 +321,7 @@
             "width": 4,
             "angle": 146,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -331,7 +331,7 @@
             "width": 4,
             "angle": 214,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -341,7 +341,7 @@
             "width": 4,
             "angle": 146,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         },
         {
             "location": [
@@ -351,7 +351,7 @@
             "width": 4,
             "angle": 214,
             "contrailSize": 12,
-            "style": "HSI_TECH"
+            "style": "HSI_TECH_PARTICLE"
         }
     ],
     "bounds": [

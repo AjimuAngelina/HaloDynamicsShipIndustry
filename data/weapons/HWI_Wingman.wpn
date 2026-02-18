@@ -1,7 +1,7 @@
 {
   "id": "HWI_Wingman",
-  "specClass":"projectile",
-  "projectileSpecId":"HWI_Wingman",
+  "specClass": "projectile",
+  "projectileSpecId": "HWI_Wingman",
   "type": "ENERGY",
   "size": "SMALL",
   "turretSprite": "graphics/weapons/HWI_Wingman_turret.png",
@@ -10,15 +10,15 @@
     RENDER_LOADED_MISSILES
   ],
   "turretOffsets": [
-    10.5,
-    -2
+    -2,
+    0
   ],
   "turretAngleOffsets": [
     0
   ],
   "hardpointOffsets": [
-    13.5,
-    -2
+    3,
+    0
   ],
   "hardpointAngleOffsets": [
     0

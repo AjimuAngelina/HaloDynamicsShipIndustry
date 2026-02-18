@@ -1,7 +1,7 @@
 {
     "displayName": "Elite",
-    "fluxCapacitors": 15,
-    "fluxVents": 9,
+    "fluxCapacitors": 22,
+    "fluxVents": 0,
     "hullId": "HSI_T_01_68",
     "hullMods": [
         "HSI_EnhancedShield",
@@ -39,8 +39,8 @@
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0011": "HWI_lightneedler",
-                "WS0012": "HWI_lightneedler"
+                "WS0011": "lightneedler",
+                "WS0012": "lightneedler"
             }
         },
         {
@@ -50,16 +50,6 @@
                 "WS0003": "cryoblaster",
                 "WS0004": "cryoblaster"
             }
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0010": "HWI_TurbocannonSPD"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0009": "HWI_TurbocannonSPD"}
         }
     ],
     "wings": []

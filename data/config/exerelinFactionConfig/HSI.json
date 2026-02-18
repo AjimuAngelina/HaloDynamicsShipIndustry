@@ -28,7 +28,7 @@
         "diplomatic":0.5,
         "ideological":0.5
     },
-    "diplomacyTraits":["law_and_order","stalwart","neutralist","helps_allies"],
+    "diplomacyTraits":["law_and_order","stalwart","helps_allies","lowprofile","devious"],
     
     "groundBattleSettings":{
         "moraleDamageTakenMult":0.5

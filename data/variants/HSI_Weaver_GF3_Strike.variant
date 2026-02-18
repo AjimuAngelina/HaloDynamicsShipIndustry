@@ -1,14 +1,13 @@
 {
     "displayName": "Strike",
-    "fluxCapacitors": 0,
-    "fluxVents": 10,
+    "fluxCapacitors": 20,
+    "fluxVents": 3,
     "goalVariant": true,
     "hullId": "HSI_Weaver_GF3",
     "hullMods": [
-        "missleracks",
-        "converted_hangar",
-        "HSI_HardenShield",
-        "targetingunit"
+        "safetyoverrides",
+        "HSI_EnhancedShield",
+        "HSI_ProtocalAssault"
     ],
     "permaMods": [],
     "sMods": [],
@@ -18,16 +17,10 @@
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS0003": "HWI_Fireworks_M",
-                "WS0004": "HWI_Fireworks_M"
-            }
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {
                 "WS0001": "HWI_Fireworks_S",
                 "WS0002": "HWI_Fireworks_S",
+                "WS0003": "HWI_Fireworks_M",
+                "WS0004": "HWI_Fireworks_M",
                 "WS0005": "HWI_Fireworks_S",
                 "WS0006": "HWI_Fireworks_S"
             }
@@ -35,13 +28,17 @@
         {
             "autofire": false,
             "mode": "LINKED",
-            "weapons": {"WS0009": "HWI_heavyneedler"}
+            "weapons": {"WS0010": "HWI_ionpulser"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS0009": "HWI_hveldriver"}
         },
         {
             "autofire": false,
             "mode": "LINKED",
-            "weapons": {"WS0010": "HWI_heavyneedler"}
+            "weapons": {"WS0007": "HWI_ionpulser"}
         }
-    ],
-    "wings": ["broadsword_wing"]
+    ]
 }

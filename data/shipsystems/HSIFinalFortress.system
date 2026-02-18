@@ -1,0 +1,15 @@
+{
+	"id":"HSI_FinalFortress",
+	"type":"STAT_MOD",
+	"aiType":"CUSTOM",
+	"aiScript":"org.ajimu.HaloDynamics.ai.HSISystemAI.HSIDodgeFighterAI",
+	
+	"statsScript":"org.ajimu.HaloDynamics.shipsystems.scripts.HSIFinalFortress",
+	
+
+	"fadeActivationSoundOnChargedown":true,
+	"useSound":"system_damper",
+	"loopSound":"system_damper_loop",
+	"deactivateSound":"system_damper_off",
+	"outOfUsesSound":"gun_out_of_ammo",
+}

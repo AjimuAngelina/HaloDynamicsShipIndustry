@@ -46,43 +46,19 @@
   "engineSlots": [
     {
       "location": [-24, 0.5],
-      "length": 24.5,
-      "width": 18,
+      "length": 74,
+      "width": 29,
       "angle": 180,
-      "contrailSize": 18,
-      "style": "HSI_TECH"
+      "contrailSize": 29,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-29, 0.5],
-      "length": 14,
-      "width": 4,
-      "angle": 90,
-      "contrailSize": 4,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-29, -0.5],
-      "length": 14,
-      "width": 4,
-      "angle": -90,
-      "contrailSize": 4,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-34, 1],
-      "length": 17,
-      "width": 1,
-      "angle": 90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-34, -1],
-      "length": 17,
-      "width": 1,
-      "angle": -90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
+      "location": [-32.5, 0.5],
+      "length": 7.5,
+      "width": 75,
+      "angle": 180,
+      "contrailSize": 75,
+      "style": "HSI_TECH_PARTICLE"
     }
   ],
   "bounds": [

@@ -4,23 +4,52 @@
   "projectileSpecId": "HWI_Astesia",
   "type": "MISSILE",
   "size": "LARGE",
-  "turretSprite": "graphics/weapons/HWI_Astesia_turret.png",
-  "hardpointSprite": "graphics/weapons/HWI_Astesia_hardpoint.png",
+  "turretSprite": "graphics/weapons/HWI_Astesia_L_turret.png",
+  "hardpointSprite": "graphics/weapons/HWI_Astesia_L_hardpoint.png",
   "renderHints": [
-    RENDER_LOADED_MISSILES_UNLESS_HIDDEN
   ],
   "turretOffsets": [
-    28,
-    0
+    8.5,
+    13.5,
+    8.5,
+    -11.5,
+    12.5,
+    7.5,
+    12.5,
+    -5.5,
+    5.5,
+    8.5,
+    5.5,
+    -6.5
   ],
   "turretAngleOffsets": [
+    0,
+    0,
+    0,
+    0,
+    0,
     0
   ],
   "hardpointOffsets": [
-    28.5,
-    0
+    16.5,
+    12.5,
+    16.5,
+    -12.5,
+    20.5,
+    6.5,
+    20.5,
+    -6.5,
+    13.5,
+    7.5,
+    13.5,
+    -7.5
   ],
   "hardpointAngleOffsets": [
+    0,
+    0,
+    0,
+    0,
+    0,
     0
   ],
   "barrelMode": "ALTERNATING",

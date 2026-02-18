@@ -8,7 +8,7 @@
   "displayNameWithArticle": "光环动力舰船工业",
   "logo": "graphics/factions/HSI.png",
   "crest": "graphics/factions/crest_HSI.png",
-  "shipNamePrefix": "HPS",
+  "shipNamePrefix": "HCS",
   "shipNameSources": {
     "BRITISH_NAVY":1,
 		"ROMAN":1,
@@ -40,7 +40,7 @@
     ],
   },
   "knownShips": {
-    "tags": ["HSI_bp"],
+    "tags": ["HSI_bp","HSI_Elite_bp"],
     "hulls": [
       "atlas",
       "prometheus"
@@ -48,31 +48,31 @@
   },
   # listing ships here will make the faction mostly use them even if other hulls become available
   "priorityShips": {
-    "tags": ["HSI_bp"],
+    "tags": ["HSI_bp","HSI_Elite_bp"],
     "hulls": [
     ],
   },
   "knownFighters": {
-    "tags": ["base_bp", "HSI_bp"],
+    "tags": ["base_bp", "HSI_bp","HSI_Elite_bp"],
     "fighters": [
-      "HSI_Maid_Wing",
-      "HSI_Thor_Wing",
-      "HSI_Apocalyse_Wing",
-      "HSI_Mayfly_Wing",
-      "HSI_Flanker_Wing"
+      "HSI_Maid_wing",
+      "HSI_Thor_wing",
+      "HSI_Apocalyse_wing",
+      "HSI_Mayfly_wing",
+      "HSI_Flanker_wing"
     ],
   },
   "priorityFighters": {
-    "tags": [],
+    "tags": ["HSI_Elite_bp"],
     "fighters": [
-      "HSI_Maid_Wing",
-      "HSI_Thor_Wing",
-      "HSI_Apocalyse_Wing",
-      "HSI_Mayfly_Wing"
+      "HSI_Maid_wing",
+      "HSI_Thor_wing",
+      "HSI_Apocalyse_wing",
+      "HSI_Mayfly_wing"
     ],
   },
   "knownWeapons": {
-    "tags": ["HSI_bp","hightech_bp"],
+    "tags": ["HSI_bp","hightech_bp","HSI_Elite_bp"],
     "weapons": [
       "lightneedler",
       "heavyneedler",
@@ -84,7 +84,7 @@
     ],
   },
   "priorityWeapons": {
-    "tags": ["HSI_bp"],
+    "tags": ["HSI_bp","HSI_Elite_bp"],
     "weapons": [
       "HWI_FocusLance",
       "HWI_TurbocannonL",
@@ -134,7 +134,7 @@
     "shipQuality": 1,
     "numShips": 2,
     "shipSize": 5,
-    "aggression": 4,
+    "aggression": 3,
     "combatFreighterProbability": 0.1, # instead of some portion of the freighters in a fleet
     "combatFreighterCombatUseFraction": 0, # as part of the normal combat lineup
     "combatFreighterCombatUseFractionWhenPriority": 0.5, # as part of normal combat lineup, when marked as priority ship
@@ -162,12 +162,10 @@
   },
   "portraits":{
 		"standard_male":[
-			"graphics/portraits/portrait_corporate01.png",
-			"graphics/portraits/portrait_corporate03.png",
-			"graphics/portraits/portrait_corporate05.png",
-			"graphics/portraits/portrait_corporate06.png",
-			"graphics/portraits/portrait_corporate08.png",
-			"graphics/portraits/portrait_corporate10.png",
+			"graphics/portraits/portraits_HSI_01.png",
+			"graphics/portraits/portraits_HSI_03.png",
+			"graphics/portraits/portraits_HSI_05.png",
+			"graphics/portraits/portraits_HSI_07.png",
 			"graphics/portraits/portrait13.png",
 			"graphics/portraits/portrait18.png",
 			"graphics/portraits/portrait25.png",
@@ -176,14 +174,13 @@
 			"graphics/portraits/portrait35.png",
 		],
 		"standard_female":[
-			"graphics/portraits/portrait_corporate02.png",
+			"graphics/portraits/portraits_HSI_02.png",
+			"graphics/portraits/portraits_HSI_04.png",
 			"graphics/portraits/portrait_corporate04.png",
 			"graphics/portraits/portrait_corporate07.png",
-			"graphics/portraits/portrait_corporate09.png",
 			"graphics/portraits/portrait_mercenary02.png",
-			"graphics/portraits/portrait_mercenary08.png",
+			"graphics/portraits/portrait_mercenary05.png",
 			"graphics/portraits/portrait16.png",
-			"graphics/portraits/portrait21.png",
 			"graphics/portraits/portrait28.png",
 			"graphics/portraits/portrait32.png",
 			"graphics/portraits/portrait34.png",
@@ -213,9 +210,7 @@
 			
 			"citizen":{"name":"公民"},
 			"agent":{"name":"特工"},
-
-
-      "HSI_TheCommisioner":{"name":"理事长"},
+			"HSI_TheCommisioner":{"name":"理事长"},
 		},
 		"posts":{
 			"factionLeader":{"name":"元帅"},
@@ -234,8 +229,9 @@
 			"administrator":{"name":"总督"},
 			"freeAdmin":{"name":"自由总督"},
 
-      "HSI_TheCommisioner":{"name":"理事长"},
-      "HPSIDOperator":{"name":"安全部对外干员"},
+            "HSI_TheCommisioner":{"name":"理事长"},
+            "HPSIDOperator":{"name":"安全部对外干员"},
+            "HSI_ForgeProvider":{"name":"舰船工业及武器工业代理人"},
 		},
   },
   "custom": {

@@ -4,7 +4,7 @@
 	#"missileType":"MISSILE",
 	#"missileType":"HEATSEEKER",
 	"missileType":"CIRCLE_TARGET",
-	"onFireEffect":"com.fs.starfarer.api.impl.combat.dem.DEMEffect",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIDEMEffect",
 	"behaviorSpec":{"behavior":"CUSTOM",
 		"circleRadius":[500,600],
 		"angledApproachDist":[300,450],
@@ -25,7 +25,7 @@
 		#"bombPumped":true,
 		#"fadeOutEngineWhenFiring":false;
 		"destroyMissleWhenDoneFiring":true,
-		"destroyedExplosionColor":[150,255,150,255],
+		"destroyedExplosionColor":[200,200,255,255],
 	},
 	#"maxFlightTime":10,
 	"sprite":"graphics/missiles/HWI_AsteriaDEM.png",

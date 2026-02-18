@@ -5,11 +5,13 @@ import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.fleet.FleetGoal;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.impl.campaign.ids.ShipRoles;
 import com.fs.starfarer.api.mission.FleetSide;
 import com.fs.starfarer.api.mission.MissionDefinitionAPI;
 import com.fs.starfarer.api.mission.MissionDefinitionPlugin;
+import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIDreadnought;
 
 import java.util.List;
 
@@ -24,7 +26,7 @@ public class MissionDefinition implements MissionDefinitionPlugin
     // In this scenario, the fleets are attacking each other, but
     // in other scenarios, a fleet may be defending or trying to escape
     api.initFleet(FleetSide.PLAYER, "HIS", FleetGoal.ATTACK, false, 5);
-    api.initFleet(FleetSide.ENEMY, "TT", FleetGoal.ATTACK, true);
+    api.initFleet(FleetSide.ENEMY, "UnknownShadow", FleetGoal.ATTACK, true);
 
     // Set a small blurb for each fleet that shows up on the mission detail and
     // mission results screens to identify each side.
@@ -40,19 +42,23 @@ public class MissionDefinition implements MissionDefinitionPlugin
     // Set up the player's fleet.  Variant names come from the
     // files in data/variants and data/variants/fighters
     //主力
-    api.addToFleet(FleetSide.PLAYER, "HSI_Oath_Assault", FleetMemberType.SHIP, "HPS", true);
-    //api.addToFleet(FleetSide.PLAYER, "HSI_Oath_Defense", FleetMemberType.SHIP, "HPS", false);
-    //api.addToFleet(FleetSide.PLAYER, "HSI_Oath_Support", FleetMemberType.SHIP, "HPS", false);
+    api.addToFleet(FleetSide.PLAYER, "HSI_UkiyoA_Elite", FleetMemberType.SHIP, "HPS", true);
+    api.addToFleet(FleetSide.PLAYER, "HSI_UkiyoB_Elite", FleetMemberType.SHIP, "HPS", true);
+    api.addToFleet(FleetSide.PLAYER, "HSI_UkiyoC_Elite", FleetMemberType.SHIP, "HPS", true);
+    api.addToFleet(FleetSide.PLAYER, "HSI_Oath_Assault", FleetMemberType.SHIP, "HPS", false);
+    api.addToFleet(FleetSide.PLAYER, "HSI_Oath_GF3_Defense", FleetMemberType.SHIP, "HPS", false);
+    api.addToFleet(FleetSide.PLAYER, "HSI_Oath_Stalker_Assault", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_Citadel_Support", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_Vision_Strike", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_FengYue_Support", FleetMemberType.SHIP, "HPS", false);
+    api.addToFleet(FleetSide.PLAYER, "HSI_FengYue_GF3_Support", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_ShanYu_Special", FleetMemberType.SHIP, "HPS", false);
+    api.addToFleet(FleetSide.PLAYER, "HSI_ShanYu_Stalker_Assault", FleetMemberType.SHIP, "HPS", false);
     //api.addToFleet(FleetSide.PLAYER, "HSI_ShanYu_Assault", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_Conquest_Support", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_DaoHe2_Supply", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_DaoHe_Supply", FleetMemberType.SHIP, "HPS", false);
-    api.addToFleet(FleetSide.PLAYER, "HSI_FengYue_GF3_Support", FleetMemberType.SHIP, "HPS", false);
-    api.addToFleet(FleetSide.PLAYER, "HSI_ShanYu_Stalker_Assault", FleetMemberType.SHIP, "HPS", false);
+
     //巡洋
     api.addToFleet(FleetSide.PLAYER, "HSI_Spade_Support", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_Promise_Support", FleetMemberType.SHIP, "HPS", false);
@@ -78,12 +84,18 @@ public class MissionDefinition implements MissionDefinitionPlugin
     api.addToFleet(FleetSide.PLAYER, "HSI_Weaver_GF3_Strike", FleetMemberType.SHIP, "HPS", false);
     //护卫
     api.addToFleet(FleetSide.PLAYER, "HSI_YunYan_Assault", FleetMemberType.SHIP, "HPS", false);
-    api.addToFleet(FleetSide.PLAYER, "HSI_Comet_Focus", FleetMemberType.SHIP, "HPS", false);
     //api.addToFleet(FleetSide.PLAYER, "HSI_Comet_Aribiter", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_YunYan_GF3_Assault", FleetMemberType.SHIP, "HPS", false);
+    api.addToFleet(FleetSide.PLAYER, "HSI_Comet_Focus", FleetMemberType.SHIP, "HPS", false);
+    api.addToFleet(FleetSide.PLAYER, "HSI_Wolf_Assault", FleetMemberType.SHIP, "HPS", false);
+
+    api.addToFleet(FleetSide.PLAYER, "HSI_TianGuang_Dash", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_TianGuang_Stalker_Assault", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_Scarab_Assault", FleetMemberType.SHIP, "HPS", false);
     api.addToFleet(FleetSide.PLAYER, "HSI_Scarab_Stalker_Assault", FleetMemberType.SHIP, "HPS", false);
+
+    api.addToFleet(FleetSide.PLAYER, "HSI_Life_Elite_A", FleetMemberType.SHIP, "HPS", true);
+    api.addToFleet(FleetSide.PLAYER, "HSI_T_01_68_Elite", FleetMemberType.SHIP, "HPS", true);
     // Set up the enemy fleet.
 
     FactionAPI hsi = Global.getSettings().createBaseFaction("HSI");
@@ -100,8 +112,10 @@ public class MissionDefinition implements MissionDefinitionPlugin
 
     hsi.getVariantsForRole(ShipRoles.COMBAT_FREIGHTER_LARGE);
 
-    api.addToFleet(FleetSide.ENEMY, "dominator_Support", FleetMemberType.SHIP, "VT VirtualTarget 01", true);
-
+    FleetMemberAPI member =  api.addToFleet(FleetSide.ENEMY, "HSI_Life_Elite_B", FleetMemberType.SHIP, "HPS", true);
+    member.setCaptain(HSIDreadnought.createDreadnoughtCaptain());
+    member =  api.addToFleet(FleetSide.ENEMY, "HSI_T_01_68_Elite", FleetMemberType.SHIP, "HPS", true);
+    member.setCaptain(HSIDreadnought.createDreadnoughtCaptain());
     //设定地图的尺寸和贴图和里面的星云，陨石，占领点，直接粘的一个原版战役
     // Set up the map.
     float width = 24000f;

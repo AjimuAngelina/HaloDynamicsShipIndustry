@@ -13,7 +13,20 @@
       "autofire": false,
       "mode": "LINKED",
       "weapons": {
-        "WS0004": "HSI_Apocalypse_LA",
+        "WS0004": "HSI_Apocalypse_LA"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS0005": "HSI_Apocalypse_RA"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
         "WS0006": "HWI_Apocalypse"
       }
     }

@@ -31,7 +31,7 @@ void main() {
         //alpha=alpha*combinedBaseAlpha;
         //alpha*= (sin(3.1415926*life));
         //alpha*=0.8;
-    }else if(type<= 2.5){
+    }else if(type< 2.5){
         float life = state.x;
         float size = state.y;//hit size
         vec2 relUV = state.zw;//shieldTex uv for hitpoint
@@ -54,5 +54,5 @@ void main() {
         alpha = 1.0;
     }
     //vec4 alphaVec = (1.0,1.0,1.0,alpha);
-    gl_FragColor = col*alpha;
+    gl_FragColor = vec4(col.xyz,col.w*alpha);
 }

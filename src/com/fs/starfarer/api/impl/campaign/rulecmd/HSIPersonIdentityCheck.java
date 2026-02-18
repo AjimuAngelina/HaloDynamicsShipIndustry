@@ -3,12 +3,13 @@ package com.fs.starfarer.api.impl.campaign.rulecmd;
 import java.util.List;
 import java.util.Map;
 
+import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.util.Misc.Token;
 
-import data.kit.HSIIds;
+import org.ajimu.HaloDynamics.kit.HSIIds;
 
 public class HSIPersonIdentityCheck extends BaseCommandPlugin{
     protected PersonAPI person;
@@ -24,6 +25,22 @@ public class HSIPersonIdentityCheck extends BaseCommandPlugin{
 
             case "PersonIsStalkerContact":
                 return person.hasTag("HSISS");
+
+            case "PersonIsHSIForgeContact":
+                return person.hasTag("HSIForge");
+
+            case "PlayerLevelAbove5":
+                return Global.getSector().getPlayerStats().getLevel()>=5;
+            case "PlayerLevelAbove10":
+                return Global.getSector().getPlayerStats().getLevel()>=10;
+            case "PlayerLevelAbove15":
+                return Global.getSector().getPlayerStats().getLevel()>=15;
+            case "PlayerLevelBelow5":
+                return Global.getSector().getPlayerStats().getLevel()<5;
+            case "SkyeRandom1":
+                return Global.getSector().getClock().getDay()%10 == 1;
+            case "isTraitor":
+                return Global.getSector().getFaction("HSI")!=null&&Global.getSector().getFaction("HSI").getMemoryWithoutUpdate().contains("$HSIisTraitor")&&Global.getSector().getFaction("HSI").getMemoryWithoutUpdate().getBoolean("$HSIisTraitor");
             default:
                 break;
         }

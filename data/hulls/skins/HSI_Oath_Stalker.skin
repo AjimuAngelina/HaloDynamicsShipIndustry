@@ -13,4 +13,18 @@
 	"removeBuiltInMods":[], 		# hullmod ids
 	"removeBuiltInWeapons":[], 		# weapon slot ids
 	"builtInMods":["HSI_Stalker"],
+    "weaponSlotChanges":{
+                		"WS0003":{
+                			"type": "SYNERGY",
+                			"size": "LARGE"
+                		},
+                		"WS0005":{
+                            "type": "SYNERGY",
+                            "size": "MEDIUM"
+                        },
+                        "WS0004":{
+                             "type": "SYNERGY",
+                             "size": "MEDIUM"
+                        },
+                	},
 }

@@ -4,19 +4,20 @@
   "hullSize": "CRUISER",
   "spriteName": "graphics/ships/HSI_T_01_68.png",
   "style": "OMEGA",
-  "height": 219,
-  "width": 236,
-  "center": [118, 113],
-  "collisionRadius": 155,
+  "height": 254,
+  "width": 284,
+  "center": [142, 141.5],
+  "collisionRadius": 172.5,
   "shieldCenter": [0, -0],
-  "shieldRadius": 145.5,
+  "shieldRadius": 164,
   "viewOffset": 0,
   "builtInMods": [
     "HSI_EGO",
-    "HSI_Halo"
+    "HSI_Halo",
+    "HSI_HiddenHardpoint"
   ],
   "builtInWings": [
-    "HSI_ButterFly_Wing"
+    "HSI_ButterFly_wing"
   ],
   "builtInWeapons": {
     "WS0015": "HSI_DancingButterFly",
@@ -30,7 +31,7 @@
       "mount": "TURRET",
       "arc": 146,
       "angle": 1,
-      "locations": [74.5, 74]
+      "locations": [68, 73.5]
     },
     {
       "id": "WS0002",
@@ -39,7 +40,7 @@
       "mount": "TURRET",
       "arc": 146,
       "angle": -1,
-      "locations": [74.5, -74]
+      "locations": [68.5, -75]
     },
     {
       "id": "WS0003",
@@ -48,7 +49,7 @@
       "mount": "TURRET",
       "arc": 182,
       "angle": -25,
-      "locations": [35, -80]
+      "locations": [21.5, -63.5]
     },
     {
       "id": "WS0004",
@@ -57,7 +58,7 @@
       "mount": "TURRET",
       "arc": 182,
       "angle": 25,
-      "locations": [35, 80]
+      "locations": [21.5, 64]
     },
     {
       "id": "WS0005",
@@ -66,7 +67,7 @@
       "mount": "TURRET",
       "arc": 126,
       "angle": 135,
-      "locations": [-37, 55]
+      "locations": [-45.5, 43]
     },
     {
       "id": "WS0006",
@@ -75,7 +76,7 @@
       "mount": "TURRET",
       "arc": 126,
       "angle": -135,
-      "locations": [-37, -55]
+      "locations": [-46.5, -43]
     },
     {
       "id": "WS0009",
@@ -84,7 +85,7 @@
       "mount": "TURRET",
       "arc": 114,
       "angle": -123,
-      "locations": [-24, -78]
+      "locations": [-40, -71]
     },
     {
       "id": "WS0010",
@@ -93,7 +94,7 @@
       "mount": "TURRET",
       "arc": 114,
       "angle": 123,
-      "locations": [-24, 78]
+      "locations": [-39.5, 70.5]
     },
     {
       "id": "WS0011",
@@ -102,7 +103,7 @@
       "mount": "TURRET",
       "arc": 94,
       "angle": -0,
-      "locations": [69, 101.5]
+      "locations": [45, 88.5]
     },
     {
       "id": "WS0012",
@@ -111,25 +112,25 @@
       "mount": "TURRET",
       "arc": 94,
       "angle": 0,
-      "locations": [69, -101.5]
+      "locations": [44.5, -88]
     },
     {
       "id": "WS0013",
       "size": "SMALL",
       "type": "MISSILE",
-      "mount": "TURRET",
+      "mount": "HIDDEN",
       "arc": 42,
       "angle": 0,
-      "locations": [34, 0.5]
+      "locations": [16, 1]
     },
     {
       "id": "WS0014",
       "size": "SMALL",
       "type": "MISSILE",
-      "mount": "TURRET",
+      "mount": "HIDDEN",
       "arc": 42,
       "angle": 1,
-      "locations": [47.5, 0.5]
+      "locations": [24, 0.5]
     },
     {
       "id": "WS0015",
@@ -137,8 +138,8 @@
       "type": "BUILT_IN",
       "mount": "HIDDEN",
       "arc": 21,
-      "angle": 152,
-      "locations": [-3.5, 89.5]
+      "angle": 27,
+      "locations": [2, 7.5]
     },
     {
       "id": "WS0016",
@@ -146,8 +147,8 @@
       "type": "BUILT_IN",
       "mount": "HIDDEN",
       "arc": 21,
-      "angle": -152,
-      "locations": [-3.5, -89.5]
+      "angle": -27,
+      "locations": [1.5, -5.5]
     },
     {
       "id": "LB 1",
@@ -157,14 +158,23 @@
       "arc": 360,
       "angle": 0,
       "locations": [
-        -1, -0,
-        1.5, -0
+        -29.5, 24,
+        -27, 24
       ]
+    },
+    {
+      "id": "DECOB",
+      "size": "SMALL",
+      "type": "SYSTEM",
+      "mount": "HIDDEN",
+      "arc": 42,
+      "angle": 0,
+      "locations": [5, -0]
     }
   ],
   "engineSlots": [
     {
-      "location": [-42.5, -0.5],
+      "location": [-54, -0],
       "length": 99.5,
       "width": 13,
       "angle": 180,
@@ -172,213 +182,74 @@
       "style": "OMEGA"
     },
     {
-      "location": [-42.5, -0],
+      "location": [-53.5, -0.5],
       "length": 35.5,
       "width": 28,
       "angle": 180,
       "contrailSize": 28,
       "style": "OMEGA"
-    },
-    {
-      "location": [-53, 22],
-      "length": 15.293318,
-      "width": 39.754971,
-      "angle": -128,
-      "contrailSize": 39.754971,
-      "style": "OMEGA"
-    },
-    {
-      "location": [-48, -23],
-      "length": 15.293318,
-      "width": 39.754971,
-      "angle": 130,
-      "contrailSize": 39.754971,
-      "style": "OMEGA"
-    },
-    {
-      "location": [-13.5, -48],
-      "length": 5.45765,
-      "width": 19.022518,
-      "angle": 163,
-      "contrailSize": 19.022518,
-      "style": "OMEGA"
-    },
-    {
-      "location": [-13.5, 48],
-      "length": 5.45765,
-      "width": 19.022518,
-      "angle": -163,
-      "contrailSize": 19.022518,
-      "style": "OMEGA"
-    },
-    {
-      "location": [4, -34],
-      "length": 5.45765,
-      "width": 19.022518,
-      "angle": -142.5,
-      "contrailSize": 19.022518,
-      "style": "OMEGA"
-    },
-    {
-      "location": [4, 34],
-      "length": 5.45765,
-      "width": 19.022518,
-      "angle": 142.5,
-      "contrailSize": 19.022518,
-      "style": "OMEGA"
-    },
-    {
-      "location": [44, -57],
-      "length": 3.735047,
-      "width": 24.519333,
-      "angle": -130,
-      "contrailSize": 24.519333,
-      "style": "OMEGA"
-    },
-    {
-      "location": [44, 57],
-      "length": 3.735047,
-      "width": 24.519333,
-      "angle": 130,
-      "contrailSize": 24.519333,
-      "style": "OMEGA"
-    },
-    {
-      "location": [-8.5, -62],
-      "length": 4.394754,
-      "width": 22.555365,
-      "angle": -123.5,
-      "contrailSize": 22.555365,
-      "style": "OMEGA"
-    },
-    {
-      "location": [-8.5, 62],
-      "length": 4.394754,
-      "width": 22.555365,
-      "angle": 123.5,
-      "contrailSize": 22.555365,
-      "style": "OMEGA"
-    },
-    {
-      "location": [44, -22],
-      "length": 3.735047,
-      "width": 24.519333,
-      "angle": -139,
-      "contrailSize": 24.519333,
-      "style": "OMEGA"
-    },
-    {
-      "location": [44, 22],
-      "length": 3.735047,
-      "width": 24.519333,
-      "angle": 139,
-      "contrailSize": 24.519333,
-      "style": "OMEGA"
-    },
-    {
-      "location": [61.5, -22],
-      "length": 3.735047,
-      "width": 24.519333,
-      "angle": -122.5,
-      "contrailSize": 24.519333,
-      "style": "OMEGA"
-    },
-    {
-      "location": [61.5, 22],
-      "length": 3.735047,
-      "width": 24.519333,
-      "angle": 122.5,
-      "contrailSize": 24.519333,
-      "style": "OMEGA"
-    },
-    {
-      "location": [-76.5, -56.5],
-      "length": 7.943514,
-      "width": 32.45924,
-      "angle": -139.5,
-      "contrailSize": 32.45924,
-      "style": "OMEGA"
-    },
-    {
-      "location": [-76.5, 56.5],
-      "length": 7.943514,
-      "width": 32.45924,
-      "angle": 139.5,
-      "contrailSize": 32.45924,
-      "style": "OMEGA"
-    },
-    {
-      "location": [-64, -44.5],
-      "length": 5,
-      "width": 18,
-      "angle": 90,
-      "contrailSize": 18,
-      "style": "OMEGA"
-    },
-    {
-      "location": [-64, 44.5],
-      "length": 5,
-      "width": 18,
-      "angle": -90,
-      "contrailSize": 18,
-      "style": "OMEGA"
     }
   ],
   "bounds": [
-    -67.5, -11,
-    -70.5, -18,
-    -77, -31,
-    -96.5, -33,
-    -91.5, -38,
-    -86.5, -53,
-    -91.5, -66,
-    -82, -77,
-    -66.5, -78,
-    -61, -84,
-    -51.5, -91.5,
-    -33, -92.5,
-    -21.5, -90,
-    -0.5, -88.5,
-    11.5, -101,
-    49, -104.5,
-    61, -113,
-    78, -114,
-    100.5, -99,
-    98, -93,
-    98.5, -69,
-    80, -49.5,
-    102.5, -56,
-    101.5, -42.5,
-    90, -27.5,
-    69, -12,
-    54.5, -7,
-    54.5, 7,
-    69, 12,
-    90, 27.5,
-    101.5, 42.5,
-    102.5, 56,
-    80, 49.5,
-    98.5, 69,
-    98, 93,
-    100.5, 99,
-    78, 114,
-    61, 113,
-    49, 104.5,
-    11.5, 101,
-    -0.5, 88.5,
-    -21.5, 90,
-    -33, 92.5,
-    -51.5, 91.5,
-    -61, 84,
-    -66.5, 78,
-    -82, 77,
-    -91.5, 66,
-    -86.5, 53,
-    -91.5, 38,
-    -96.5, 33,
-    -77, 31,
-    -70.5, 18,
-    -67.5, 11,
-    -73, 0
+    20, -5,
+    53.5, -27,
+    66.5, -38.5,
+    77.5, -55.5,
+    96, -92.5,
+    98, -115,
+    93.5, -130,
+    80, -119.5,
+    62.5, -114.5,
+    52, -108,
+    42, -107,
+    15.5, -101,
+    6, -95.5,
+    -12.5, -77.5,
+    -13.5, -70.5,
+    -22.5, -82,
+    -30, -88.5,
+    -52, -104.5,
+    -60, -100,
+    -73.5, -102,
+    -98, -102,
+    -84.5, -74.5,
+    -91.5, -72.5,
+    -92.5, -67,
+    -88.5, -62,
+    -98.5, -51,
+    -99.5, -41.5,
+    -63, -20.5,
+    -48, -9,
+    -67.5, -2.5,
+    -67.5, 2.5,
+    -48, 9,
+    -63, 20.5,
+    -99.5, 41.5,
+    -98.5, 51,
+    -88.5, 62,
+    -92.5, 67,
+    -91.5, 72.5,
+    -84.5, 74.5,
+    -98, 102,
+    -73.5, 102,
+    -60, 100,
+    -52, 104.5,
+    -30, 88.5,
+    -22.5, 82,
+    -13.5, 70.5,
+    -12.5, 77.5,
+    6, 95.5,
+    15.5, 101,
+    42, 107,
+    52, 108,
+    62.5, 114.5,
+    80, 119.5,
+    93.5, 130,
+    98, 115,
+    96, 92.5,
+    77.5, 55.5,
+    66.5, 38.5,
+    53.5, 27,
+    20, 5
   ]
 }

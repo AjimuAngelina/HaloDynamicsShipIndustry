@@ -1,16 +1,18 @@
 {
     "displayName": "Support",
-    "fluxCapacitors": 30,
-    "fluxVents": 18,
+    "fluxCapacitors": 2,
+    "fluxVents": 0,
+    "goalVariant": true,
     "hullId": "HSI_Camelot",
     "hullMods": [
         "safetyoverrides",
         "unstable_injector",
-        "hardenedshieldemitter",
         "converted_hangar",
         "heavyarmor",
         "reinforcedhull",
-        "axialrotation"
+        "armoredweapons",
+        "shield_shunt",
+        "autorepair"
     ],
     "permaMods": [],
     "sMods": [],
@@ -19,39 +21,43 @@
         {
             "autofire": true,
             "mode": "LINKED",
-            "weapons": {"WS 000": "devastator"}
+            "weapons": {
+                "WS 008": "HWI_lightneedler",
+                "WS 009": "HWI_lightneedler"
+            }
         },
         {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS 002": "devastator"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS 001": "devastator"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS 003": "devastator"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS 004": "heavymg"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS 005": "heavymg"}
-        },
-        {
-            "autofire": false,
+            "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS 006": "heavymg",
-                "WS 007": "heavymg"
+                "WS 010": "HWI_lightneedler",
+                "WS 011": "HWI_lightneedler"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 004": "HWI_ionpulser",
+                "WS 005": "HWI_ionpulser"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 006": "HWI_ionpulser",
+                "WS 007": "HWI_ionpulser"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 000": "devastator",
+                "WS 001": "devastator",
+                "WS 002": "devastator",
+                "WS 003": "devastator"
             }
         }
     ],

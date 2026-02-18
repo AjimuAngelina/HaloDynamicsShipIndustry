@@ -21,6 +21,9 @@
   "hardpointAngleOffsets": [
     0
   ],
+  "renderHints": [
+    RENDER_LOADED_MISSILES
+  ],
   "barrelMode": "ALTERNATING",
   "animationType": "SMOKE",
   "smokeSpec": {

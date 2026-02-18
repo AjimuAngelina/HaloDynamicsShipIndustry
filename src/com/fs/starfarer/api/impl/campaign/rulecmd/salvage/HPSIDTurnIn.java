@@ -1,23 +1,11 @@
 package com.fs.starfarer.api.impl.campaign.rulecmd.salvage;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.campaign.CampaignFleetAPI;
-import com.fs.starfarer.api.campaign.CargoAPI;
-import com.fs.starfarer.api.campaign.CargoPickerListener;
-import com.fs.starfarer.api.campaign.CargoStackAPI;
-import com.fs.starfarer.api.campaign.FactionAPI;
-import com.fs.starfarer.api.campaign.FleetMemberPickerListener;
-import com.fs.starfarer.api.campaign.InteractionDialogAPI;
-import com.fs.starfarer.api.campaign.OptionPanelAPI;
-import com.fs.starfarer.api.campaign.SectorEntityToken;
-import com.fs.starfarer.api.campaign.TextPanelAPI;
+import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.CommoditySpecAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI.ShipTypeHints;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.CoreReputationPlugin.CustomRepImpact;
@@ -25,6 +13,7 @@ import com.fs.starfarer.api.impl.campaign.CoreReputationPlugin.RepActionEnvelope
 import com.fs.starfarer.api.impl.campaign.CoreReputationPlugin.RepActions;
 import com.fs.starfarer.api.impl.campaign.ids.Commodities;
 import com.fs.starfarer.api.impl.campaign.ids.Strings;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.impl.campaign.rulecmd.FireAll;
@@ -32,12 +21,16 @@ import com.fs.starfarer.api.impl.campaign.rulecmd.FireBest;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Misc.Token;
+import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDLevelIntel;
+import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDTurnedInFactor;
+import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDTurnedInFactor.Type;
+import org.ajimu.HaloDynamics.kit.AjimusUtils;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.kit.HSIIds;
 
-import data.campaign.HPSID.HSIHPSIDLevelIntel;
-import data.campaign.HPSID.HSIHPSIDTurnedInFactor;
-import data.campaign.HPSID.HSIHPSIDTurnedInFactor.Type;
-import data.kit.HSII18nUtil;
-import data.kit.HSIIds;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 public class HPSIDTurnIn extends BaseCommandPlugin {
 
@@ -59,8 +52,8 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 	protected float repMult;
 	protected Type t;
 
-	protected float surveyValueMult = 2f;
-	protected float surveyRepMult = 1f;
+	protected float surveyValueMult = 1f;
+	protected float surveyRepMult = 0.5f;
 
 	public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Token> params,
 			Map<String, MemoryAPI> memoryMap) {
@@ -174,6 +167,7 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 						if (bounty > 0) {
 							playerCargo.getCredits().add(bounty);
 							AddRemoveCommodity.addCreditsGainText((int) bounty, text);
+							AjimusUtils.setTraitorTrigger();
 						}
 
 						if (repChange >= 1f) {
@@ -270,7 +264,7 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 		return rep;
 	}
 
-	protected int getBaseSDRepValue(String id) {
+	public static int getBaseSDRepValue(String id) {
 		switch (id) {
 			case Commodities.SURVEY_DATA_1:
 				return 2;
@@ -279,9 +273,9 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 			case Commodities.SURVEY_DATA_3:
 				return 6;
 			case Commodities.SURVEY_DATA_4:
-				return 8;
+				return 9;
 			case Commodities.SURVEY_DATA_5:
-				return 10;
+				return 12;
 			default:
 				break;
 		}
@@ -340,6 +334,7 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 						if (bounty > 0) {
 							playerCargo.getCredits().add(bounty);
 							AddRemoveCommodity.addCreditsGainText((int) bounty, text);
+							AjimusUtils.setTraitorTrigger();
 						}
 
 						if (repChange >= 1f) {
@@ -436,20 +431,21 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 		return rep;
 	}
 
-	public static float getBaseCoreRepValue(String coreType) {
+	public static int getBaseCoreRepValue(String coreType) {
 		if (Commodities.OMEGA_CORE.equals(coreType)) {
-			return 15f;
+			return 60;
 		}
 		if (Commodities.ALPHA_CORE.equals(coreType)) {
-			return 5f;
+			return 32;
 		}
 		if (Commodities.BETA_CORE.equals(coreType)) {
-			return 2f;
+			return 20;
 		}
-		if (Commodities.GAMMA_CORE.equals(coreType)) {
-			return 1f;
-		}
-		return 1f;
+        return 8;
+	}
+
+	public static String getBaseCoreRepValueString(){
+		return getBaseCoreRepValue(Commodities.GAMMA_CORE)+"/"+getBaseCoreRepValue(Commodities.BETA_CORE)+"/"+getBaseCoreRepValue(Commodities.ALPHA_CORE)+"/"+getBaseCoreRepValue(Commodities.OMEGA_CORE);
 	}
 
 	protected void selectRareShip() {
@@ -479,9 +475,10 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 		for (FleetMemberAPI m : playerFleet.getMembersWithFightersCopy()) {
 			if (m.isFighterWing())
 				continue;
-			if ((m.getHullSpec().getHints().contains(ShipTypeHints.UNBOARDABLE)
+			if (((m.getHullSpec().getHints().contains(ShipTypeHints.UNBOARDABLE)
 					|| m.getHullSpec().getHints().contains(ShipTypeHints.HIDE_IN_CODEX))
-					&& m.getHullSpec().getTags().contains("restricted"))
+					&&( m.getHullSpec().getTags().contains(Tags.RESTRICTED))||m.getHullSpec().hasTag(Tags.NO_SELL)||m.getHullSpec().hasTag(Tags.NO_DROP))
+			||m.getHullSpec().hasTag(Tags.DWELLER)||m.getHullSpec().hasTag(Tags.OMEGA)||m.getHullSpec().hasTag(Tags.THREAT)||((m.getHullSpec().hasTag(Tags.CODEX_UNLOCKABLE))&&!m.getHullSpec().hasTag(Tags.AUTOMATED_RECOVERABLE)))
 				rareships.add(m);
 		}
 		return rareships;
@@ -505,6 +502,7 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 		if (bounty > 0) {
 			playerCargo.getCredits().add(bounty);
 			AddRemoveCommodity.addCreditsGainText((int) bounty, text);
+			AjimusUtils.setTraitorTrigger();
 		}
 
 		if (repChange >= 1f) {
@@ -532,6 +530,21 @@ public class HPSIDTurnIn extends BaseCommandPlugin {
 			}
 		}
 
+	}
+
+	public static int getShipPoints(ShipAPI.HullSize size){
+		return 40+size.ordinal()*10;
+	}
+
+	public static String getShipPointsString(){
+		return getShipPoints(ShipAPI.HullSize.FRIGATE)+"/"+getShipPoints(ShipAPI.HullSize.DESTROYER)+"/"+getShipPoints(ShipAPI.HullSize.CRUISER)+"/"+getShipPoints(ShipAPI.HullSize.CAPITAL_SHIP);
+	}
+
+	public static String getSDPointsString(){
+		return getBaseSDRepValue(Commodities.SURVEY_DATA_1)+"/"+getBaseSDRepValue(Commodities.SURVEY_DATA_2)
+				+"/"+getBaseSDRepValue(Commodities.SURVEY_DATA_3)
+				+"/"+getBaseSDRepValue(Commodities.SURVEY_DATA_4)
+				+"/"+getBaseSDRepValue(Commodities.SURVEY_DATA_5);
 	}
 
 }

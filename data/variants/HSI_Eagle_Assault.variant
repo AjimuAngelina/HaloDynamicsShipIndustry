@@ -1,50 +1,35 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 15,
-    "fluxVents": 23,
-    "goalVariant": true,
+    "fluxCapacitors": 30,
+    "fluxVents": 10,
     "hullId": "HSI_Eagle",
     "hullMods": [
-        "HSI_HardenShield",
         "targetingunit",
-        "advancedoptics"
+        "converted_hangar",
+        "HSI_EnhancedShield"
     ],
     "permaMods": [],
     "sMods": [],
     "variantId": "HSI_Eagle_Assault",
     "weaponGroups": [
         {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {"WS0001": "gravitonbeam"}
-        },
-        {
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS0002": "HWI_heavyneedler",
-                "WS0003": "HWI_heavyneedler"
+                "WS0001": "HWI_hveldriver",
+                "WS0002": "HWI_hveldriver",
+                "WS0003": "HWI_hveldriver"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0004": "HWI_IonLanceM",
-                "WS0005": "HWI_IonLanceM",
-                "WS0006": "HWI_IonLanceM"
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0007": "HWI_TurbocannonSPD",
-                "WS0008": "HWI_TurbocannonSPD",
-                "WS0009": "HWI_TurbocannonSPD",
-                "WS0010": "HWI_TurbocannonSPD",
-                "WS0011": "HWI_TurbocannonSPD"
+                "WS0004": "HWI_ionbeam",
+                "WS0005": "HWI_Duality",
+                "WS0006": "HWI_gravitonbeam"
             }
         }
-    ]
+    ],
+    "wings": ["HSI_Maid_wing"]
 }

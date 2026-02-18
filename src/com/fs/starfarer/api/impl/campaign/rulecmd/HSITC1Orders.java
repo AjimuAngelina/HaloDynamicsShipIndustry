@@ -11,14 +11,16 @@ import com.fs.starfarer.api.campaign.PlanetAPI;
 import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
+import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.Misc.Token;
 
-import data.campaign.HSITC1Items.HSITC1Generator;
-import data.campaign.HSITC1Items.HSITC1Intel;
-import data.kit.HSII18nUtil;
-import data.kit.HSIIds;
-import data.scripts.HSIGenerator.HSIIPManager;
+import org.ajimu.HaloDynamics.campaign.HSITC1Items.HSITC1Generator;
+import org.ajimu.HaloDynamics.campaign.HSITC1Items.HSITC1Intel;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.kit.HSIIds;
+import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIIPManager;
 
 public class HSITC1Orders extends BaseCommandPlugin {
     public static final String HSI_KNIGHT_SP = "$HSI_Knight_SP";
@@ -56,13 +58,21 @@ public class HSITC1Orders extends BaseCommandPlugin {
                         true, icon, null, tags);
                 break;
             case "GenKnight":
-                Global.getSector().getPlayerFleet().getFleetData().addOfficer(knight);
                 knight.getStats().increaseSkill("HSI_Knight");
+                knight.getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_LEVEL,8);
+                knight.getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_ELITE_SKILLS,4);
+                Global.getSector().getPlayerFleet().getFleetData().addOfficer(knight);
                 break;
             case "GenKnight_SP":
-                Global.getSector().getPlayerFleet().getFleetData().addOfficer(knight);
                 knight.getStats().increaseSkill("HSI_Knight_SP");
+                knight.getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_LEVEL,9);
+                knight.getMemoryWithoutUpdate().set(MemFlags.OFFICER_MAX_ELITE_SKILLS,5);
+                Global.getSector().getPlayerFleet().getFleetData().addOfficer(knight);
                 break;
+            case "ClearImportant":
+                String reason = "";
+                if(params.size()>1) reason = params.get(1).getString(memoryMap);
+                Misc.makeUnimportant(dialog.getInteractionTarget(),reason);
             default:
         }
         return success;

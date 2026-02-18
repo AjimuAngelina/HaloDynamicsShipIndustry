@@ -128,6 +128,7 @@ public class HSISAFID extends FleetInteractionDialogPluginImpl {
 			}
 			membersInOrderPreEncounter = new ArrayList<FleetMemberAPI>(Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy());
 		}
+
 	}
 	
 	public Map<String, MemoryAPI> getMemoryMap() {

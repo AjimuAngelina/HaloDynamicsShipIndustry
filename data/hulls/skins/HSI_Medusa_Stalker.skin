@@ -12,4 +12,5 @@
 	"removeBuiltInMods":[], 		# hullmod ids
 	"removeBuiltInWeapons":[], 		# weapon slot ids
 	"builtInMods":["HSI_Stalker"],
+
 }

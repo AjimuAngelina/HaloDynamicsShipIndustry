@@ -21,7 +21,7 @@
         "HSI_HiddenHardpoint"
     ],
     "builtInWings": [],
-    "builtInModules": null,
+     
     "weaponSlots": [
         {
             "id": "WS 000",

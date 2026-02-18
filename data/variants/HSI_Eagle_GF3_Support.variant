@@ -1,57 +1,44 @@
 {
     "displayName": "Support",
-    "fluxCapacitors": 15,
-    "fluxVents": 13,
-    "goalVariant": true,
+    "fluxCapacitors": 21,
+    "fluxVents": 0,
     "hullId": "HSI_Eagle_GF3",
     "hullMods": [
-        "converted_hangar",
-        "targetingunit",
         "HSI_EnhancedShield",
+        "safetyoverrides",
+        "converted_hangar",
+        "missile_autoloader"
     ],
     "permaMods": [],
     "sMods": [],
     "variantId": "HSI_Eagle_GF3_Support",
     "weaponGroups": [
         {
-            "autofire": true,
+            "autofire": false,
             "mode": "LINKED",
-            "weapons": {"WS0005": "ionbeam"}
+            "weapons": {
+                "WS0007": "HWI_amblaster",
+                "WS0008": "HWI_amblaster",
+                "WS0009": "HWI_amblaster"
+            }
         },
         {
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS0012": "heatseeker",
-                "WS0013": "heatseeker"
+                "WS0012": "HWI_Fireworks_S",
+                "WS0013": "HWI_Fireworks_S"
             }
         },
         {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {"WS0004": "gravitonbeam"}
-        },
-        {
-            "autofire": true,
+            "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS0001": "HWI_MassDriverM",
-                "WS0002": "HWI_MassDriverM",
-                "WS0003": "HWI_MassDriverM"
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0006": "HWI_TurbocannonSPD",
-                "WS0007": "HWI_TurbocannonSPD",
-                "WS0008": "HWI_Wingman",
-                "WS0009": "HWI_Wingman",
-                "WS0010": "HWI_TurbocannonSPD",
-                "WS0011": "HWI_TurbocannonSPD"
+                "WS0001": "HWI_ionpulser",
+                "WS0002": "HWI_ionpulser",
+                "WS0003": "HWI_ionpulser"
             }
         }
     ],
-    "wings": ["broadsword_wing"]
+    "wings": ["HSI_Maid_wing"]
 }

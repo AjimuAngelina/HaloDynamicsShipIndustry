@@ -1,30 +1,30 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 20,
-    "fluxVents": 20,
+    "fluxCapacitors": 12,
+    "fluxVents": 0,
     "goalVariant": true,
     "hullId": "HSI_Medusa",
     "hullMods": [
-        "HSI_HardenShield"
+        "converted_hangar",
+        "safetyoverrides",
+        "HSI_EnhancedShield",
+        "HSI_ProtocalAssault"
     ],
     "permaMods": [],
     "sMods": [],
     "variantId": "HSI_Medusa_Assault",
     "weaponGroups": [
         {
-            "autofire": true,
+            "autofire": false,
             "mode": "LINKED",
-            "weapons": {
-                "WS0001": "HWI_IonLanceM",
-                "WS0002": "HWI_IonLanceM"
-            }
+            "weapons": {"WS0003": "HWI_amblaster"}
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0003": "HWI_Wingman",
-                "WS0004": "HWI_Wingman"
+                "WS0001": "HWI_phasebeam",
+                "WS0002": "HWI_ionpulser"
             }
         },
         {
@@ -34,15 +34,7 @@
                 "WS0008": "HWI_lightneedler",
                 "WS0009": "HWI_lightneedler"
             }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS0005": "HWI_Wingman",
-                "WS0006": "HWI_Wingman",
-                "WS0007": "HWI_Wingman"
-            }
         }
-    ]
+    ],
+    "wings": ["HSI_Maid_wing"]
 }

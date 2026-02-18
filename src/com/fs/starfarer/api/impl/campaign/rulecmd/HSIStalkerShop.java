@@ -5,10 +5,12 @@ import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.CommoditySpecAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.combat.ShipHullSpecAPI;
+import com.fs.starfarer.api.combat.ShipVariantAPI;
+import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.loading.WeaponSpecAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import data.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.kit.HSII18nUtil;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -120,13 +122,13 @@ public class HSIStalkerShop extends BaseCommandPlugin{
                 break;
             case "STK_BB":
                 if(!memory.contains("$STK_BB_P")&&memory.contains("$HSI_Stalker_4")&&memory.getBoolean("$HSI_Stalker_4")){
-                    memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+2);
+                    memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+1);
                     memory.set("$STK_BB_P",true);
                 }
                 break;
             case "STK_BC":
                 if(!memory.contains("$STK_BC_P")&&memory.contains("$HSI_Stalker_5")&&memory.getBoolean("$HSI_Stalker_5")){
-                    memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+2);
+                    memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+1);
                     memory.set("$STK_BC_P",true);
                 }
                 break;
@@ -221,8 +223,12 @@ public class HSIStalkerShop extends BaseCommandPlugin{
                     text.addParagraph("- " + str + "", Misc.getNegativeHighlightColor());
                     text.highlightInLastPara(Misc.getHighlightColor(), str);
                     text.setFontInsignia();
-                    cargo1.addFromStack(stack);
-                    AddRemoveCommodity.addStackGainText(stack, dialog.getTextPanel(), false);
+                    //cargo1.addFromStack(stack);
+                    ShipVariantAPI v = Global.getSettings().createEmptyVariant(c.spec+"_hull",Global.getSettings().getHullSpec(c.spec));
+                    for(int i = 0;i<stack.getSize();i++){
+                        Global.getSector().getPlayerFleet().getFleetData().addFleetMember(Global.getFactory().createFleetMember(FleetMemberType.SHIP,v));
+                        AddRemoveCommodity.addFleetMemberGainText(v,text);
+                    }
                     Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(stack.getSize()*getValueForComm(c));
                 }
 

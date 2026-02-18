@@ -1,7 +1,7 @@
 {
 	"id":"HWI_Disruptor",
 	"specClass":"projectile",
-	"type":"BALLISTIC",
+	"type":"MISSILE",
 	"size":"LARGE",
 	"turretSprite":"",
 	"hardpointSprite":"",
@@ -24,6 +24,6 @@
 							 "blowbackLength":20.0,
 							 "blowbackSpread":6.0,
 							 "particleColor":[190,180,160,95]},
-	"projectileSpecId":"HWI_Disruptor_Shot",
+	"projectileSpecId":"HWI_DisruptorV2",
 	"fireSoundTwo":"squall_fire",
 }

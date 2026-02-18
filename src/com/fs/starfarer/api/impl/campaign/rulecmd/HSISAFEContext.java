@@ -16,6 +16,7 @@ import com.fs.starfarer.api.impl.campaign.FleetEncounterContext;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.util.Misc;
+import org.jetbrains.annotations.NotNull;
 
 public class HSISAFEContext extends FleetEncounterContext{
     @Override
@@ -173,7 +174,7 @@ public class HSISAFEContext extends FleetEncounterContext{
 	}
 
 	protected float xpGained = 0;
-	protected void gainXP(DataForEncounterSide side, DataForEncounterSide otherSide) {
+	protected void gainXP(@NotNull DataForEncounterSide side, DataForEncounterSide otherSide) {
 		float bonusXP = 0f;
 		float points = 0f;
 		for (FleetMemberData data : side.getOwnCasualties()) {
@@ -245,4 +246,8 @@ public class HSISAFEContext extends FleetEncounterContext{
 		}
 		return null;
 	}
+
+	private float XP_MULT = 0.0f;
+
+	public void setXPMULT(float mult){XP_MULT = mult;}
 }

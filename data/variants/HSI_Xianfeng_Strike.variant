@@ -1,12 +1,13 @@
 {
     "displayName": "Strike",
-    "fluxCapacitors": 0,
-    "fluxVents": 6,
+    "fluxCapacitors": 23,
+    "fluxVents": 0,
     "goalVariant": true,
     "hullId": "HSI_Xianfeng",
     "hullMods": [
-        "HSI_HardenShield",
-        "targetingunit"
+        "safetyoverrides",
+        "HSI_EnhancedShield",
+        "HSI_ProtocalAssault"
     ],
     "permaMods": [],
     "sMods": [],
@@ -15,43 +16,28 @@
         {
             "autofire": true,
             "mode": "LINKED",
-            "weapons": {"WS0001": "gravitonbeam"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
             "weapons": {
-                "WS0005": "gazerpod",
-                "WS0006": "gazerpod"
+                "WS0002": "HWI_phasebeam",
+                "WS0004": "HWI_phasebeam"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS0003": "hveldriver",
-                "WS0004": "hveldriver"
+                "WS0001": "HWI_ionpulser",
+                "WS0003": "HWI_ionpulser"
             }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {"WS0002": "ionbeam"}
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {"WS0008": "HWI_Counter"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0007": "HWI_TurbocannonSPD"}
         }
     ],
     "wings": [
-        "HSI_Thor_Wing",
-        "HSI_Thor_Wing",
-        "HSI_Thor_Wing"
+        "HSI_Flanker_wing",
+        "HSI_Flanker_wing",
+        "HSI_Flanker_wing"
     ]
 }

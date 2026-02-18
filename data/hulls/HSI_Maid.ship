@@ -8,7 +8,7 @@
   "width": 20,
   "center": [10, 8],
   "collisionRadius": 19,
-  "shieldCenter": [0, -0],
+  "shieldCenter": [0, 0],
   "shieldRadius": 16,
   "viewOffset": 0,
   "weaponSlots": [
@@ -17,51 +17,28 @@
       "size": "SMALL",
       "type": "ENERGY",
       "mount": "TURRET",
+      "arc": 120,
+      "angle": 0,
+      "locations": [8.5, 0]
+    },
+    {
+      "id": "WS0002",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HIDDEN",
       "arc": 0,
       "angle": 0,
-      "locations": [8.5, -0]
+      "locations": [8.5, 0]
     }
   ],
   "engineSlots": [
     {
-      "location": [-8, 0],
-      "length": 11.5,
-      "width": 3,
+      "location": [-5, -0],
+      "length": 89,
+      "width": 28,
       "angle": 180,
-      "contrailSize": 3,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-10.5, -0],
-      "length": 4.5,
-      "width": 1,
-      "angle": 90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-10.5, 0],
-      "length": 4.5,
-      "width": 1,
-      "angle": -90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-12.5, -0],
-      "length": 9,
-      "width": 1,
-      "angle": 90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-12.5, 0],
-      "length": 9,
-      "width": 1,
-      "angle": -90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
+      "contrailSize": 28,
+      "style": "HSI_TECH_PARTICLE"
     }
   ],
   "bounds": [

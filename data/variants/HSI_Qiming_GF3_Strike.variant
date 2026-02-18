@@ -1,11 +1,13 @@
 {
     "displayName": "Strike",
     "fluxCapacitors": 10,
-    "fluxVents": 14,
+    "fluxVents": 0,
     "goalVariant": true,
     "hullId": "HSI_Qiming_GF3",
     "hullMods": [
-        "HSI_HardenShield",
+        "HSI_EnhancedShield",
+        "safetyoverrides",
+        "HSI_ProtocalAssault"
     ],
     "permaMods": [],
     "sMods": [],
@@ -13,11 +15,13 @@
     "weaponGroups": [
         {
             "autofire": true,
-            "mode": "ALTERNATING",
-            "weapons": {
-                "WS0003": "HWI_IonLanceM",
-                "WS0004": "HWI_Duality"
-            }
+            "mode": "LINKED",
+            "weapons": {"WS0004": "HWI_ionpulser"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS0003": "HWI_IonLanceM"}
         },
         {
             "autofire": true,
@@ -28,5 +32,5 @@
             }
         }
     ],
-    "wings": ["HSI_Thor_Wing"]
+    "wings": ["HSI_Flanker_wing"]
 }

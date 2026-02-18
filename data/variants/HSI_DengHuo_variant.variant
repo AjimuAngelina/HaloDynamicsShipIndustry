@@ -1,38 +1,22 @@
 {
     "displayName": "Standard",
-    "fluxCapacitors": 0,
-    "fluxVents": 5,
+    "fluxCapacitors": 11,
+    "fluxVents": 0,
     "goalVariant": true,
     "hullId": "HSI_DengHuo",
     "hullMods": [
         "militarized_subsystems",
         "assault_package",
-        "HSI_HardenShield"
+        "heavyarmor",
+        "HSI_EnhancedShield"
     ],
     "permaMods": [],
     "sMods": [],
     "variantId": "HSI_DengHuo_variant",
-    "weaponGroups": [
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {"WS0001": "irpulse"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0002": "irpulse"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0003": "HWI_Wingman"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
-            "weapons": {"WS0004": "HWI_Wingman"}
-        }
-    ],
+    "weaponGroups": [{
+        "autofire": true,
+        "mode": "LINKED",
+        "weapons": {"WS0001": "irpulse"}
+    }],
     "wings": []
 }

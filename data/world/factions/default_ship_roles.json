@@ -56,11 +56,11 @@
 
   },
   "combatCapital": {
-    "HSI_Oath_Assault":4,
-    "HSI_Oath_Support":3,
+    "HSI_Oath_Assault":7,
+    "HSI_Oath_Support":9,
     "HSI_Citadel_Support":2,
     "HSI_Vision_Strike":2,
-    "HSI_Citadel_Elite":4,
+    "HSI_Citadel_Elite":3,
     "HSI_ShanYu_Assault":5,
     "HSI_Conquest_Support":2,
     "HSI_Oath_GF3_Defense":11,
@@ -68,7 +68,9 @@
     "HSI_Oath_Stalker_Assault":2,
     "HSI_ShanYu_Stalker_Assault":8,
 
-    
+    "HSI_UkiyoA_Elite":1,
+    "HSI_UkiyoB_Elite":1,
+    "HSI_UkiyoC_Elite":1,
   },
   "combatFreighterSmall": {
     "HSI_DengHuo_variant":1,
@@ -89,8 +91,9 @@
     "HSI_Xianfeng_GF3_Strike":4,
   },
   "carrierLarge": {
-    "HSI_FengYue_Support":5,
-    "HSI_FengYue_GF3_Support":5,
+    "HSI_FengYue_Support":15,
+    "HSI_FengYue_GF3_Support":15,
+    "HSI_UkiyoB_Elite":1,
   },
   "phaseSmall": {
   },

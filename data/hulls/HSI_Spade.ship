@@ -14,6 +14,7 @@
   "builtInMods": [
     "HSI_Halo",
     "HSI_HiddenHardpoint",
+    "advancedcore",
     "HSI_DisplacerExtendFx"
   ],
   "builtInWeapons": {
@@ -114,76 +115,100 @@
   ],
   "engineSlots": [
     {
-      "location": [-101.5, -0],
+      "location": [-84, 43.5],
       "length": 42,
       "width": 32,
       "angle": -180,
       "contrailSize": 32,
-      "style": "HSI_TECH"
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [1.5, 65.5],
-      "length": 29.073347,
-      "width": 8.88605,
-      "angle": 134,
-      "contrailSize": 8.88605,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [1.5, -65.5],
-      "length": 29.073347,
-      "width": 8.88605,
-      "angle": -134,
-      "contrailSize": 8.88605,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-84, -44.5],
-      "length": 28.5,
-      "width": 11,
-      "angle": -180,
-      "contrailSize": 11,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-84, 44.5],
-      "length": 28.5,
-      "width": 11,
+      "location": [-84, -43.5],
+      "length": 42,
+      "width": 32,
       "angle": 180,
-      "contrailSize": 11,
-      "style": "HSI_TECH"
+      "contrailSize": 32,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-81.5, -70.5],
-      "length": 16.719374,
-      "width": 11.438971,
-      "angle": -134,
-      "contrailSize": 11.438971,
-      "style": "HSI_TECH"
+      "location": [-102, -0],
+      "length": 69,
+      "width": 36,
+      "angle": 180,
+      "contrailSize": 36,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-81.5, 70.5],
-      "length": 16.719374,
-      "width": 11.438971,
-      "angle": 134,
-      "contrailSize": 11.438971,
-      "style": "HSI_TECH"
+      "location": [-101, -0],
+      "length": 65,
+      "width": 12,
+      "angle": 180,
+      "contrailSize": 12,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-109.5, 0.5],
-      "length": 2,
-      "width": 53,
+      "location": [-85.5, 43.5],
+      "length": 106,
+      "width": 9,
       "angle": -180,
-      "contrailSize": 53,
-      "style": "HSI_TECH"
+      "contrailSize": 9,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-114.5, -0],
-      "length": 1.5,
-      "width": 45,
+      "location": [-85.5, -43.5],
+      "length": 106,
+      "width": 9,
+      "angle": 180,
+      "contrailSize": 9,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-82, 70.5],
+      "length": 23.374216,
+      "width": 12.473338,
+      "angle": 127,
+      "contrailSize": 12.473338,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-82, -70.5],
+      "length": 23.374216,
+      "width": 12.473338,
+      "angle": -127,
+      "contrailSize": 12.473338,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [2.5, 66],
+      "length": 23.374216,
+      "width": 12.473338,
+      "angle": 127,
+      "contrailSize": 12.473338,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [2.5, -66],
+      "length": 23.374216,
+      "width": 12.473338,
+      "angle": -127,
+      "contrailSize": 12.473338,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-94.5, 43],
+      "length": 7,
+      "width": 74,
       "angle": -180,
-      "contrailSize": 45,
-      "style": "HSI_TECH"
+      "contrailSize": 74,
+      "style": "HSI_TECH_PARTICLE"
+    },
+    {
+      "location": [-94.5, -43],
+      "length": 7,
+      "width": 74,
+      "angle": 180,
+      "contrailSize": 74,
+      "style": "HSI_TECH_PARTICLE"
     }
   ],
   "bounds": [

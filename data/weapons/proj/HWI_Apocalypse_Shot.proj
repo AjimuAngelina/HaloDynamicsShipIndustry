@@ -4,6 +4,7 @@
 	"spawnType":"PLASMA",
 	"collisionClass":"PROJECTILE_FF",
 	"collisionClassByFighter":"PROJECTILE_FIGHTER",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIRandomDamageTypeOnFire",
 	#"width":45.0,
 	"width":10.0,
 	"fadeTime":0.5,

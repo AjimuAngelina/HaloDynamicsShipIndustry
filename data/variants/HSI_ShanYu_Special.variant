@@ -1,13 +1,14 @@
 {
     "displayName": "Special",
-    "fluxCapacitors": 38,
-    "fluxVents": 50,
+    "fluxCapacitors": 50,
+    "fluxVents": 10,
     "goalVariant": true,
     "hullId": "HSI_ShanYu",
     "hullMods": [
+        "missile_autoloader",
         "targetingunit",
         "HSI_EnhancedShield",
-        "HSI_WeaponIndUpgrades"
+        "HSI_ProtocalAssault"
     ],
     "permaMods": [],
     "sMods": [],
@@ -16,53 +17,36 @@
         {
             "autofire": false,
             "mode": "LINKED",
-            "weapons": {"WS0001": "HWI_TurbocannonM"}
+            "weapons": {"WS0001": "HWI_phasebeam"}
         },
         {
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS0011": "HWI_Stella",
-                "WS0012": "HWI_Stella",
-                "WS0013": "HWI_Stella",
-                "WS0014": "HWI_Stella",
-                "WS0015": "HWI_Stella",
-                "WS0016": "HWI_Stella"
+                "WS0011": "HWI_Fireworks_S",
+                "WS0012": "HWI_Fireworks_S",
+                "WS0013": "HWI_Fireworks_S",
+                "WS0014": "HWI_Fireworks_S",
+                "WS0015": "HWI_Fireworks_S",
+                "WS0016": "HWI_Fireworks_S"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
-            "weapons": {"WS0003": "HWI_heavyneedler"}
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
             "weapons": {
-                "WS0005": "HWI_TurbocannonM",
-                "WS0006": "HWI_TurbocannonM"
+                "WS0005": "HWI_phasebeam",
+                "WS0006": "HWI_phasebeam"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
-            "weapons": {"WS0002": "HWI_MassDriverM"}
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {"WS0004": "HWI_Duality"}
-        },
-        {
-            "autofire": false,
-            "mode": "LINKED",
             "weapons": {
-                "WS0007": "HWI_TurbocannonSPD",
-                "WS0008": "HWI_TurbocannonSPD",
-                "WS0009": "HWI_TurbocannonSPD",
-                "WS0010": "HWI_TurbocannonSPD"
+                "WS0002": "HWI_heavyneedler",
+                "WS0003": "HWI_heavyneedler"
             }
         }
     ],
-    "wings": ["HSI_Maid_Wing"]
+    "wings": ["sarissa_wing"]
 }

@@ -1,5 +1,0 @@
-fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
-shieldAlpha1,护盾1,Double,0,,护盾1透明度,,,
-shieldAlpha2,护盾2,Double,0,,护盾2透明度,,,
-shieldAlpha3,护盾3,Double,0,,护盾3透明度,,,
-ringAlpha,扩散环,Double,0,,扩散环(过低会影响上三层的渲染范围),,,

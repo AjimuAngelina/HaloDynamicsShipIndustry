@@ -12,88 +12,53 @@
   "shieldRadius": 29.5,
   "viewOffset": 0,
   "builtInMods": [
-      "HSI_ReturnFighter"
-    ],
+    "HSI_ReturnFighter",
+    "HSI_FlankerStrategy"
+  ],
   "weaponSlots": [
     {
-                "id": "WS 000",
-                "size": "SMALL",
-                "type": "MISSILE",
-                "mount": "HIDDEN",
-                "arc": 0,
-                "angle": 0,
-                "locations": [
-                        15.5,      6.5
-                ]
-            },
-            {
-                "id": "WS 001",
-                "size": "SMALL",
-                "type": "MISSILE",
-                "mount": "HIDDEN",
-                "arc": 0,
-                "angle": 0,
-                "locations": [
-                        15.5,     -6.5
-                ]
-            }
+      "id": "WS 000",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 0,
+      "locations": [15.5, 6.5]
+    },
+    {
+      "id": "WS 001",
+      "size": "SMALL",
+      "type": "MISSILE",
+      "mount": "HIDDEN",
+      "arc": 0,
+      "angle": 0,
+      "locations": [15.5, -6.5]
+    }
   ],
   "engineSlots": [
     {
-      "location": [-10, -0],
-      "length": 34,
-      "width": 6,
+      "location": [-10.5, -0],
+      "length": 89.5,
+      "width": 36,
       "angle": 180,
-      "contrailSize": 6,
-      "style": "HSI_TECH"
+      "contrailSize": 36,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-24, 0.5],
-      "length": 8,
-      "width": 1,
-      "angle": 90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
+      "location": [-23.5, 0.5],
+      "length": 7,
+      "width": 76,
+      "angle": 180,
+      "contrailSize": 76,
+      "style": "HSI_TECH_PARTICLE"
     },
     {
-      "location": [-24, -0.5],
-      "length": 8,
-      "width": 1,
-      "angle": -90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-28, 0.5],
-      "length": 15,
-      "width": 1,
-      "angle": 90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-28, -0.5],
-      "length": 15,
-      "width": 1,
-      "angle": -90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-31.5, -0],
-      "length": 6.5,
-      "width": 1,
-      "angle": 90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
-    },
-    {
-      "location": [-31.5, 0],
-      "length": 6.5,
-      "width": 1,
-      "angle": -90,
-      "contrailSize": 1,
-      "style": "HSI_TECH"
+      "location": [-12.5, -0],
+      "length": 65,
+      "width": 7,
+      "angle": 180,
+      "contrailSize": 7,
+      "style": "HSI_TECH_PARTICLE"
     }
   ],
   "bounds": [
