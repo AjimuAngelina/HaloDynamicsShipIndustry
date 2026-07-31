@@ -18,6 +18,7 @@ public class HSIAddDelayedFire extends BaseCommandPlugin{
         float time = params.get(1).getFloat(memoryMap);
         HSICampaignScript.getInstance(Global.getSector()).addDelayFireRequest(nextRuleId,dialog, "\"\"",memoryMap,time);
         Global.getLogger(this.getClass()).info("Added Delayed Fire");
+        dialog.getOptionPanel().clearOptions();
         return false;
     }
 }

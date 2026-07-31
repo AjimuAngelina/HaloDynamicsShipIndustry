@@ -2,6 +2,7 @@ package org.ajimu.HaloDynamics.scripts.HSIRenderer;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.impl.combat.threat.RoilingSwarmEffect;
 import com.fs.starfarer.api.loading.DamagingExplosionSpec;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
@@ -9,9 +10,12 @@ import org.ajimu.HaloDynamics.weapons.scripts.beam.flamethrower.HSIFlameThrowerM
 import org.boxutil.define.BoxEnum;
 import org.boxutil.manager.CombatRenderingManager;
 import org.boxutil.units.standard.entity.SpriteEntity;
+import org.lazywizard.lazylib.combat.AIUtils;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.*;
+import java.util.HashSet;
+import java.util.Set;
 
 public class HSIThunderStormObject extends HSIBaseCombatRendererObject{
 
@@ -103,6 +107,19 @@ public class HSIThunderStormObject extends HSIBaseCombatRendererObject{
         explosion.getDamage().getStats().getHitStrengthBonus().modifyMult("HSITunderStorm",5f);
         if(explosion.getProjectileSpec()!=null){
             explosion.getProjectileSpec().setNoImpactSounds(true);
+        }
+        for(ShipAPI enemy: AIUtils.getNearbyEnemies(explosion,range+600f)){
+            if(RoilingSwarmEffect.getSwarmFor(enemy)!=null){
+                Set<RoilingSwarmEffect.SwarmMember> tr= new HashSet<>();
+                for(RoilingSwarmEffect.SwarmMember sm:RoilingSwarmEffect.getSwarmFor(enemy).getMembers()){
+                    if(Misc.getDistance(sm.loc,explosion.getLocation())<=range){
+                        tr.add(sm);
+                    }
+                }
+                for(RoilingSwarmEffect.SwarmMember sm:tr){
+                    RoilingSwarmEffect.getSwarmFor(enemy).removeMember(sm);
+                }
+            }
         }
     }
 

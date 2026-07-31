@@ -16,7 +16,6 @@ public class HSICampaignPlugin extends BaseCampaignPlugin {
 
     @Override
     public PluginPick<BattleCreationPlugin> pickBattleCreationPlugin(SectorEntityToken opponent) {
-        //Global.getLogger(this.getClass()).info("BCPCreator:"+(opponent instanceof CampaignFleetAPI)+"||" +opponent.getTags()+"||"+opponent.getName());
         if (opponent.getName().startsWith("HSISA-A-")) {
             return new PluginPick<BattleCreationPlugin>(new HSISAAdvBCP(), CampaignPlugin.PickPriority.MOD_SPECIFIC);
         }

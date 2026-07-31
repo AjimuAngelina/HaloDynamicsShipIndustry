@@ -90,20 +90,20 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
         shield.update();
 
         //SHIELD_CONTROL = ship.getVariant().hasHullMod("HSI_EliteForge")&&ship.getShield()!=null;
-        SHIELD_CONTROL = (ship.getShield()!=null)&&!ship.getVariant().hasHullMod("HSI_OutDateShield");
-        //SHIELD_CONTROL = false;
+        //SHIELD_CONTROL = (ship.getShield()!=null)&&!ship.getVariant().hasHullMod("HSI_OutDateShield");
+        SHIELD_CONTROL = false;
         shield.setEngageArmorProcess(true);
         getStats().getShieldArmorValue().modifyFlat("HSI_BASE",Math.min(getShield().getShieldCap()*HSIHaloV2.ARMOR_FRAC,HSIHaloV2.SHIELD_ARMOR_MAX));
+        stats.getShieldEffciency().setBaseValue(ship.getHullSpec().getBaseShieldFluxPerDamageAbsorbed());
         if(ship.getShield()!=null){
             ship.getShield().setArc(0f);
             ship.getShield().setRadius(Math.max(1f,ship.getCollisionRadius()-ship.getHullSize().ordinal()*10f));
             ship.getShield().setSkipRendering(true);
             ship.getShield().setInnerColor(new Color(0,0,0,0));
             ship.getShield().setRingColor(new Color(0,0,0,0));
-            stats.getShieldEffciency().setBaseValue(ship.getHullSpec().getBaseShieldFluxPerDamageAbsorbed());
-            if(!ship.getVariant().hasHullMod("HSI_OutDateShield")){
+            /*if(!ship.getVariant().hasHullMod("HSI_OutDateShield")){
                 ship.setDefenseDisabled(true);
-            }
+            }*/
         }
     }
 
@@ -148,7 +148,10 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
         ParamType type = getType(param,damage);
         log("Damage type:"+type.name());
         float strength = getPierceStrength(damage);
+        notifyWhenTakeDamage(type,damage,point,ship);
         float damageTakenBase = preProcessDamage(type, damage, point,param);
+
+
         if(shield.engageArmorProcess){
             damageTakenBase = engageArmorProcess(damageTakenBase,point,(type.equals(ParamType.BEAM)),strength);
         }
@@ -361,7 +364,7 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
         }
 
         if(shield.getCurrent()+shield.getExtra()>800f+ship.getHullSize().ordinal()*800f){
-            if(ship.getShipAI()!=null){
+            if(ship.getShipAI()!=null&&ship.getShipAI().getConfig()!=null){
                 ship.getShipAI().getConfig().alwaysStrafeOffensively = true;
                 ShipwideAIFlags flags = ship.getAIFlags();
                 if (flags != null) {
@@ -551,7 +554,7 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
 
     protected void regen(float amount) {
         float toRegen = amount * shield.getBaseShieldRegen() ;
-        shield.regenShield(toRegen);
+        shield.regenShield(toRegen,false);
     }
 
     protected float[][] armorGridCopy = null;
@@ -621,6 +624,12 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
             EMP_REDUCTION = (0.25f-level)*4f;
         }
         ship.getMutableStats().getEmpDamageTakenMult().modifyMult(KEY, EMP_REDUCTION);
+    }
+
+    protected void notifyWhenTakeDamage(ParamType type, DamageAPI damage, Vector2f point, ShipAPI ship){
+        for(HSIShieldModEffect se:shieldEffects){
+            se.notifyWhenTakeDamage(type,damage,point,ship);
+        }
     }
 
 
@@ -858,17 +867,21 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
                 if (current >= damage) {
                     current -= damage;
                     log("Main:"+damage);
-                    if(!ship.getVariant().hasHullMod("HSI_EliteForge")){
-                        ship.getFluxTracker().increaseFlux(damage*HSIHaloV2.HARD_FLUX,!isSoft);
-                    }else{
-                        ship.getFluxTracker().increaseFlux(damage*HSIHaloV2.HARD_FLUX* HSIEliteForge.SHIELD_GEN_FLUX,!isSoft);
+//                    if(!ship.getVariant().hasHullMod("HSI_EliteForge")){
+//                        ship.getFluxTracker().increaseFlux(damage*HSIHaloV2.HARD_FLUX,false);
+//                    }else{
+//                        ship.getFluxTracker().increaseFlux(damage*HSIHaloV2.HARD_FLUX* HSIEliteForge.SHIELD_GEN_FLUX,false);
+//                    }
+                    if(current>getShieldCap()){
+                        shield.addExtraShield((current-shield.getShieldCap())*0.5f);
+                        current = getShieldCap();
                     }
                     damage = 0;
                 } else {
                     if(!ship.getVariant().hasHullMod("HSI_EliteForge")){
-                        ship.getFluxTracker().increaseFlux(current*HSIHaloV2.HARD_FLUX,!isSoft);
+                        ship.getFluxTracker().increaseFlux(current*HSIHaloV2.HARD_FLUX,false);
                     }else{
-                        ship.getFluxTracker().increaseFlux(damage*HSIHaloV2.HARD_FLUX* HSIEliteForge.SHIELD_GEN_FLUX,!isSoft);
+                        ship.getFluxTracker().increaseFlux(damage*HSIHaloV2.HARD_FLUX* HSIEliteForge.SHIELD_GEN_FLUX,false);
                     }
                     damage -= current;
                     log("Main:"+current);
@@ -878,7 +891,7 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
             return damage;
         }
 
-        public void regenShield(float amount) {
+        public void regenShield(float amount,boolean isHardFlux) {
             float acutalRegen = amount*stats.getShieldRecoveryRate().getModifiedValue();
             current += acutalRegen;
             if (current > getShieldCap()) {
@@ -887,11 +900,12 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
             }
             buffer-=acutalRegen*stats.getShieldBufferCap().getModifiedValue();
             if (acutalRegen >= 0.1f)
-                generateFlux(acutalRegen);
+                generateFlux(acutalRegen/stats.getShieldRecoveryRate().getModifiedValue(),isHardFlux);
         }
 
-        protected void generateFlux(float amount) {
-            ship.getFluxTracker().increaseFlux(amount * stats.getShieldRecoveryCost().getModifiedValue(), false);
+
+        protected void generateFlux(float amount,boolean isHardFlux) {
+            ship.getFluxTracker().increaseFlux(amount * stats.getShieldRecoveryCost().getModifiedValue(), isHardFlux);
         }
 
         public void addExtraShield(float amount) {

@@ -28,7 +28,7 @@
   "hullFrequency": {
     "tags": {
       "rare_bp":0.25,
-      "lowtech_bp":0.25
+      "HSI_Elite_bp":"0.3"
     },
     "hulls": {
     },
@@ -152,7 +152,7 @@
     "ai_cores",
   ],
   "music": {
-    "theme":"music_tritach_encounter_neutral",
+        "theme":"music_tritach_encounter_neutral",
 		"market_neutral":"music_tritach_market_neutral",
 		"market_hostile":"music_tritach_market_hostile",
 		"market_friendly":"music_tritach_market_friendly",

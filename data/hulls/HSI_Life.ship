@@ -18,7 +18,7 @@
     "viewOffset": 0,
     "builtInMods": [
         "HSI_Halo",
-        "HSI_EntrophyFeedbackSystem",
+        "HSI_EntropyFeedbackSystem",
         "HSI_MatrixTargeting",
         "advancedcore",
         "vast_hangar",

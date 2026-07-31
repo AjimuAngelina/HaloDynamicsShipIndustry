@@ -5,8 +5,7 @@ import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.ShipwideAIFlags.AIFlags;
 import com.fs.starfarer.api.loading.WeaponGroupSpec;
 import com.fs.starfarer.api.loading.WeaponGroupType;
-
-import org.ajimu.HaloDynamics.ai.HSIWingManAI;
+import org.ajimu.HaloDynamics.ai.HSIWingManAIV2;
 import org.json.JSONObject;
 
 public class HWIWingmanEffect implements ProximityExplosionEffect {
@@ -55,7 +54,7 @@ public class HWIWingmanEffect implements ProximityExplosionEffect {
                             lifeTime*=Math.min(1,originalProjectile.getWeapon().getSpec().getAmmoPerSecond()/originalProjectile.getWeapon().getAmmoPerSecond());
                         }
                     }
-                    w.setShipAI(new HSIWingManAI(w, originalProjectile.getSource(),lifeTime));
+                    w.setShipAI(new HSIWingManAIV2(w, originalProjectile.getSource(),lifeTime));
                 }else{
                     w.setHullSize(ShipAPI.HullSize.FRIGATE);
                     ShipAIConfig config = new ShipAIConfig();

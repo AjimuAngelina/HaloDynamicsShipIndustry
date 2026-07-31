@@ -234,7 +234,7 @@ public class HSIEGO extends BaseHullMod {
                     HSII18nUtil.getHullModString("HSIEGOmaintain0"), "" + cards.getCurrCards(), isReviving);
             Global.getCombatEngine().maintainStatusForPlayerShip(EGO_REVIVE + 1,
                     "graphics/icons/hullsys/temporal_shell.png",
-                    HSII18nUtil.getHullModString("HSIEGOmaintain0"), "" + DamageDealt + "/" + DamageTaken, isReviving);
+                    HSII18nUtil.getHullModString("HSIEGOmaintain0"), "" + DamageDealt + "/" + DamageTaken+"||"+positive+"/"+negative, isReviving);
             // Global.getLogger(this.getClass()).info("DMG dealt:
             // "+DamageDealt+"/"+DamageDealtLegacy+"DMG taken: "+DamageTaken);
         }
@@ -296,7 +296,7 @@ public class HSIEGO extends BaseHullMod {
             if (Global.getCombatEngine() != null && !Global.getCombatEngine().isSimulation()
                     && !Global.getCombatEngine().isMission())
                 buff.addPositive(amount);
-            if (DamageDealt >= POSITIVE.get(ship.getHullSize())) {
+            while (DamageDealt >= POSITIVE.get(ship.getHullSize())) {
                 DamageDealt -= POSITIVE.get(ship.getHullSize());
                 if (level < MAX_LEVEL)
                     putEmotions(1, 0);
@@ -308,7 +308,7 @@ public class HSIEGO extends BaseHullMod {
             if (Global.getCombatEngine() != null && !Global.getCombatEngine().isSimulation()
                     && !Global.getCombatEngine().isMission())
                 buff.addNegative(amount);
-            if (DamageTaken >= NEGATIVE.get(ship.getHullSize())) {
+            while (DamageTaken >= NEGATIVE.get(ship.getHullSize())) {
                 DamageTaken -= NEGATIVE.get(ship.getHullSize());
                 if (level < MAX_LEVEL)
                     putEmotions(0, 1);
@@ -330,43 +330,33 @@ public class HSIEGO extends BaseHullMod {
         private void putEmotions(int Positive, int Negative) {
             int P = Positive;
             int N = Negative;
-            while ((P > 0 || N > 0)&&level<MAX_LEVEL) {
+            while ((P > 0 || N > 0) && level < MAX_LEVEL) {
                 if (P > 0) {
                     P--;
                     positive++;
-                    if (positive + negative >= 5 + level&&level<MAX_LEVEL) {
-                        level++;
-                        checkEmotionCards();
-                        int toMinus = 5 + level;
-                        if (toMinus >= positive) {
-                            positive = 0;
-                            toMinus -= positive;
-                        } else {
-                            positive -= toMinus;
-                            toMinus = 0;
-                        }
-                        if (toMinus > 0) {
-                            negative -= toMinus;
-                        }
-                    }
-                }
-                if (N > 0) {
+                } else {
                     N--;
                     negative++;
-                    if (positive + negative >= 5 + level&&level<MAX_LEVEL) {
-                        level++;
-                        checkEmotionCards();
-                        int toMinus = 5 + level;
-                        if (toMinus >= positive) {
-                            positive = 0;
-                            toMinus -= positive;
-                        } else {
-                            positive -= toMinus;
-                            toMinus = 0;
-                        }
-                        if (toMinus > 0) {
-                            negative -= toMinus;
-                        }
+                }
+                // 用升级前的阈值判定，且升级后按这个"刚刚达到"的阈值消耗点数，
+                // 而不是用level++之后的新阈值（原代码会多扣1点）
+                int threshold = 5 + level;
+                if (positive + negative >= threshold) {
+                    level++;
+                    checkEmotionCards();
+                    int toMinus = threshold;
+                    if (toMinus >= positive) {
+                        // 原代码先把 positive 清零、再用已经归零的 positive 去减 toMinus，
+                        // 导致 toMinus 从未被真正扣减，多余的量会整段错误地转嫁到 negative 上。
+                        // 这里改为先扣减 toMinus，再清零 positive。
+                        toMinus -= positive;
+                        positive = 0;
+                    } else {
+                        positive -= toMinus;
+                        toMinus = 0;
+                    }
+                    if (toMinus > 0) {
+                        negative = Math.max(0, negative - toMinus);
                     }
                 }
             }
@@ -377,88 +367,88 @@ public class HSIEGO extends BaseHullMod {
                     ship.getHullSpec().getHullId(), ship);
         }
 
-    public float getDamageDealtLegacy() {
-        return DamageDealtLegacy;
-    }
-
-    public void setDamageDealtLegacy(float amount) {
-        DamageDealtLegacy = amount;
-    }
-
-    public int getLevel() {
-        return level;
-    }
-
-    public void modifyDamageDealtLegacy(float delta) {
-        DamageDealtLegacy += delta;
-        if (DamageDealtLegacy < 0) {
-            DamageDealtLegacy = 0;
+        public float getDamageDealtLegacy() {
+            return DamageDealtLegacy;
         }
-    }
 
-}
-
-public static class HSIEGOBuff implements Buff {
-    public static final String ID = "HSI_EGO_Campaign_Buff";
-    private int PositiveCount = 0;
-    private int PositiveDealt = 0;
-    private float currPositive = 0;
-    private int NegativeCount = 0;
-    private int NegativeDealt = 0;
-    private float currNegative = 0;
-    private static final int POSITIVE_BASE = 100000;
-    private static final int NEGATIVE_BASE = 60000;
-
-    public void apply(FleetMemberAPI member) {
-    }
-
-    public String getId() {
-        return ID;
-    }
-
-    public void advance(float days) {
-
-    }
-
-    public boolean isExpired() {
-        return false;
-    }
-
-    public int getPositiveCount() {
-        return PositiveCount;
-    }
-
-    public int getNegativeCount() {
-        return NegativeCount;
-    }
-
-    public int getPositiveDealt() {
-        return PositiveDealt;
-    }
-
-    public int getNegativeDealt() {
-        return NegativeDealt;
-    }
-
-    public void addPositive(float amount) {
-        currPositive += amount;
-        PositiveDealt = (int) (PositiveDealt + amount);
-        if (currPositive >= POSITIVE_BASE * (1 + 0.25f * PositiveCount)) {
-            currPositive -= POSITIVE_BASE * (1 + 0.25f * PositiveCount);
-            PositiveCount++;
+        public void setDamageDealtLegacy(float amount) {
+            DamageDealtLegacy = amount;
         }
-    }
 
-    public void addNegative(float amount) {
-        currNegative += amount;
-        NegativeDealt = (int) (NegativeDealt + amount);
-        if (currNegative >= NEGATIVE_BASE * (1 + 0.25f * NegativeCount)) {
-            currNegative -= NEGATIVE_BASE * (1 + 0.25f * NegativeCount);
-            NegativeCount++;
+        public int getLevel() {
+            return level;
         }
+
+        public void modifyDamageDealtLegacy(float delta) {
+            DamageDealtLegacy += delta;
+            if (DamageDealtLegacy < 0) {
+                DamageDealtLegacy = 0;
+            }
+        }
+
     }
 
-}
+    public static class HSIEGOBuff implements Buff {
+        public static final String ID = "HSI_EGO_Campaign_Buff";
+        private int PositiveCount = 0;
+        private int PositiveDealt = 0;
+        private float currPositive = 0;
+        private int NegativeCount = 0;
+        private int NegativeDealt = 0;
+        private float currNegative = 0;
+        private static final int POSITIVE_BASE = 100000;
+        private static final int NEGATIVE_BASE = 60000;
+
+        public void apply(FleetMemberAPI member) {
+        }
+
+        public String getId() {
+            return ID;
+        }
+
+        public void advance(float days) {
+
+        }
+
+        public boolean isExpired() {
+            return false;
+        }
+
+        public int getPositiveCount() {
+            return PositiveCount;
+        }
+
+        public int getNegativeCount() {
+            return NegativeCount;
+        }
+
+        public int getPositiveDealt() {
+            return PositiveDealt;
+        }
+
+        public int getNegativeDealt() {
+            return NegativeDealt;
+        }
+
+        public void addPositive(float amount) {
+            currPositive += amount;
+            PositiveDealt = (int) (PositiveDealt + amount);
+            if (currPositive >= POSITIVE_BASE * (1 + 0.25f * PositiveCount)) {
+                currPositive -= POSITIVE_BASE * (1 + 0.25f * PositiveCount);
+                PositiveCount++;
+            }
+        }
+
+        public void addNegative(float amount) {
+            currNegative += amount;
+            NegativeDealt = (int) (NegativeDealt + amount);
+            if (currNegative >= NEGATIVE_BASE * (1 + 0.25f * NegativeCount)) {
+                currNegative -= NEGATIVE_BASE * (1 + 0.25f * NegativeCount);
+                NegativeCount++;
+            }
+        }
+
+    }
 
     public void applyEffectsBeforeShipCreation(MutableShipStatsAPI stats, String id) {
         HSIEGOBuff buff = new HSIEGOBuff();

@@ -4,18 +4,22 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.listeners.HullDamageAboutToBeTakenListener;
 import com.fs.starfarer.api.graphics.SpriteAPI;
-import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.mission.FleetSide;
 import com.fs.starfarer.api.util.IntervalUtil;
-import org.lazywizard.lazylib.MathUtils;
+import org.ajimu.HaloDynamics.scripts.HSIRenderer.HSICombatRendererV2;
+import org.ajimu.HaloDynamics.scripts.HSIRenderer.HSIInitPlugin;
+import org.lwjgl.opengl.GL20;
 import org.lwjgl.util.vector.Vector2f;
-import org.magiclib.util.MagicRender;
 
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 
-public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL20.*;
+
+public class HSITTMissionCombatPlugin extends BaseCombatLayeredRenderingPlugin {
     private CombatEngineAPI engine ;
     public enum BATTLE_STAGE{
         STAGE_1,//战机，黄蜂x1 钩爪x1 利爪x3 雷霆x1 野狼x1
@@ -32,23 +36,47 @@ public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
 
     private List<ShipAPI> deployed = new ArrayList<>();
 
-    private IntervalUtil switchTimer = new IntervalUtil(3f,4f);
+    private IntervalUtil switchTimer = new IntervalUtil(10f,10f);
 
     private boolean isSwitching = false;
 
 
-    @Override
-    public void init(CombatEngineAPI engine) {
-        //engine.getFleetManager(FleetSide.ENEMY).setAdmiralAI(new HSITTMissionAdmiralAI());
+    private int shader;
+    private HSICombatRendererV2.HSICombatRendererV2ShaderManager ShaderManager = HSIInitPlugin.ShaderManager;
+    private int[] uniform;
+
+    public HSITTMissionCombatPlugin(CombatEngineAPI engine){
         this.engine = engine;
         width = engine.getMapWidth();
         height = engine.getMapHeight();
         setStage(BATTLE_STAGE.STAGE_1);
+
+        // 主动确保 shader 已经编译好,不依赖插件加载顺序
+        HSIInitPlugin.loadShadersIfNeeded();
+        refreshShader();
     }
+
+    private void refreshShader() {
+        int s = ShaderManager.getShader(HSIInitPlugin.terrainKey);
+        // 只有拿到了合法的 program 才更新，避免用 0 覆盖
+        if (s != 0 && GL20.glIsProgram(s)) {
+            shader = s;
+            GL20.glUseProgram(shader);
+            uniform = new int[]{glGetUniformLocation(shader, "u_resolution"),glGetUniformLocation(shader, "u_camPos"), glGetUniformLocation(shader, "u_zoom")};
+            GL20.glUseProgram(0);
+        }
+    }
+
+    private float cameraX = 0.0f;
+    private float cameraY = 0.0f;
+    private float zoomLevel = getTargetZoomForStage(BATTLE_STAGE.STAGE_1);
     private int spawned = 0;
+    private float lastShipX = 0;
+    private float lastShipY = 0;
+
+    private final float parallaxFactor = 0.1f;
     @Override
-    public void advance(float amount, List<InputEventAPI> events) {
-        super.advance(amount, events);
+    public void advance(float amount) {
         if(this.engine == null){
             this.engine = Global.getCombatEngine();
         }
@@ -56,12 +84,24 @@ public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
             engine.setDoNotEndCombat(true);
             engine.setCombatNotOverFor(1f);
         }
+
         if(engine.getPlayerShip()!=null){
             if(!engine.getPlayerShip().getCustomData().containsKey("HSI_NoDeath")){
                 engine.getPlayerShip().setCustomData("HSI_NoDeath",true);
                 engine.getPlayerShip().addListener(new HSINoDeathListener(engine.getPlayerShip()));
                 engine.getPlayerShip().getMutableStats().getCRLossPerSecondPercent().modifyMult("HSI_NoDeath",0f);
             }
+        }
+        if(engine.getPlayerShip()!=null){
+            float shipX = engine.getPlayerShip().getLocation().getX();
+            float shipY = engine.getPlayerShip().getLocation().getY();
+
+            float dx = shipX - lastShipX;
+            float dy = shipY - lastShipY;
+            cameraX += dx * parallaxFactor;
+            cameraY += dy * parallaxFactor;
+            lastShipX = shipX;
+            lastShipY = shipY;
         }
         if(!engine.isPaused())timer = Math.max(0,timer-amount);
         float size = Math.max(0,(1f-timer/max_time));
@@ -92,26 +132,21 @@ public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
             isSwitching = true;
         }
 
-        switch (currStage) {
-            case STAGE_1:
-                sprite = Global.getSettings().getSprite("HSI_BG","bg1");
-                break;
-            case STAGE_2:
-                sprite = Global.getSettings().getSprite("HSI_BG","bg2");
-                break;
-            case STAGE_3:
-                sprite = Global.getSettings().getSprite("HSI_BG","bg3");
-                break;
-            case STAGE_4:
-            case STAGE_5:
-                sprite = Global.getSettings().getSprite("HSI_BG","bg4");
-                break;
-        }
-
         if(isSwitching){
             if(!engine.isPaused()) switchTimer.advance(amount);
+
+
+            float t = Math.min(1f, switchTimer.getElapsed() / switchTimer.getIntervalDuration());
+            if(engine.getPlayerShip()!=null){
+                float l = (float)Math.sin(t*Math.PI);
+                engine.getPlayerShip().setJitter(this,new Color(255,175,45,235),0.5f+0.5f*l,(int)(1+12*l),(25f+40*l));
+            }
+            t = t * t * (3f - 2f * t);
+            zoomLevel = zoomStart + (zoomTarget - zoomStart) * t;
+
             if(switchTimer.intervalElapsed()){
                 isSwitching = false;
+                zoomLevel = zoomTarget;
             }
         }
 
@@ -129,6 +164,7 @@ public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
                         timer = 120f;
                         max_time = 120f;
                         spawned++;
+                        //zoomLevel = 150;
                     }
                     //sprite = Global.getSettings().getSprite("HSI_BG","bg1");
                     break;
@@ -145,6 +181,7 @@ public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
                         timer = 180f;
                         max_time = 180f;
                         spawned++;
+                        //zoomLevel = 600;
                     }
                     //sprite = Global.getSettings().getSprite("HSI_BG","bg2");
                     break;
@@ -159,6 +196,7 @@ public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
                         timer = 220f;
                         max_time = 220f;
                         spawned++;
+                        //zoomLevel = 2000;
                     }
                     //sprite = Global.getSettings().getSprite("HSI_BG","bg3");
                     break;
@@ -177,6 +215,7 @@ public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
                         timer = 300f;
                         max_time = 300f;
                         spawned++;
+                        //zoomLevel = 9000;
                     }
                     //sprite = Global.getSettings().getSprite("HSI_BG","bg4");
                     break;
@@ -185,122 +224,59 @@ public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
                     break;
             }
         }
-        if(isSwitching){
-            SpriteAPI s1 = null,s2 = null;
-            switch (currStage) {
-                case STAGE_2:
-                    s1 = Global.getSettings().getSprite("HSI_BG","bg1");
-                    s2 = Global.getSettings().getSprite("HSI_BG","bg2");
-                    break;
-                case STAGE_3:
-                    s1 = Global.getSettings().getSprite("HSI_BG","bg2");
-                    s2 = Global.getSettings().getSprite("HSI_BG","bg3");
-                    break;
-                case STAGE_4:
-                    s1 = Global.getSettings().getSprite("HSI_BG","bg3");
-                    s2 = Global.getSettings().getSprite("HSI_BG","bg4");
-                    break;
-                default:
-            }
+    }
 
-            if(s1!=null&&s2!=null){
-                float level = switchTimer.getElapsed()/switchTimer.getIntervalDuration();
-                float size1 = (1f-level)*(1.5f - 0.5f * size)-(level);
-                size1 = MathUtils.clamp(size1,0,1);
-                float size2 = 3f-1.5f*level;
-                MagicRender.screenspace(
-                        s2,
-                        MagicRender.positioning.CENTER,
-                        new Vector2f(0, 0),
-                        new Vector2f(0, 0),
-                        new Vector2f(sprite.getWidth() * (size2), sprite.getHeight() * (size2)),
-                        new Vector2f(0, 0),
-                        90f,
-                        0f,
-                        new Color(1f, 1f, 1f, MathUtils.clamp(0.5f+0.5f*level,0,1)),
-                        false,
-                        0f,
-                        0f,
-                        0f,
-                        0f,
-                        0f,
-                        0f,
-                        amount,
-                        0f,
-                        layer
-                );
-                MagicRender.screenspace(
-                        s1,
-                        MagicRender.positioning.CENTER,
-                        new Vector2f(0, 0),
-                        new Vector2f(0, 0),
-                        new Vector2f(sprite.getWidth() * (size1), sprite.getHeight() * (size1)),
-                        new Vector2f(0, 0),
-                        90f,
-                        0f,
-                        new Color(1f, 1f, 1f, size1),
-                        false,
-                        0f,
-                        0f,
-                        0f,
-                        0f,
-                        0f,
-                        0f,
-                        amount,
-                        0f,
-                        layer
-                );
-            }else{
-                if(sprite!=null) {
-                    MagicRender.screenspace(
-                            sprite,
-                            MagicRender.positioning.CENTER,
-                            new Vector2f(0, 0),
-                            new Vector2f(0, 0),
-                            new Vector2f(sprite.getWidth() * (1.5f - 0.5f * size), sprite.getHeight() * (1.5f - 0.5f * size)),
-                            new Vector2f(0, 0),
-                            90f,
-                            0f,
-                            new Color(1f, 1f, 1f, 1f),
-                            false,
-                            0f,
-                            0f,
-                            0f,
-                            0f,
-                            0f,
-                            0f,
-                            amount,
-                            0f,
-                            layer
-                    );
-                }
-            }
+    private float zoomStart = 15.0f;   // 新增：本次过渡开始时的缩放值
+    private float zoomTarget = 15.0f;  // 新增：本次过渡要到达的目标缩放值
 
-        }else {
-            if (sprite != null) {
-                MagicRender.screenspace(
-                        sprite,
-                        MagicRender.positioning.CENTER,
-                        new Vector2f(0, 0),
-                        new Vector2f(0, 0),
-                        new Vector2f(sprite.getWidth() * (1.5f - 0.5f * size), sprite.getHeight() * (1.5f - 0.5f * size)),
-                        new Vector2f(0, 0),
-                        90f,
-                        0f,
-                        new Color(1f, 1f, 1f, 1f),
-                        false,
-                        0f,
-                        0f,
-                        0f,
-                        0f,
-                        0f,
-                        0f,
-                        amount,
-                        0f,
-                        layer
-                );
-            }
+    // 新增：每个阶段对应的目标缩放值，集中管理，方便调参
+    private float getTargetZoomForStage(BATTLE_STAGE stage) {
+        switch (stage) {
+            case STAGE_1: return 150f;
+            case STAGE_2: return 600f;
+            case STAGE_3: return 2000f;
+            case STAGE_4: return 7500f;
+            default: return zoomLevel; // STAGE_5 等未定义的阶段，保持当前值不变
         }
+    }
+
+    @Override
+    public EnumSet<CombatEngineLayers> getActiveLayers() {
+        return EnumSet.of(CombatEngineLayers.ABOVE_PLANETS);
+    }
+
+    @Override
+    public float getRenderRadius() {
+        return 1000000000f;
+    }
+
+    @Override
+    public void render(CombatEngineLayers layer, ViewportAPI viewport)
+    {
+        if (shader == 0 || !GL20.glIsProgram(shader)) {
+            return;
+        }
+        glPushAttrib(GL_ENABLE_BIT | GL_DEPTH_BUFFER_BIT | GL_COLOR_BUFFER_BIT | GL_TEXTURE_BIT);
+            glUseProgram(shader);
+            glUniform2f(uniform[0], Global.getSettings().getScreenWidth(), Global.getSettings().getScreenHeight());
+            glUniform2f(uniform[1], cameraX, cameraY);
+            glUniform1f(uniform[2], zoomLevel);
+
+            glDisable(GL_DEPTH_TEST);
+            glDepthMask(false);
+            glDisable(GL_TEXTURE_2D);
+            glDisable(GL_BLEND);
+
+            glBegin(GL_TRIANGLES);
+            glVertex2f(-1f,  1f);
+            glVertex2f(-1f, -1f);
+            glVertex2f( 1f, -1f);
+            glVertex2f(-1f,  1f);
+            glVertex2f( 1f, -1f);
+            glVertex2f( 1f,  1f);
+            glEnd();
+            glPopAttrib();   // 一次性精确恢复 push 之前的所有相关状态，不用手动一条条记
+            glUseProgram(0);
     }
 
     protected void setStage(BATTLE_STAGE stage){
@@ -321,9 +297,12 @@ public class HSITTMissionCombatPlugin extends BaseEveryFrameCombatPlugin {
             case STAGE_4:
                 timer = 300f;
                 max_time = 300f;
+                break;
             case STAGE_5:
                 break;
         }
+        zoomStart = zoomLevel;
+        zoomTarget = getTargetZoomForStage(stage);
     }
 
     public static class HSINoDeathListener implements HullDamageAboutToBeTakenListener{

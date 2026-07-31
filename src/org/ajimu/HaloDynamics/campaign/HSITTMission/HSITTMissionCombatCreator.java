@@ -34,7 +34,7 @@ public class HSITTMissionCombatCreator extends BattleCreationPluginImpl {
         loader.initFleet(FleetSide.PLAYER, "ISS", playerGoal, false,
                 context.getPlayerCommandPoints() - baseCommandPoints,
                 (int) playerFleet.getCommanderStats().getCommandPoints().getModifiedValue() - baseCommandPoints);
-        loader.initFleet(FleetSide.ENEMY, "", enemyGoal, true,
+        loader.initFleet(FleetSide.ENEMY, "TTS", enemyGoal, true,
                 (int) otherFleet.getCommanderStats().getCommandPoints().getModifiedValue() - baseCommandPoints);
 
         List<FleetMemberAPI> playerShips = playerFleet.getFleetData().getCombatReadyMembersListCopy();
@@ -43,6 +43,17 @@ public class HSITTMissionCombatCreator extends BattleCreationPluginImpl {
         }
         for (FleetMemberAPI member : playerShips) {
             loader.addFleetMember(FleetSide.PLAYER, member);
+        }
+
+        for (FleetMemberAPI m : playerFleet.getFleetData().getMembersListCopy()) {
+            Global.getLogger(getClass()).info(
+                    "CR=" + m.getRepairTracker().getCR());
+
+            Global.getLogger(getClass()).info(
+                    "MaxCR=" + m.getRepairTracker().getMaxCR());
+
+            Global.getLogger(getClass()).info(
+                    "BaseCR=" + m.getRepairTracker().getBaseCR());
         }
 
 
@@ -78,7 +89,7 @@ public class HSITTMissionCombatCreator extends BattleCreationPluginImpl {
     @Override
     public void afterDefinitionLoad(CombatEngineAPI engine) {
         super.afterDefinitionLoad(engine);
-        engine.addPlugin(new HSITTMissionCombatPlugin());
+        engine.addLayeredRenderingPlugin(new HSITTMissionCombatPlugin(engine));
         engine.setRenderStarfield(false);
     }
 }

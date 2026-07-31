@@ -44,8 +44,13 @@ public class HSITSControlActivator extends MagicSubsystem {
     }
 
     @Override
+    public int getOrder() {
+        return 1000;
+    }
+
+    @Override
     public float getBaseActiveDuration() {
-        return 1;
+        return 2;
     }
 
     @Override
@@ -60,21 +65,26 @@ public class HSITSControlActivator extends MagicSubsystem {
 
     @Override
     public float getBaseChargeRechargeDuration() {
-        return 12f;
+        return 10f;
     }
 
     @Override
     public float getBaseInDuration() {
-        return 0.5f;
+        return 0.75f;
     }
 
     @Override
     public float getBaseOutDuration() {
-        return 0.5f;
+        return 0.75f;
     }
     private IntervalUtil threatChecker = new IntervalUtil(0.05f, 0.1f);
 
     private Vector2f weightedDefensiveDir = new Vector2f();
+
+    @Override
+    public boolean canUseWhileOverloaded() {
+        return true;
+    }
 
     private HSITSControlFxObject fxObject;
     @Override

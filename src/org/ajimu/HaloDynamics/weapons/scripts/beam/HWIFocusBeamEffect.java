@@ -1,19 +1,14 @@
 package org.ajimu.HaloDynamics.weapons.scripts.beam;
 
-import java.util.Random;
-
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.util.IntervalUtil;
+import com.fs.starfarer.api.util.Misc;
 import org.ajimu.HaloDynamics.hullmods.WeaponMod.HSIProtocalMeltDown;
 import org.lazywizard.lazylib.VectorUtils;
 import org.lwjgl.util.vector.Vector2f;
 
-import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.combat.BeamAPI;
-import com.fs.starfarer.api.combat.BeamEffectPlugin;
-import com.fs.starfarer.api.combat.CombatEngineAPI;
-import com.fs.starfarer.api.combat.EmpArcEntityAPI;
-import com.fs.starfarer.api.combat.ShipAPI;
-import com.fs.starfarer.api.util.IntervalUtil;
-import com.fs.starfarer.api.util.Misc;
+import java.util.Random;
 
 public class HWIFocusBeamEffect implements BeamEffectPlugin {
     private IntervalUtil fireInterval = new IntervalUtil(0.2f, 0.25f);
@@ -47,6 +42,7 @@ public class HWIFocusBeamEffect implements BeamEffectPlugin {
             if (fireInterval.intervalElapsed())
                 createVisualArc(beam, beam.getWidth());
         }
+
     }
 
     public void createVisualArc(BeamAPI beam, float r) {
@@ -76,4 +72,5 @@ public class HWIFocusBeamEffect implements BeamEffectPlugin {
                 beam.getCoreColor());
         arc.setSingleFlickerMode();
     }
+
 }

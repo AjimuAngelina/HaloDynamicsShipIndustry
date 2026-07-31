@@ -4,8 +4,7 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.WeaponAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
-import org.ajimu.HaloDynamics.hullmods.HSIEntrophyFeedbackCapacitor;
-import org.ajimu.HaloDynamics.hullmods.HSITurbulanceShieldListenerV2;
+import org.ajimu.HaloDynamics.hullmods.HSIEntropyFeedbackCapacitor;
 import org.ajimu.HaloDynamics.kit.HSII18nUtil;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.combat.AIUtils;
@@ -15,14 +14,16 @@ import java.awt.*;
 
 public class HSIAntiEntropyActivator extends MagicSubsystem {
 
-    public HSIAntiEntropyActivator(ShipAPI ship) {
+    public HSIAntiEntropyActivator(ShipAPI ship, HSIEntropyFeedbackCapacitor.HSIEntropyFeedbackCapacitorListener listener) {
         super(ship);
+        this.entropyListener = listener;
     }
 
     private float maxRangeSelf = 0;
     private float minRangeSelf = 1000;
 
-    private HSIEntrophyFeedbackCapacitor.HSIEntropyFeedbackCapacitorListener entropyListener = null;
+    private HSIEntropyFeedbackCapacitor.HSIEntropyFeedbackCapacitorListener entropyListener;
+    private WeaponAPI builtInNormal = null,builtInSystem = null;
 
     @Override
     protected void init() {
@@ -33,8 +34,27 @@ public class HSIAntiEntropyActivator extends MagicSubsystem {
                 maxRangeSelf = range;
             if (minRangeSelf > range)
                 minRangeSelf = range;
+            if(weapon.getId().equals("HWI_BeamRifle_Continous")){
+                builtInNormal = weapon;
+            }
+            if(weapon.getId().equals("HWI_BeamRifle_Focus")){
+                builtInSystem = weapon;
+                //ship.getWeaponGroupFor(builtInSystem).removeWeapon(ship.getWeaponGroupFor(builtInSystem).getWeaponsCopy().indexOf(builtInSystem));
+            }
         }
-        entropyListener = (HSIEntrophyFeedbackCapacitor.HSIEntropyFeedbackCapacitorListener) ship.getCustomData().get(HSIEntrophyFeedbackCapacitor.HSIEntropyFeedbackCapacitorListener.KEY);
+    }
+
+    public WeaponAPI getBuiltInNormal() {
+        return builtInNormal;
+    }
+
+    public WeaponAPI getBuiltInSystem() {
+        return builtInSystem;
+    }
+
+    @Override
+    public int getOrder() {
+        return 1000;
     }
 
     @Override
@@ -52,7 +72,7 @@ public class HSIAntiEntropyActivator extends MagicSubsystem {
 
     @Override
     protected int getMaxCharges() {
-        return 1;
+        return 0;
     }
 
     @Override
@@ -83,7 +103,7 @@ public class HSIAntiEntropyActivator extends MagicSubsystem {
         if(entropyListener!=null){
             int level = entropyListener.getTotalLevel();
             if(ship.getFluxLevel()>0.6f){
-                weight+=(1f-ship.getFluxLevel())*(1f-ship.getFluxLevel());
+                weight+=(ship.getFluxLevel()+0.2f)*(ship.getFluxLevel()+0.2f);
             }
             if(level>15){
                 weight+= (float) (level - 15) /entropyListener.getMaxLevel();
@@ -95,7 +115,7 @@ public class HSIAntiEntropyActivator extends MagicSubsystem {
                 target = AIUtils.getNearestEnemy(ship);
             }
             if(target == null){
-                weight-=2;
+                weight-=1;
             }else if(MathUtils.getDistanceSquared(target.getLocation(),ship.getLocation())>Math.pow(maxRangeSelf+ship.getCollisionRadius()+target.getCollisionRadius(),2)){
                 weight-=2;
             }else if(MathUtils.getDistanceSquared(target.getLocation(),ship.getLocation())>Math.pow(maxRangeSelf+ship.getCollisionRadius()+target.getCollisionRadius()+200,2)){
@@ -126,10 +146,11 @@ public class HSIAntiEntropyActivator extends MagicSubsystem {
     public void onActivate() {
         super.onActivate();
         if(entropyListener!=null){
-            ship.getMutableStats().getFluxCapacity().modifyFlat(id,entropyListener.getTotalLevel()*HSIEntrophyFeedbackCapacitor.EXTRA_CAP_PER_LEVEL);
-            if(HSITurbulanceShieldListenerV2.hasShield(ship)){
-                HSITurbulanceShieldListenerV2.getInstance(ship).getShield().setExtra(entropyListener.getTotalLevel()*HSIEntrophyFeedbackCapacitor.EXTRA_CAP_PER_LEVEL);
-            }
+            ship.getMutableStats().getFluxCapacity().modifyFlat(id,entropyListener.getTotalLevel()*HSIEntropyFeedbackCapacitor.EXTRA_CAP_PER_LEVEL);
+//            if(HSITurbulanceShieldListenerV2.hasShield(ship)){
+//                HSITurbulanceShieldListenerV2.getInstance(ship).getShield().setExtra(entropyListener.getTotalLevel()*HSIEntropyFeedbackCapacitor.EXTRA_CAP_PER_LEVEL);
+//            }
+            entropyListener.setLOCK(getBaseInDuration()+getBaseActiveDuration()+getBaseOutDuration());
         }
     }
 
@@ -150,6 +171,13 @@ public class HSIAntiEntropyActivator extends MagicSubsystem {
                             ship.getVelocity().getY() * (-1), 1f, 0.1f, 0.3f, 0.1f, false, true, false);
                 }
                 ship.getFluxTracker().decreaseFlux(ship.getMaxFlux()*0.05f*amount);
+        }
+        if(isOn()){
+            if(Global.getCombatEngine().getPlayerShip()== ship){
+                Global.getCombatEngine().maintainStatusForPlayerShip("HSIAntiEntropyActivator",
+                        "graphics/icons/hullsys/HSI_DeadEye.png", HSII18nUtil.getShipSystemString("HSIAntiEntropyName"), HSII18nUtil.getHullModString("HSIAntiEntropyDesc"),
+                        false);
+            }
         }
     }
 

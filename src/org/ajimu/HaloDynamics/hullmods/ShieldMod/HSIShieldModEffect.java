@@ -18,4 +18,6 @@ public interface HSIShieldModEffect extends HullModEffect{
     public float processShieldEffect(float processedDamage,ParamType type,DamageAPI damage,Vector2f point,ShipAPI ship);
     public void processEveryFrameShieldEffects(ShipAPI ship,float amount);
     public HullModSpecAPI getSpec();
+    public boolean shouldShowInMainHullmod();
+    public void notifyWhenTakeDamage(ParamType type,DamageAPI damage,Vector2f point,ShipAPI ship);
 }

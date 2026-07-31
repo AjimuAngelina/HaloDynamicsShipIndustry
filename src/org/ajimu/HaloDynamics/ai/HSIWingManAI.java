@@ -31,10 +31,10 @@ public class HSIWingManAI implements ShipAIPlugin {
     public static float MAX_HARD_AVOID_RANGE = 200;
     public static float AVOID_RANGE = 50;
     public static float COHESION_RANGE = 100;
-    private IntervalUtil threatHolderTracker = new IntervalUtil(2f, 3f);
+    //private IntervalUtil threatHolderTracker = new IntervalUtil(2f, 3f);
     // private Map<ShipwideAIFlags,Object> flags = new HashMap<>();
     private ShipwideAIFlags flags = new ShipwideAIFlags();
-    private ShipAPI potentialThreatHolder = null;
+    //private ShipAPI potentialThreatHolder = null;
     private float elapsed = 0;
     private float MAX_LIFE_TIME = 90f;
 
@@ -65,9 +65,9 @@ public class HSIWingManAI implements ShipAIPlugin {
         threatFinder.advance(amount);
         if (threatFinder.intervalElapsed())
             doThreatAnalysis();
-        threatHolderTracker.advance(amount);
-        if (threatHolderTracker.intervalElapsed())
-            threatHolderAnalysis();
+//        threatHolderTracker.advance(amount);
+//        if (threatHolderTracker.intervalElapsed())
+//            threatHolderAnalysis();
         if (elapsed <= MAX_LIFE_TIME - 5f) {
             manuver();
             if (ship.getShield() != null && ship.getShield().isOff() && !ship.getFluxTracker().isOverloadedOrVenting()) {
@@ -82,10 +82,11 @@ public class HSIWingManAI implements ShipAIPlugin {
             float facing = VectorUtils.getAngle(ship.getLocation(), source.getMouseTarget());
             if (threat != null) {
                 facing = VectorUtils.getAngle(ship.getLocation(), threat.getLocation());
-            } else if (potentialThreatHolder != null) {
-                facing = VectorUtils.getAngle(ship.getLocation(), potentialThreatHolder.getLocation());
             }
-            facing += 180f;
+//            else if (potentialThreatHolder != null) {
+//                facing = VectorUtils.getAngle(ship.getLocation(), potentialThreatHolder.getLocation());
+//            }
+            //facing += 90f;
             float rotation = MathUtils.getShortestRotation(ship.getFacing(), facing);
             if (Math.abs(rotation) > 1.5f) {
                 if (rotation < 0) {
@@ -143,13 +144,15 @@ public class HSIWingManAI implements ShipAIPlugin {
                 continue;
             if (s.getOwner() == ship.getOwner())
                 continue;
+            if(s.getOwner() == 100||s.isHulk()||s.isStationModule())
+                continue;
             hardAvoidList.add(ship);
         }
     }
 
     private void explode() {
         Global.getCombatEngine().spawnDamagingExplosion(AjimusUtils.createExplosionSpec(500, DamageType.HIGH_EXPLOSIVE,
-                new Color(255, 255, 255, 255), new Color(100, 100, 255, 175), 125f, 175f, 0.1f), source, ship.getLocation(), false);
+                new Color(255, 255, 255, 255), new Color(100, 100, 255, 175), 125f, 175f, 0.1f), source, ship.getLocation(), false).setCollisionClass(CollisionClass.MISSILE_NO_FF);
     }
 
     @Override
@@ -198,108 +201,79 @@ public class HSIWingManAI implements ShipAIPlugin {
         Vector2f total = new Vector2f();
 
         if (hasThreat()) {
+            Vector2f tInter = new Vector2f();
             if (threat != null) {
-                Vector2f tInter = AIUtils.getBestInterceptPoint(ship.getLocation(), ship.getMaxSpeedWithoutBoost(),
+                tInter= AIUtils.getBestInterceptPoint(ship.getLocation(), ship.getMaxSpeedWithoutBoost(),
                         threat.getLocation(), threat.getVelocity());
-                if (ship != null && tInter != null) {
-                    float dist = Misc.getDistance(ship.getLocation(), tInter);
-                    Vector2f dir = Misc.getUnitVectorAtDegreeAngle(Misc.getAngleInDegrees(ship.getLocation(), tInter));
-                    float f = dist / 200f;
-                    if (f > 1f)
-                        f = 1f;
-                    dir.scale(f * 3f);
-                    Vector2f.add(total, dir, total);
-                    avoidRange *= 3f;
+                if(tInter == null){
+                    tInter = threat.getLocation();
                 }
-            }
-            if (beamThreatSource != null) {
-                Vector2f tInter = MathUtils.getNearestPointOnLine(ship.getLocation(), beamThreatSource.getFirePoint(0),
+            }else if (beamThreatSource != null) {
+                tInter = MathUtils.getNearestPointOnLine(ship.getLocation(), beamThreatSource.getFirePoint(0),
                         source.getLocation());
-                if (ship != null && tInter != null) {
-                    float dist = Misc.getDistance(ship.getLocation(), tInter);
-                    Vector2f dir = Misc.getUnitVectorAtDegreeAngle(Misc.getAngleInDegrees(ship.getLocation(), tInter));
-                    float f = dist / 200f;
-                    if (f > 1f)
-                        f = 1f;
-                    dir.scale(f * 3f);
-                    Vector2f.add(total, dir, total);
-                    avoidRange *= 3f;
-                }
             }
-        }
+            controller.move(tInter, ship);
+        }else {
 
-        boolean hardAvoiding = false;
-        for (CombatEntityAPI other : hardAvoidList) {
-            float dist = Misc.getDistance(ship.getLocation(), other.getLocation());
-            float hardAvoidRange = other.getCollisionRadius() + avoidRange + 50f;
-            if (dist < hardAvoidRange) {
+            float sourceRejoin = source.getCollisionRadius() + source.getHullSize().ordinal() * 20f;
+
+            float sourceRepel = source.getCollisionRadius() + source.getHullSize().ordinal() * 10f;
+            float sourceCohesion = source.getCollisionRadius() + 200f;
+
+            float dist = Misc.getDistance(ship.getLocation(), source.getLocation());
+            if (dist > sourceRejoin) {
                 Vector2f dir = Misc
-                        .getUnitVectorAtDegreeAngle(Misc.getAngleInDegrees(other.getLocation(), ship.getLocation()));
-                float f = 1f - dist / (hardAvoidRange);
+                        .getUnitVectorAtDegreeAngle(Misc.getAngleInDegrees(ship.getLocation(), source.getLocation()));
+                float f = dist / (sourceRejoin + 200f) - 1f;
+                dir.scale(f * 0.5f);
+
+                Vector2f.add(total, dir, total);
+            }
+
+            if (dist < sourceRepel) {
+                Vector2f dir = Misc
+                        .getUnitVectorAtDegreeAngle(Misc.getAngleInDegrees(source.getLocation(), ship.getLocation()));
+                float f = 1f - dist / sourceRepel;
                 dir.scale(f * 5f);
                 Vector2f.add(total, dir, total);
-                hardAvoiding = f > 0.5f;
             }
-        }
 
-        float sourceRejoin = source.getCollisionRadius() + source.getHullSize().ordinal() * 20f;
-
-        float sourceRepel = source.getCollisionRadius() + source.getHullSize().ordinal() * 10f;
-        float sourceCohesion = source.getCollisionRadius() + 200f;
-
-        float dist = Misc.getDistance(ship.getLocation(), source.getLocation());
-        if (dist > sourceRejoin) {
-            Vector2f dir = Misc
-                    .getUnitVectorAtDegreeAngle(Misc.getAngleInDegrees(ship.getLocation(), source.getLocation()));
-            float f = dist / (sourceRejoin + 200f) - 1f;
-            dir.scale(f * 0.5f);
-
-            Vector2f.add(total, dir, total);
-        }
-
-        if (dist < sourceRepel) {
-            Vector2f dir = Misc
-                    .getUnitVectorAtDegreeAngle(Misc.getAngleInDegrees(source.getLocation(), ship.getLocation()));
-            float f = 1f - dist / sourceRepel;
-            dir.scale(f * 5f);
-            Vector2f.add(total, dir, total);
-        }
-
-        if (dist < sourceCohesion && source.getVelocity().length() > 20f) {
-            Vector2f dir = new Vector2f(source.getVelocity());
-            Misc.normalise(dir);
-            float f = 1f - dist / sourceCohesion;
-            dir.scale(f * 1f);
-            Vector2f.add(total, dir, total);
-        }
-
-        if (total.length() <= 0.05f) {
-            float offset = r > 0.5f ? 90f : -90f;
-            if (potentialThreatHolder != null) {
-                float diff = MathUtils.getShortestRotation(
-                        VectorUtils.getAngle(source.getLocation(), ship.getLocation()),
-                        VectorUtils.getAngle(source.getLocation(), potentialThreatHolder.getLocation()));
-                if (Math.abs(diff) > 60f) {
-                    if (diff > 0) {
-                        offset = -90f;
-                        r = 0;
-                    } else {
-                        offset = 90f;
-                        r = 1;
-                    }
-                }
+            if (dist < sourceCohesion && source.getVelocity().length() > 20f) {
+                Vector2f dir = new Vector2f(source.getVelocity());
+                Misc.normalise(dir);
+                float f = 1f - dist / sourceCohesion;
+                dir.scale(f * 1f);
+                Vector2f.add(total, dir, total);
             }
-            Vector2f dir = Misc.getUnitVectorAtDegreeAngle(
-                    Misc.getAngleInDegrees(ship.getLocation(), source.getLocation()) + offset);
-            float f = 1f;
-            dir.scale(f * 1f);
-            Vector2f.add(total, dir, total);
-        }
 
-        if (total.length() > 0) {
-            float dir = Misc.getAngleInDegrees(total);
-            engine.headInDirectionWithoutTurning(ship, dir, 10000);
-            ship.getEngineController().forceShowAccelerating();
+            if (total.length() <= 0.05f) {
+                float offset = r > 0.5f ? 90f : -90f;
+//            if (potentialThreatHolder != null) {
+//                float diff = MathUtils.getShortestRotation(
+//                        VectorUtils.getAngle(source.getLocation(), ship.getLocation()),
+//                        VectorUtils.getAngle(source.getLocation(), potentialThreatHolder.getLocation()));
+//                if (Math.abs(diff) > 60f) {
+//                    if (diff > 0) {
+//                        offset = -90f;
+//                        r = 0;
+//                    } else {
+//                        offset = 90f;
+//                        r = 1;
+//                    }
+//                }
+//            }
+                Vector2f dir = Misc.getUnitVectorAtDegreeAngle(
+                        Misc.getAngleInDegrees(ship.getLocation(), source.getLocation()) + offset);
+                float f = 1f;
+                dir.scale(f * 1f);
+                Vector2f.add(total, dir, total);
+            }
+
+            if (total.length() > 0) {
+                float dir = Misc.getAngleInDegrees(total);
+                engine.headInDirectionWithoutTurning(ship, dir, 10000);
+                ship.getEngineController().forceShowAccelerating();
+            }
         }
     }
 
@@ -313,8 +287,9 @@ public class HSIWingManAI implements ShipAIPlugin {
             if (proj.getDamageAmount() < 200)
                 continue;
             if (isAimingSource(proj, source) && (proj.getDamageAmount() > dmgMax || (proj.getDamageAmount() == dmgMax && Math.random() > 0.5))
-                    && MathUtils.getDistanceSquared(source.getLocation(), proj.getLocation()) <= 4000000) {
+                    && MathUtils.getDistanceSquared(source.getLocation(), proj.getLocation()) <= 4000000&&(threat!=null&&Math.random()>0.5*(400/(proj.getDamageAmount()+1)))) {
                 threat = proj;
+                dmgMax = proj.getDamageAmount();
             }
         }
         if (threat != null)
@@ -334,30 +309,30 @@ public class HSIWingManAI implements ShipAIPlugin {
         return;
     }
 
-    protected void threatHolderAnalysis() {
-        if (potentialThreatHolder != null) {
-            if (potentialThreatHolder.isAlive()
-                    && MathUtils.getDistance(potentialThreatHolder.getLocation(), source.getLocation()) <= 2500f) {
-                return;
-            } else {
-                potentialThreatHolder = null;
-            }
-        }
-        for (ShipAPI s : AIUtils.getNearbyEnemies(source, 2000f)) {
-            if (s.getOwner() == 100 || s.getOwner() == source.getOwner()) {
-                continue;
-            }
-            float sumTotal = 0;
-            for (WeaponAPI w : s.getUsableWeapons()) {
-                if (w.getDamage().getDamage() >= 500f && w.getCooldownRemaining() <= 2f) {
-                    sumTotal += w.getDamage().getDamage();
-                }
-            }
-            if (Math.random() < sumTotal / sumTotal + 4000f) {
-                potentialThreatHolder = s;
-            }
-        }
-    }
+//    protected void threatHolderAnalysis() {
+//        if (potentialThreatHolder != null) {
+//            if (potentialThreatHolder.isAlive()
+//                    && MathUtils.getDistance(potentialThreatHolder.getLocation(), source.getLocation()) <= 2500f) {
+//                return;
+//            } else {
+//                potentialThreatHolder = null;
+//            }
+//        }
+//        for (ShipAPI s : AIUtils.getNearbyEnemies(source, 2000f)) {
+//            if (s.getOwner() == 100 || s.getOwner() == source.getOwner()) {
+//                continue;
+//            }
+//            float sumTotal = 0;
+//            for (WeaponAPI w : s.getUsableWeapons()) {
+//                if (w.getDamage().getDamage() >= 500f && w.getCooldownRemaining() <= 2f) {
+//                    sumTotal += w.getDamage().getDamage();
+//                }
+//            }
+//            if (Math.random() < sumTotal / sumTotal + 4000f) {
+//                potentialThreatHolder = s;
+//            }
+//        }
+//    }
 
     protected boolean hasThreat() {
         return beamThreatSource != null || threat != null;

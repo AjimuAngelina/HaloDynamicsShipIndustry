@@ -1,8 +1,5 @@
 package org.ajimu.HaloDynamics.scripts.HSIGenerator;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.PersonImportance;
 import com.fs.starfarer.api.campaign.SectorAPI;
@@ -10,11 +7,16 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.characters.FullName;
 import com.fs.starfarer.api.characters.ImportantPeopleAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
-import com.fs.starfarer.api.impl.campaign.ids.*;
-
+import com.fs.starfarer.api.impl.campaign.ids.Factions;
+import com.fs.starfarer.api.impl.campaign.ids.Ranks;
+import com.fs.starfarer.api.impl.campaign.ids.Skills;
+import com.fs.starfarer.api.impl.campaign.ids.Voices;
 import com.fs.starfarer.api.impl.campaign.intel.contacts.ContactIntel;
 import com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator;
 import org.ajimu.HaloDynamics.kit.HSIIds;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class HSIIPManager {
     public static List<String> PortraitsCheck = new ArrayList<>();
@@ -140,5 +142,9 @@ public class HSIIPManager {
 
         Salvation.setPortraitSprite("graphics/portraits/IP/HSI_Salvation.png");
         return Salvation;
+    }
+
+    public static PersonAPI getDirector(){
+        return Global.getSector().getImportantPeople().getPerson(HSIIds.PERSON.THE_COMMISSIONER);
     }
 }

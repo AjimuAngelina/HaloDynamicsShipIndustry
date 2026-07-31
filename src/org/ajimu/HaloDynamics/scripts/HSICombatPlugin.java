@@ -36,6 +36,7 @@ public class HSICombatPlugin extends BaseEveryFrameCombatPlugin {
 
     private FaderUtil ZOOM_IN_FADER = new FaderUtil(0f,3f);
     private float FOCUS_TIME = 0f;
+    private static final boolean test = false;
 
 
     private SpriteAPI sprite;
@@ -59,6 +60,7 @@ public class HSICombatPlugin extends BaseEveryFrameCombatPlugin {
         }
         engine.getCustomData().put("HSI_CombatZoom",ZOOM_IN_FADER);
         sprite = Global.getSettings().getSprite("HSI_fx", "ContrailWeave");
+
     }
     private boolean forceFullAssault = false;
     private boolean bossProtection = false;
@@ -114,6 +116,35 @@ public class HSICombatPlugin extends BaseEveryFrameCombatPlugin {
             Global.getCombatEngine().getContext().getPlayerFleet().getMemoryWithoutUpdate().set("$HSI_BlockRepair",true,1f);
         }
 
+        if(test){
+            List<ShipAPI> toRemove = new ArrayList<>();
+            for (ShipAPI ship : Global.getCombatEngine().getShips()) {
+                if (ship.isFighter() && ship.getWing() != null && !ship.getWing().isLeader(ship)) {
+                    continue;
+                }
+                if (ship.isHulk() || !ship.isAlive() || !Global.getCombatEngine().isEntityInPlay(ship)) {
+                    toRemove.add(ship);
+                    continue;
+                }
+                if(ShaderLib.isOnScreen(ship.getLocation(),1000f)) {
+                    if (ship.getAIFlags() != null) {
+                        ShipwideAIFlags aiFlags = ship.getAIFlags();
+                        StringBuilder text = new StringBuilder();
+                        for (ShipwideAIFlags.AIFlags flag : ShipwideAIFlags.AIFlags.values()) {
+                            if (aiFlags.hasFlag(flag)) {
+                                text.append(flag.name()).append("||Custom:").append(aiFlags.getCustom(flag));
+                                text.append("\n");
+                            }
+                        }
+                        TODRAW10.setText(text.toString());
+                        openGL11ForText();
+                        TODRAW10.draw(Global.getCombatEngine().getViewport().convertWorldXtoScreenX(ship.getLocation().getX() + ship.getCollisionRadius()),Global.getCombatEngine().getViewport().convertWorldYtoScreenY(ship.getLocation().getY() + ship.getCollisionRadius()));
+                        closeGL11ForText();
+                    }
+                }
+            }
+        }
+
         if(isFocusing){
             Global.getCombatEngine().getCombatUI().hideShipInfo();
             Global.getCombatEngine().getCombatUI().setDisablePlayerShipControlOneFrame(true);
@@ -145,6 +176,11 @@ public class HSICombatPlugin extends BaseEveryFrameCombatPlugin {
 
     }
     public static final Color CONTRAIL = new Color(255, 100, 95, 255);
+
+    private Vector2f mouseLoc = new Vector2f();
+    private static final float boxWidth = 30f,boxHeight = 120f,offsetX = 80f,offsetY = -60f;
+    private static final Color boxColor = Color.GREEN;
+    private static final float marker = 2000;//需要额外标识线的位置
     @Override
     public void renderInUICoords(ViewportAPI viewport) {
         if(isFocusing){
@@ -204,6 +240,7 @@ public class HSICombatPlugin extends BaseEveryFrameCombatPlugin {
 
             //viewport.setViewMult(ZOOM_SAVE-(ZOOM_SAVE-0.5f)*ZOOM_IN_FADER.getBrightness());
         }
+
     }
 
     protected static Color ENEMY = new Color(253,98,6);

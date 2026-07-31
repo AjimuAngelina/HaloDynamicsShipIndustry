@@ -7,6 +7,7 @@ public class HSIIds {
         public static final String OP = "HSI_PowerOverwhelming";
         public static final String HWI_UPD = "HSI_WeaponIndUpgrades";
         public static final String HSISLF = "HSI_ShieldLinkFrame";
+        public static final String SHARED_BEAM_EFFECT = "HSI_SharedBeamEffect";
     }
 
     public class SPECIAL_TAG{

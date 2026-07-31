@@ -14,17 +14,9 @@ public class HWIArcBlasterOnHit implements OnHitEffectPlugin {
 
     public static final float FORCE = 40000f;
     public static final float MASS_DAMAGE = 0.25f;
-    @Override
+
     public void onHit(DamagingProjectileAPI projectile, CombatEntityAPI target, Vector2f point, boolean shieldHit,
             ApplyDamageResultAPI damageResult, CombatEngineAPI engine) {
-            /*if(target instanceof ShipAPI){
-                DamagingProjectileAPI proj = engine.spawnDamagingExplosion(createExplosionSpec(projectile.getDamageAmount()*0.25f,400f), projectile.getSource(), point,false);
-                proj.getDamagedAlready().add(target);
-                DamagingProjectileAPI proj2 = engine.spawnDamagingExplosion(createExplosionSpec(projectile.getDamageAmount()*0.25f,800f), projectile.getSource(), point,false);
-                proj2.getDamagedAlready().add(target);
-                DamagingProjectileAPI proj3 = engine.spawnDamagingExplosion(createExplosionSpec(projectile.getDamageAmount()*0.25f,1600f), projectile.getSource(), point,false);
-                proj3.getDamagedAlready().add(target);
-            }*/
 
         if(target instanceof ShipAPI){
             ShipAPI e = (ShipAPI) target;
@@ -41,7 +33,7 @@ public class HWIArcBlasterOnHit implements OnHitEffectPlugin {
                 }
             }
             engine.applyDamage(projectile, e, point,
-                    e.getMass()*MASS_DAMAGE, DamageType.KINETIC, 0f, false, false, projectile.getSource(), true);
+                    e.getMass()*MASS_DAMAGE, DamageType.KINETIC, 0f, false, false, projectile.getSource(), false);
             BoundsAPI bound = e.getExactBounds();
             if(bound != null){
                 int skip = MathUtils.clamp(bound.getSegments().size()/10,0,2) ;

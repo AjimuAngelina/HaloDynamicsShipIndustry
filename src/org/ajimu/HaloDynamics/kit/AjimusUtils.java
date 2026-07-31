@@ -13,8 +13,11 @@ import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
 import org.boxutil.units.standard.entity.SpriteEntity;
 import org.boxutil.util.RenderingUtil;
+import org.boxutil.util.TransformUtil;
+import org.jetbrains.annotations.Nullable;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.VectorUtils;
+import org.lwjgl.util.vector.Matrix2f;
 import org.lwjgl.util.vector.Vector2f;
 import org.lwjgl.util.vector.Vector4f;
 
@@ -378,6 +381,292 @@ public class AjimusUtils {
                 accumulatedL += toDeploy.get(i).getHullSpec().getCollisionRadius();
             }
         }
+    }
+
+    public static Vector2f getClosestPointOnBound(
+            Vector2f from, float radius,
+            BoundsAPI bound) {
+        Vector2f result = null;
+        float minDistSq = radius * radius;
+        boolean found = false;
+
+        float closestX = 0;
+        float closestY = 0;
+
+        for (BoundsAPI.SegmentAPI seg:bound.getSegments()) {
+
+            float abx = seg.getP2().getX() - seg.getP1().getX();
+            float aby = seg.getP2().getY() - seg.getP1().getY();
+
+            float apx = from.getX() - seg.getP1().getX();
+            float apy = from.getY() - seg.getP1().getY();
+
+            float dotAPAB = apx * abx + apy * aby;
+            float dotABAB = abx * abx + aby * aby;
+
+            float t = 0f;
+            if (dotABAB > 0f) {
+                t = dotAPAB / dotABAB;
+                if (t < 0f) t = 0f;
+                else if (t > 1f) t = 1f;
+            }
+
+            float cx = seg.getP1().getX() + t * abx;
+            float cy = seg.getP1().getY() + t * aby;
+
+            float dx = from.getX() - cx;
+            float dy = from.getY() - cy;
+            float distSq = dx * dx + dy * dy;
+
+            if (distSq < minDistSq) {
+                minDistSq = distSq;
+                closestX = cx;
+                closestY = cy;
+                found = true;
+            }
+        }
+
+        if (found) {
+            result = new Vector2f(closestX,closestY);
+        }
+
+        return result;
+    }
+
+    public static boolean rayIntersectsBound(
+            float ox, float oy, float dx, float dy,
+            BoundsAPI bound) {
+        final float EPS = 1e-5f;
+
+        // 保证方向向量归一化
+        float len = (float)Math.sqrt(dx * dx + dy * dy);
+        if (len < EPS) return false;
+
+        dx /= len;
+        dy /= len;
+
+        for (BoundsAPI.SegmentAPI seg : bound.getSegments()) {
+
+            float ax = seg.getP1().x;
+            float ay = seg.getP1().y;
+
+            float bx = seg.getP2().x;
+            float by = seg.getP2().y;
+
+            float abx = bx - ax;
+            float aby = by - ay;
+
+            // cross(D,AB)
+            float det = dx * aby - dy * abx;
+
+            if (Math.abs(det) < EPS)
+                continue;
+
+            float aox = ax - ox;
+            float aoy = ay - oy;
+
+            float t = (aox * aby - aoy * abx) / det;
+            float u = (aox * dy - aoy * dx) / det;
+
+            if (t >= -EPS &&
+                    u >= -EPS &&
+                    u <= 1f + EPS) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @Nullable
+    public static Vector2f getRayIntersectionOnBound(
+            float ox, float oy, float dx, float dy,
+            BoundsAPI bound) {
+        final float EPS = 1e-5f;
+
+        float len = (float)Math.sqrt(dx * dx + dy * dy);
+        if (len < EPS)
+            return null;
+
+        dx /= len;
+        dy /= len;
+
+        float minT = Float.MAX_VALUE;
+
+        boolean found = false;
+
+        for (BoundsAPI.SegmentAPI seg : bound.getSegments()) {
+
+            float ax = seg.getP1().x;
+            float ay = seg.getP1().y;
+
+            float bx = seg.getP2().x;
+            float by = seg.getP2().y;
+
+            float abx = bx - ax;
+            float aby = by - ay;
+
+            float det = dx * aby - dy * abx;
+
+            if (Math.abs(det) < EPS)
+                continue;
+
+            float aox = ax - ox;
+            float aoy = ay - oy;
+
+            float t = (aox * aby - aoy * abx) / det;
+            float u = (aox * dy - aoy * dx) / det;
+
+            if (t >= -EPS &&
+                    u >= -EPS &&
+                    u <= 1f + EPS) {
+
+                if (t < minT) {
+                    minT = t;
+                    found = true;
+                }
+            }
+        }
+
+        if (!found)
+            return null;
+
+        return new Vector2f(
+                ox + dx * minT,
+                oy + dy * minT
+        );
+    }
+
+    public static Vector2f getThickRayIntersectionOnBound(float ox, float oy, float dx, float dy,
+                                                          BoundsAPI bound,float testInterval,int testCount){
+        Vector2f normal =
+                new Vector2f(-dy, dx);
+
+        for(float r=-testInterval*testCount;r<=testCount*testInterval;r+=testInterval){
+
+            float x = ox + normal.x*r;
+            float y = oy + normal.y*r;
+
+            Vector2f out = getRayIntersectionOnBound(x,y,dx,dy,bound);
+            if(out!=null) return out;
+        }
+
+        return null;
+    }
+
+    public static Vector2f getRayIntersectionOnBoundV2(
+            Vector2f start,
+            Vector2f end,
+            BoundsAPI bounds,
+            Vector2f entityCenter,
+            float entityFacing)
+    {
+        if (bounds == null)
+            return null;
+
+        Matrix2f transform = new Matrix2f();
+        TransformUtil.createSimpleRotateMatrix(entityFacing, transform);
+
+        float beamMinX = Math.min(start.x, end.x);
+        float beamMinY = Math.min(start.y, end.y);
+        float beamMaxX = Math.max(start.x, end.x);
+        float beamMaxY = Math.max(start.y, end.y);
+
+        Vector2f beamDir = Vector2f.sub(end, start, null);
+        float beamLength = beamDir.length();
+
+        if (beamLength <= 0.001f)
+            return null;
+
+        beamDir.scale(1f / beamLength);
+
+        Vector2f beamNormal =
+                new Vector2f(-beamDir.y, beamDir.x);
+
+        float bestDistSq = Float.MAX_VALUE;
+        Vector2f bestPoint = null;
+
+        Vector2f p1 = new Vector2f();
+        Vector2f p2 = new Vector2f();
+        Vector2f segDir = new Vector2f();
+        Vector2f segNormal = new Vector2f();
+
+        for (BoundsAPI.SegmentAPI seg : bounds.getOrigSegments()) {
+
+            p1.set(seg.getP1());
+            p2.set(seg.getP2());
+
+            Matrix2f.transform(transform, p1, p1);
+            Matrix2f.transform(transform, p2, p2);
+
+            p1.x += entityCenter.x;
+            p1.y += entityCenter.y;
+
+            p2.x += entityCenter.x;
+            p2.y += entityCenter.y;
+
+            float minX = Math.min(p1.x, p2.x);
+            float maxX = Math.max(p1.x, p2.x);
+
+            float minY = Math.min(p1.y, p2.y);
+            float maxY = Math.max(p1.y, p2.y);
+
+            if (beamMaxX < minX ||
+                    beamMinX > maxX ||
+                    beamMaxY < minY ||
+                    beamMinY > maxY)
+                continue;
+
+            Vector2f.sub(p2, p1, segDir);
+
+            segNormal.set(-segDir.y, segDir.x);
+
+
+            float dn = Vector2f.dot(p1, segNormal);
+
+            float dStart = Vector2f.dot(start, segNormal);
+
+            float dEnd = Vector2f.dot(end, segNormal);
+
+            if ((dStart - dn) * (dEnd - dn) >= 0f)
+                continue;
+
+
+            dn = Vector2f.dot(end, beamNormal);
+
+            float d1 = Vector2f.dot(p1, beamNormal);
+
+            float d2 = Vector2f.dot(p2, beamNormal);
+
+            if ((d1 - dn) * (d2 - dn) >= 0f)
+                continue;
+
+            float cross =
+                    segNormal.x * beamNormal.y
+                            - segNormal.y * beamNormal.x;
+
+            if (Math.abs(cross) < 1e-5f)
+                continue;
+
+            float t = (d1 - dn) / cross;
+
+            Vector2f hit =
+                    new Vector2f(
+                            p1.x + t * segNormal.y,
+                            p1.y - t * segNormal.x);
+
+            float dx = hit.x - start.x;
+            float dy = hit.y - start.y;
+
+            float distSq = dx * dx + dy * dy;
+
+            if (distSq < bestDistSq) {
+                bestDistSq = distSq;
+                bestPoint = hit;
+            }
+        }
+
+        return bestPoint;
     }
 
 }

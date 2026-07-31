@@ -302,7 +302,7 @@ public class HSIShieldLinkPlugin extends BaseCombatLayeredRenderingPlugin {
         float transferFrom = Math.min(from.getShield().getCurrent() - from.getShield().getShieldCap() * expectLevel,
                 transferSpeedLimit);
         from.getShield().takeDamage(transferFrom,true);
-        to.getShield().regenShield(transferFrom);
+        to.getShield().regenShield(transferFrom,false);
         p.setTransferredThisPairLastFrame(transferFrom);
     }
 }

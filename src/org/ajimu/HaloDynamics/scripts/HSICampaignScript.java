@@ -3,6 +3,7 @@ package org.ajimu.HaloDynamics.scripts;
 import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
@@ -45,10 +46,15 @@ public class HSICampaignScript implements EveryFrameScript {
     private List<CargoAPI> tempCargos = new ArrayList<>(4);
 
     private boolean wasRefit = false;
+    private boolean HSITC2MoveChecked = false;
 
     private final long TIMESTAMP_BASE;
 
+    private static final boolean TEST = true;
+
     private TimeoutTracker<HSICampaignScriptDelayFire> delayFireTracker = new TimeoutTracker<>();
+
+    private boolean once = false;
 
 
     public HSICampaignScript(){
@@ -128,7 +134,7 @@ public class HSICampaignScript implements EveryFrameScript {
         List<HSICampaignScriptDelayFire> oT = new ArrayList<>();
 
         delayFireTracker.advance(amount);
-        Global.getLogger(this.getClass()).info("DelayedFireNum:"+delayFireTracker.getItems().size());
+        //Global.getLogger(this.getClass()).info("DelayedFireNum:"+delayFireTracker.getItems().size());
         for(HSICampaignScriptDelayFire delayRequest:delayFireTracker.getItems()){
             Global.getLogger(this.getClass()).info("DelayedFire:"+delayRequest.ruleId);
             if(delayFireTracker.getRemaining(delayRequest)<=Math.max(amount,0.1f)){
@@ -164,13 +170,26 @@ public class HSICampaignScript implements EveryFrameScript {
 
 
         //Tritechyon Mission
+//        if(TEST&&!once
+//                //&&Global.getSector().getMemoryWithoutUpdate().getBoolean("$HSITC1AFinished")&&!Global.getSector().getMemoryWithoutUpdate().getBoolean("$HSI_TTMission_Start")
+//        ) {
+//            Global.getSector().getFaction("HSI").setRelationship(Factions.TRITACHYON, RepLevel.FRIENDLY);
+//            Global.getSector().getMemoryWithoutUpdate().set("$HSI_TTMission_Start",true);
+//            Global.getSector().getMemoryWithoutUpdate().set("$HSITC1AFinished",true);
+//            Global.getSector().getMemoryWithoutUpdate().set("$HSITC1Finished",true);
+//            Global.getSector().getPlayerMemoryWithoutUpdate().set("$KnownByTheCommissioner",true);
+//            HSITTMissionIntel mission = new HSITTMissionIntel();
+//            mission.createAndAbortIfFailed(null,false);
+//            mission.accept(null,null);
+//            once = true;
+//        }
         if(!Global.getSector().getMemoryWithoutUpdate().contains("$HSI_TTMission_Start")
                 && Global.getSector().getEntityById("culann")!=null
                 &&Global.getSector().getEntityById("culann").getFaction()!=null
                 &&Global.getSector().getEntityById("culann").getFaction().getId().equals(Factions.TRITACHYON)&&Global.getSector().getFaction("HSI")!=null){
             if(HSI.getRelationship(Factions.TRITACHYON)>0.0f
-                    && (Global.getSector().getClock().getElapsedDaysSince(TIMESTAMP_BASE)>720f||(Global.getSector().getFaction("HSI").getRelToPlayer().getRel()>0.6f&&Global.getSector().getClock().getElapsedDaysSince(TIMESTAMP_BASE)>540f)||(Global.getSector().getFaction("HSI").getRelToPlayer().getRel()>0.8f&&Global.getSector().getClock().getElapsedDaysSince(TIMESTAMP_BASE)>360f))
-            ){
+                    && (Global.getSector().getClock().getElapsedDaysSince(TIMESTAMP_BASE)>720f||(Global.getSector().getFaction("HSI").getRelToPlayer().getRel()>0.6f&&Global.getSector().getClock().getElapsedDaysSince(TIMESTAMP_BASE)>540f)||(Global.getSector().getFaction("HSI").getRelToPlayer().getRel()>0.8f&&Global.getSector().getClock().getElapsedDaysSince(TIMESTAMP_BASE)>360f)
+        ||(Global.getSector().getMemoryWithoutUpdate().contains("$HSITC1AFinished")&&!Global.getSector().getMemoryWithoutUpdate().contains("$HSI_TC1A_JustFinished")))){
                 Global.getSector().getMemoryWithoutUpdate().set("$HSI_TTMission_Start",true);
                 HSITTMissionIntel mission = new HSITTMissionIntel();
                 mission.createAndAbortIfFailed(null,false);
@@ -182,6 +201,32 @@ public class HSICampaignScript implements EveryFrameScript {
                 if(TT_Mission_Timer>=30f){
                     TT_Mission_Timer-=30f;
                     HSI.adjustRelationship(Factions.TRITACHYON,0.075f);
+                }
+            }
+        }
+
+        //HSITC2Check
+        if(!HSITC2MoveChecked&&Global.getSector().getMemoryWithoutUpdate().contains("HSITC2Finished")){
+            if(!Global.getSector().getMemoryWithoutUpdate().contains("HSITC2JustFinished")){
+                MarketAPI market = Global.getSector().getEconomy().getMarket("kazeron");
+                if (market != null) {
+                    PersonAPI toRemove = null;
+                    for (PersonAPI person : market.getPeopleCopy()) {
+                        if (person.getId().equals(HSIIds.PERSON.THE_COMMISSIONER)) {
+                            toRemove = person;
+                        }
+                    }
+                    if (toRemove == null) {
+                        market.removePerson(toRemove);
+                    }
+                }
+                market = Global.getSector().getEconomy().getMarket("HSI_SpaceBridge_Market");
+                if (market != null) {
+                    PersonAPI director = HSIIPManager.getDirector();
+                    if(director!=null){
+                        market.addPerson(director);
+                        market.setAdmin(director);
+                    }
                 }
             }
         }

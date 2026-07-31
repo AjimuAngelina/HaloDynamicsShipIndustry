@@ -12,4 +12,17 @@ public class HSIEGOCard {
         this.isSpecific = isSpecific;
         this.SpecificId = SpecificId;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof HSIEGOCard)) return false;
+        HSIEGOCard other = (HSIEGOCard) o;
+        return id != null && id.equals(other.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id == null ? 0 : id.hashCode();
+    }
 }

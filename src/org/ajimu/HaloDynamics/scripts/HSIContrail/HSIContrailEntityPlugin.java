@@ -1,15 +1,11 @@
 package org.ajimu.HaloDynamics.scripts.HSIContrail;
 
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.util.FaderUtil;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.combat.BaseCombatLayeredRenderingPlugin;
-import com.fs.starfarer.api.combat.CombatEngineLayers;
-import com.fs.starfarer.api.combat.ShipAPI;
-import com.fs.starfarer.api.combat.ViewportAPI;
-import com.fs.starfarer.api.combat.WeaponAPI;
-import com.fs.starfarer.api.util.FaderUtil;
 
 public class HSIContrailEntityPlugin extends BaseCombatLayeredRenderingPlugin {
     private ShipAPI ship;
@@ -18,25 +14,30 @@ public class HSIContrailEntityPlugin extends BaseCombatLayeredRenderingPlugin {
     private FaderUtil expireTimer = new FaderUtil(1f, 2f);
     public static final String RENDER_KEY = "HSIContrailPlugin";
 
+    private int code = 0;
+
     private float width = 12f;
 
-    public HSIContrailEntityPlugin(ShipAPI ship) {
+    public HSIContrailEntityPlugin(ShipAPI ship,int code) {
         this.ship = ship;
-        for (WeaponAPI w : ship.getAllWeapons()) {
-            if (w.isDecorative() && w.getId().startsWith(Prefix)) {
-                contrails.add(new HSIContrail(ship, w,width));
+        if(code == 0) {
+            for (WeaponAPI w : ship.getAllWeapons()) {
+                if (w.isDecorative() && w.getId().startsWith(Prefix)) {
+                    contrails.add(new HSIContrail(ship, w, width));
+                }
+            }
+        }
+        if(code == 1){
+            for(ShipEngineControllerAPI.ShipEngineAPI e:ship.getEngineController().getShipEngines()){
+                contrails.add(new HSIContrail(ship, e, width));
             }
         }
     }
 
-    public HSIContrailEntityPlugin(ShipAPI ship,float width) {
-        this.ship = ship;
+    public HSIContrailEntityPlugin(ShipAPI ship,float width,int code) {
+        this(ship,code);
         this.width = width;
-        for (WeaponAPI w : ship.getAllWeapons()) {
-            if (w.isDecorative() && w.getId().startsWith(Prefix)) {
-                contrails.add(new HSIContrail(ship, w,width));
-            }
-        }
+
     }
 
     public void advance(float amount) {
@@ -78,22 +79,22 @@ public class HSIContrailEntityPlugin extends BaseCombatLayeredRenderingPlugin {
         return !ship.isAlive();
     }
 
-    public static HSIContrailEntityPlugin getInstance(ShipAPI source) {
+    public static HSIContrailEntityPlugin getInstance(ShipAPI source,int code) {
         if (source.getCustomData().containsKey(RENDER_KEY)) {
             return (HSIContrailEntityPlugin) source.getCustomData().get(RENDER_KEY);
         } else {
-            HSIContrailEntityPlugin renderer = new HSIContrailEntityPlugin(source);
+            HSIContrailEntityPlugin renderer = new HSIContrailEntityPlugin(source,code);
             Global.getCombatEngine().addLayeredRenderingPlugin(renderer);
             source.setCustomData(RENDER_KEY, renderer);
             return renderer;
         }
     }
 
-    public static HSIContrailEntityPlugin getInstance(ShipAPI source,float width) {
+    public static HSIContrailEntityPlugin getInstance(ShipAPI source,float width,int code) {
         if (source.getCustomData().containsKey(RENDER_KEY)) {
             return (HSIContrailEntityPlugin) source.getCustomData().get(RENDER_KEY);
         } else {
-            HSIContrailEntityPlugin renderer = new HSIContrailEntityPlugin(source,width);
+            HSIContrailEntityPlugin renderer = new HSIContrailEntityPlugin(source,width,code);
             Global.getCombatEngine().addLayeredRenderingPlugin(renderer);
             source.setCustomData(RENDER_KEY, renderer);
             return renderer;

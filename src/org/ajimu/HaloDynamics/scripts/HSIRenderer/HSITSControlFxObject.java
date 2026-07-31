@@ -23,10 +23,17 @@ public class HSITSControlFxObject extends HSIBaseCombatRendererObject{
 
     private ShipAPI ship;
 
-    private MagicSubsystem subsystem;
+    private MagicSubsystem subsystem=null;
+
+    private ShipSystemAPI system = null;
 
     public HSITSControlFxObject(ShipAPI ship, MagicSubsystem system){
         this.subsystem = system;
+        this.ship = ship;
+    }
+
+    public HSITSControlFxObject(ShipAPI ship, ShipSystemAPI system){
+        this.system = system;
         this.ship = ship;
     }
     @Override
@@ -50,7 +57,7 @@ public class HSITSControlFxObject extends HSIBaseCombatRendererObject{
             HSITSControlData dd = d.next();
             dd.advance(amount);
             if(dd.isExpired()) d.remove();
-            if(!subsystem.isActive()&&dd.getBeam()!=null){
+            if(!((subsystem!=null&&subsystem.isOn())||(system!=null&&system.isOn()))&&dd.getBeam()!=null){
                 toR.add(dd);
             }
         }

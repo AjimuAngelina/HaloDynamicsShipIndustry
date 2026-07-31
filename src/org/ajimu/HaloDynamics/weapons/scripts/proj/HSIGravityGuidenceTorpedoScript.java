@@ -46,7 +46,7 @@ public class HSIGravityGuidenceTorpedoScript extends BaseEveryFrameCombatPlugin 
 
             if (json.has("no_ff")) {
                 try {
-                    no_ff = json.getBoolean("searchCone");
+                    no_ff = json.getBoolean("no_ff");
                 } catch (Exception ignored) {
 
                 }

@@ -269,6 +269,7 @@ public class HSICombatRendererV2 extends BaseCombatLayeredRenderingPlugin {
             Global.getLogger(Global.class).log(Level.ERROR, "'Your hardware is not supported OpenGL2.0.");
             return 0;
         }
+
         int shaderID = GL20.glCreateShader(shaderType);
         GL20.glShaderSource(shaderID, soruce);
         GL20.glCompileShader(shaderID);

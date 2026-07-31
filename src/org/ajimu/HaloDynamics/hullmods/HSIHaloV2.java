@@ -44,19 +44,19 @@ public class HSIHaloV2 extends BaseHullMod {
 
     protected static Map<HullSize, Float> SHIELDCAP = new HashMap<>();
     static {
-        SHIELDCAP.put(HullSize.CAPITAL_SHIP, 0.7f);
-        SHIELDCAP.put(HullSize.CRUISER, 0.7f);
-        SHIELDCAP.put(HullSize.DESTROYER, 0.75f);
-        SHIELDCAP.put(HullSize.FRIGATE, 0.8f);
+        SHIELDCAP.put(HullSize.CAPITAL_SHIP, 0.4f);
+        SHIELDCAP.put(HullSize.CRUISER, 0.5f);
+        SHIELDCAP.put(HullSize.DESTROYER, 0.7f);
+        SHIELDCAP.put(HullSize.FRIGATE, 1.0f);
         SHIELDCAP.put(HullSize.FIGHTER, 1.0f);
     }
 
     protected static Map<HullSize, Float> REGCD = new HashMap<>();
     static {
-        REGCD.put(HullSize.CAPITAL_SHIP, 12f);
+        REGCD.put(HullSize.CAPITAL_SHIP, 8f);
         REGCD.put(HullSize.CRUISER, 10f);
-        REGCD.put(HullSize.DESTROYER, 10f);
-        REGCD.put(HullSize.FRIGATE, 10f);
+        REGCD.put(HullSize.DESTROYER, 14f);
+        REGCD.put(HullSize.FRIGATE, 18f);
         REGCD.put(HullSize.FIGHTER, 10f);
     }
 
@@ -192,6 +192,7 @@ public class HSIHaloV2 extends BaseHullMod {
         //stats.getFluxDissipation().modifyMult(id,FLUX_DEBUFF);
         //stats.getFluxCapacity().modifyMult(id,FLUX_DEBUFF);
         ShipVariantAPI v = stats.getVariant();
+        stats.getOverloadTimeMod().modifyMult(id,0.1f);
         if (HSIDroneGroundSupport.getDGSwings(stats) > 0) {
             v.addMod("HSI_DGS");
         }
@@ -358,6 +359,7 @@ public class HSIHaloV2 extends BaseHullMod {
             LabelAPI desc2 = tooltip.addPara(HSII18nUtil.getHullModString("HSIAdaptionText"), opad, c, HSII18nUtil.getHullModString("HSIAdaption"));
             desc2.setColor(b);
             for (HSIShieldModEffect se : LFD.getshieldModEffects(ship)) {
+                if(!se.shouldShowInMainHullmod()) continue;
                 HullModSpecAPI spec = se.getSpec();
                 tooltip.addSectionHeading(spec.getDisplayName(),
                         Alignment.TMID, 4f);

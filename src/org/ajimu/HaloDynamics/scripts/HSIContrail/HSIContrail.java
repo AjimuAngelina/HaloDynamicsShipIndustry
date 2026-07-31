@@ -1,23 +1,24 @@
 package org.ajimu.HaloDynamics.scripts.HSIContrail;
 
-import java.awt.Color;
-import java.util.ArrayList;
-import java.util.List;
-
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.combat.ShipEngineControllerAPI;
+import com.fs.starfarer.api.combat.WeaponAPI;
+import com.fs.starfarer.api.graphics.SpriteAPI;
+import com.fs.starfarer.api.util.Misc;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.VectorUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.vector.Vector2f;
 
-import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.combat.ShipAPI;
-import com.fs.starfarer.api.combat.WeaponAPI;
-import com.fs.starfarer.api.graphics.SpriteAPI;
-import com.fs.starfarer.api.util.Misc;
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class HSIContrail {
     private List<HSIContrailMP> midpoints = new ArrayList<>(60);
-    private WeaponAPI sourceWeapon;
+    private WeaponAPI sourceWeapon = null;
+    private ShipEngineControllerAPI.ShipEngineAPI sourceEngine = null;
     private ShipAPI sourceShip;
     public static final Color CONTRAIL = new Color(180, 180, 225, 200);
     protected static final float BASEVEL = 50f;
@@ -33,6 +34,13 @@ public class HSIContrail {
         this.WIDTH = width;
     }
 
+    public HSIContrail(ShipAPI ship, ShipEngineControllerAPI.ShipEngineAPI e, float width) {
+        sprite = Global.getSettings().getSprite("HSI_fx", "ContrailWeave");
+        sourceShip = ship;
+        sourceEngine = e;
+        this.WIDTH = width;
+    }
+
     public void advance(float amount) {
         float f = 1;
         if (!sourceShip.isAlive()) {
@@ -45,12 +53,14 @@ public class HSIContrail {
                 toRemove.add(mp);
             }
         }
+        Vector2f currLoc = (sourceWeapon!=null)?sourceWeapon.getLocation():sourceEngine.getLocation();
+        float facing = (sourceWeapon!=null)?sourceWeapon.getCurrAngle():sourceEngine.getEngineSlot().computeMidArcAngle(sourceShip.getFacing());
         midpoints.removeAll(toRemove);
         toRemove.clear();
         if (f < 3) {
-            midpoints.add(new HSIContrailMP(sourceWeapon.getLocation(), Vector2f
+            midpoints.add(new HSIContrailMP(currLoc, Vector2f
                     .add((Vector2f) (Misc.getUnitVectorAtDegreeAngle(
-                            sourceWeapon.getCurrAngle() + (float) (Math.random() - 0.5f) * 5f).scale(BASEVEL)),
+                            facing + (float) (Math.random() - 0.5f) * 5f).scale(BASEVEL)),
                             sourceShip.getVelocity(), null),
                     0.8f, CONTRAIL));
         }
@@ -81,12 +91,13 @@ public class HSIContrail {
             for(int i = 0;i<mpsize-1;i++){
                 Vector2f mp0; 
                 Vector2f mp1;
+                Vector2f currLoc = (sourceWeapon!=null)?sourceWeapon.getLocation():sourceEngine.getLocation();
                 if(i<mpsize-2){
                     mp0 = midpoints.get(i).getLocation();
                     mp1 = midpoints.get(i+1).getLocation();   
                 }else{
                     mp0 = midpoints.get(i).getLocation();
-                    mp1 = sourceWeapon.getLocation();
+                    mp1 = currLoc;
                 }
                 float linkAngle = VectorUtils.getAngle(mp0, mp1); 
                 //float width = WIDTH*midpoints.get(i).getOpacity()*0.5f;

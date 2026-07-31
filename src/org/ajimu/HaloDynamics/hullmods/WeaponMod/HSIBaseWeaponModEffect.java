@@ -15,6 +15,7 @@ public class HSIBaseWeaponModEffect extends BaseHullMod {
         Incompatible.add("HSI_ProtocalMeltDown");
         Incompatible.add("HSI_ProtocalAssault");
         Incompatible.add("HSI_ProtocalSuppression");
+        Incompatible.add("HSI_ProtocalEclipse");
     }
 
     public boolean showInRefitScreenModPickerFor(ShipAPI ship) {

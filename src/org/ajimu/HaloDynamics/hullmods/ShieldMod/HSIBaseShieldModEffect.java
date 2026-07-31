@@ -65,4 +65,13 @@ public class HSIBaseShieldModEffect extends BaseHullMod implements HSIShieldModE
         return  shield.getShip().getId() + spec.getId();
     }
 
+    @Override
+    public boolean shouldShowInMainHullmod() {
+        return true;
+    }
+
+    @Override
+    public void notifyWhenTakeDamage( ParamType type, DamageAPI damage, Vector2f point, ShipAPI ship) {
+
+    }
 }

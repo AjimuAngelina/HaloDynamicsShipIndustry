@@ -23,6 +23,11 @@ public class HSIFinalFortressActivator extends MagicSubsystem {
     private boolean once = true;
 
     @Override
+    public int getOrder() {
+        return 1000;
+    }
+
+    @Override
     public float getInDuration() {
         return 0.8f;
     }

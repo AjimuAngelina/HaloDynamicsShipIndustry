@@ -16,7 +16,7 @@ public class HWIIonBeamEffect implements BeamEffectPlugin {
         if (target instanceof ShipAPI && beam.getBrightness() >= 1f) {
             float mult = 1f;
             if(beam.getSource()!=null&& HSIProtocalMeltDown.hasProtocalMeltDown(beam.getSource())){
-                mult = 2f;
+                mult = HSIProtocalMeltDown.getMult();
             }
             float dur = beam.getDamage().getDpsDuration();
             // needed because when the ship is in fast-time, dpsDuration will not be reset every frame as it should be
@@ -51,6 +51,7 @@ public class HWIIonBeamEffect implements BeamEffectPlugin {
                 }
             }
         }
+
 //			Global.getSoundPlayer().playLoop("system_emp_emitter_loop",
 //											 beam.getDamageTarget(), 1.5f, beam.getBrightness() * 0.5f,
 //											 beam.getTo(), new Vector2f());

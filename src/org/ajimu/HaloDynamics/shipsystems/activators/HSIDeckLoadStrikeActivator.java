@@ -23,6 +23,11 @@ public class HSIDeckLoadStrikeActivator extends MagicSubsystem {
 
     private boolean once = true;
 
+    @Override
+    public int getOrder() {
+        return 1000;
+    }
+
 
     @Override
     public float getBaseActiveDuration() {
@@ -36,7 +41,7 @@ public class HSIDeckLoadStrikeActivator extends MagicSubsystem {
 
     @Override
     protected int getMaxCharges() {
-        return 1;
+        return 0;
     }
 
     @Override
@@ -132,7 +137,7 @@ public class HSIDeckLoadStrikeActivator extends MagicSubsystem {
                                 fighter.setFacing(facing);
                                 fighter.turnOnTravelDrive(2f);
                                 for(HullModEffect effects:mods){
-                                    effects.applyEffectsToFighterSpawnedByShip(s,fighter,"HSIDLS_SystemTrigger");
+                                    effects.applyEffectsToFighterSpawnedByShip(fighter,s,"HSIDLS_SystemTrigger");
                                 }
                             }
                         }

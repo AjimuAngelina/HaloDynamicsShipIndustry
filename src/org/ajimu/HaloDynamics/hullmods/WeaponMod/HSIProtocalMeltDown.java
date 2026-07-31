@@ -14,6 +14,8 @@ public class HSIProtocalMeltDown extends HSIBaseWeaponModEffect {
     public static final float BEAM_WEAPON_DAMAGE = 10f;
 
     public static final float BEAM_WEAPON_EFFECT_BONUS = 100f;
+    public static final float BEAM_WEAPON_EFFECT_BASE = 50f;
+    public static final float EXTRA_LEVEL = 40f;
 
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
@@ -42,6 +44,9 @@ public class HSIProtocalMeltDown extends HSIBaseWeaponModEffect {
             else {
                 frac = Hop/op;
             }
+            if(isSMod(ship)){
+                frac+=EXTRA_LEVEL/100f;
+            }
             ship.getMutableStats().getBeamWeaponDamageMult().modifyPercent(ship.getId()+"_"+spec.getId()+"_S",frac*BEAM_WEAPON_DAMAGE);
         //}
     }
@@ -49,18 +54,17 @@ public class HSIProtocalMeltDown extends HSIBaseWeaponModEffect {
 
     @Override
     public String getSModDescriptionParam(int index, ShipAPI.HullSize hullSize,ShipAPI ship) {
-        if(index==0) return (int)BEAM_WEAPON_DAMAGE+"%";
+        if(index==0) return (int)EXTRA_LEVEL+"%";
         return  null;
     }
 
     @Override
     public boolean hasSModEffect() {
-        return false;
+        return super.hasSModEffect();
     }
-
     @Override
     public boolean hasSModEffectSection(ShipAPI.HullSize hullSize, ShipAPI ship, boolean isForModSpec) {
-        return false;
+        return super.hasSModEffectSection(hullSize, ship, isForModSpec);
     }
 
     @Override
@@ -71,9 +75,10 @@ public class HSIProtocalMeltDown extends HSIBaseWeaponModEffect {
 
     @Override
     public String getDescriptionParam(int index, ShipAPI.HullSize hullSize, ShipAPI ship) {
-        if(index==0) return (int)BEAM_WEAPON_DAMAGE+"%";
-        if(index==1) return (int)BEAM_WEAPON_EFFECT_BONUS+"%";
-        if(index == 2){
+        if(index==0) return (int)BEAM_WEAPON_EFFECT_BASE+"%";
+        if(index==1) return (int)BEAM_WEAPON_DAMAGE+"%";
+        if(index==2) return (int)BEAM_WEAPON_EFFECT_BONUS+"%";
+        if(index == 3){
             if(ship==null) return "--";
             float op = 0;
             float Hop = 0;
@@ -119,7 +124,7 @@ public class HSIProtocalMeltDown extends HSIBaseWeaponModEffect {
     }
 
     public static float getMult(){
-        return ((100f+BEAM_WEAPON_EFFECT_BONUS)/100f);
+        return ((100f+BEAM_WEAPON_EFFECT_BONUS+BEAM_WEAPON_EFFECT_BASE)/100f);
     }
 
     public static class HSIProtocalMeltDownRangeMod implements WeaponBaseRangeModifier {

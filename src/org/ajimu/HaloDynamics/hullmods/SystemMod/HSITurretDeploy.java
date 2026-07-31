@@ -1,7 +1,6 @@
-package org.ajimu.HaloDynamics.hullmods;
+package org.ajimu.HaloDynamics.hullmods.SystemMod;
 
 import com.fs.starfarer.api.Global;
-import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.loading.WeaponSpecAPI;
@@ -17,7 +16,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class HSITurretDeploy extends BaseHullMod {
+public class HSITurretDeploy extends HSIBaseSystemMod {
 
     protected static final int MAX_INDEX = 3;
 
@@ -44,7 +43,7 @@ public class HSITurretDeploy extends BaseHullMod {
     public boolean isApplicableToShip(ShipAPI ship) {
         //Global.getLogger(this.getClass()).info("TESTApply1");
         if(ship.isFrigate()) return false;
-        return ship.getHullSpec().getBaseHullId().startsWith("HSI");
+        return super.isApplicableToShip(ship);
     }
 
     @Override
@@ -53,10 +52,7 @@ public class HSITurretDeploy extends BaseHullMod {
         if(ship.isFrigate()){
             return HSII18nUtil.getHullModString("HSI_NoFrigate_Warning");
         }
-        if(!ship.getHullSpec().getBaseHullId().startsWith("HSI")){
-            return HSII18nUtil.getHullModString("HSI_Restricted_Warning");
-        }
-        return "";
+        return super.getUnapplicableReason(ship);
     }
 
     private static int getWeaponIndex(String id) {

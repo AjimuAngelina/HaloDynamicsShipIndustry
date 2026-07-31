@@ -3,7 +3,7 @@
 	"specClass":"missile",	
 	"missileType":"MISSILE",
 	"sprite":"graphics/missiles/HWI_Lotus.png",
-	"size":[10,22],	
+	"size":[5,11],
 	"center":[5,11],
 	"collisionRadius":20,
 	"collisionClass":"MISSILE_NO_FF",

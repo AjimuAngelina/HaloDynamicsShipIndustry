@@ -21,6 +21,7 @@ public class HSISAShop extends BaseCommandPlugin {
         //COMM.put(new HSISAShopComm("POS", "HWI_POS_Pod", Type.WEAPON, 1, 2), 2);
         COMM.put(new HSISAShopComm("DAYTIME","HSI_DayTime_wing",Type.FIGHTER,5,1),1);
         COMM.put(new HSISAShopComm("AB", "HWI_ArcBlaster", Type.WEAPON, 2, 1), 1);
+        COMM.put(new HSISAShopComm("FakeStar","HSI_FakeStar",Type.SPECIAL,2,1),1);
         //COMM.put(new HSISAShopComm("Apostle", "HSI_Apostle", Type.SHIP, 0, 1,"$HSI_TTMission_Finished"), 1);
     }
 
@@ -65,6 +66,9 @@ public class HSISAShop extends BaseCommandPlugin {
                         case FIGHTER:
                             cargo.addItems(CargoItemType.FIGHTER_CHIP,c.spec,num);
                             break;
+                        case SPECIAL:
+                            cargo.addItems(CargoItemType.SPECIAL,new SpecialItemData(c.spec,null),num);
+                            break;
                         default:
                             break;
 
@@ -87,6 +91,9 @@ public class HSISAShop extends BaseCommandPlugin {
                             break;
                         case FIGHTER:
                             cargo.addItems(CargoItemType.FIGHTER_CHIP,c.spec,num);
+                            break;
+                        case SPECIAL:
+                            cargo.addItems(CargoItemType.SPECIAL,new SpecialItemData("HSI_FakeStar",null),num);
                             break;
                         default:
                             break;
@@ -126,6 +133,12 @@ public class HSISAShop extends BaseCommandPlugin {
                 case FIGHTER:
                     if (stack.isFighterWingStack()) {
                         if (stack.getFighterWingSpecIfWing().getId().equals(c.spec)) {
+                            return c;
+                        }
+                    }
+                case SPECIAL:
+                    if(stack.isSpecialStack()){
+                        if(stack.getCommodityId().equals(c.spec)){
                             return c;
                         }
                     }

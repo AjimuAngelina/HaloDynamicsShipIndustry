@@ -15,15 +15,15 @@ import com.fs.starfarer.api.combat.WeaponAPI.AIHints;
 
 public class HSIBaseFighterAI implements ShipAIPlugin {
 
-    private ShipwideAIFlags flags = new ShipwideAIFlags();
-    private ShipAPI ship;
-    private ShipAPI sourceShip;
-    private float nofire = 0;
-    private float furthestAttackWeaponRange = 0;
-    private float shortestAttackWeaponRange = 1000;
-    private float rangeForDecision = 0;
-    private ShipAPI target;
-    private FighterWingAPI wing;
+    protected ShipwideAIFlags flags = new ShipwideAIFlags();
+    protected ShipAPI ship;
+    protected ShipAPI sourceShip;
+    protected float nofire = 0;
+    protected float furthestAttackWeaponRange = 0;
+    protected float shortestAttackWeaponRange = 1000;
+    protected float rangeForDecision = 0;
+    protected ShipAPI target;
+    protected FighterWingAPI wing;
 
     public HSIBaseFighterAI(ShipAPI ship) {
         this.ship = ship;

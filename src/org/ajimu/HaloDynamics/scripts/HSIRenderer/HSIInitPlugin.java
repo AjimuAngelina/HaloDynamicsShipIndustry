@@ -3,6 +3,9 @@ package org.ajimu.HaloDynamics.scripts.HSIRenderer;
 import com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import org.ajimu.HaloDynamics.kit.HSIShadersUtil;
+import org.lwjgl.opengl.GL20;
+
+import java.util.List;
 
 public class HSIInitPlugin extends BaseEveryFrameCombatPlugin {
 
@@ -30,9 +33,27 @@ public class HSIInitPlugin extends BaseEveryFrameCombatPlugin {
     public static final String thunderstormFrag = "data/shaders/HSIThunderStorm.frag";
     public static final String thunderstormKey = "HSIThunderStormShader";
 
-    @Override
-    public void init(CombatEngineAPI engine) {
-        if(!GlobalInit){
+    public static final String terrainVert = "data/shaders/HSITerrain.vert";
+    public static final String terrainFrag = "data/shaders/HSITerrain.frag";
+    public static final String terrainKey = "HSITerrain";
+
+    public static final String flameRingVert = "data/shaders/HSIFlameRing.vert";
+    public static final String flameRingFrag = "data/shaders/HSIFlameRing.frag";
+    public static final String flameRingKey = "HSIFlameRing";
+
+
+
+    public static void loadShadersIfNeeded() {
+        List<String> keys = List.of(new String[]{ShieldShaderKey, HSIDisplacerKey, HSITimeWarpKey, SPECIAL_VENT_SHADER, thunderstormKey, terrainKey, flameRingKey});
+        for(String testShaderKey:keys) {
+            int testShader = ShaderManager.getShader(testShaderKey);
+            if (testShader != 0 && !GL20.glIsProgram(testShader)) {
+                GlobalInit = false;
+            }
+        }
+
+
+        if (!GlobalInit) {
             GlobalInit = true;
             ShaderManager.createShader(HSIShadersUtil.getShader(ShieldVertKey), HSIShadersUtil.getShader(ShieldFragKey),ShieldShaderKey);
             ShaderManager.createShader(
@@ -42,7 +63,15 @@ public class HSIInitPlugin extends BaseEveryFrameCombatPlugin {
                     HSIShadersUtil.getShader(HSITimeWarpVertKey), HSIShadersUtil.getShader(HSITimeWarpFragKey),
                     HSITimeWarpKey);
             ShaderManager.createShader(HSIShadersUtil.getShader(ventVert), HSIShadersUtil.getShader(ventFrag), SPECIAL_VENT_SHADER);
-           // ShaderManager.createShader(HSIShadersUtil.getShader(thunderstormVert), HSIShadersUtil.getShader(thunderstormFrag), thunderstormKey);
+            ShaderManager.createShader(HSIShadersUtil.getShader(terrainVert), HSIShadersUtil.getShader(terrainFrag), terrainKey);
+
+            // 编译你的火焰波纹着色器
+            ShaderManager.createShader(HSIShadersUtil.getShader(flameRingVert), HSIShadersUtil.getShader(flameRingFrag), flameRingKey);
         }
+    }
+
+    @Override
+    public void init(CombatEngineAPI engine) {
+        loadShadersIfNeeded();
     }
 }

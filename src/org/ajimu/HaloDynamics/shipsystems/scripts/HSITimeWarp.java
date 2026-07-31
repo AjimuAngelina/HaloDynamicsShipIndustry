@@ -1,19 +1,18 @@
 package org.ajimu.HaloDynamics.shipsystems.scripts;
 
-import java.awt.Color;
-
-import org.lazywizard.lazylib.combat.AIUtils;
-import org.lwjgl.util.vector.Vector2f;
-
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
 import com.fs.starfarer.api.util.IntervalUtil;
-
+import com.fs.starfarer.api.util.Misc;
 import org.ajimu.HaloDynamics.scripts.HSIRenderer.HSICombatRendererV2;
 import org.ajimu.HaloDynamics.scripts.HSIRenderer.HSITimeWarpRendererObject;
+import org.lazywizard.lazylib.combat.AIUtils;
+import org.lwjgl.util.vector.Vector2f;
+
+import java.awt.*;
 
 public class HSITimeWarp extends BaseShipSystemScript {
     protected ShipAPI ship;
@@ -106,15 +105,22 @@ public class HSITimeWarp extends BaseShipSystemScript {
              */
             if (ship.getHullSize().compareTo(HullSize.FRIGATE) > 0) {
                 Vector2f vel = new Vector2f(ship.getVelocity());
-                ship.getLocation().set(Vector2f.add(ship.getLocation(), (Vector2f) (vel.scale(BLINK_BUFF)), null));
+                ship.getLocation().set(Vector2f.add(ship.getLocation(), (Vector2f) (vel.scale(BLINK_BUFF*(ship.getHullSize().ordinal()-2))), null));
             }
             ShipAPI closestEnemy = ship.getShipTarget();
             if (closestEnemy == null) {
                 closestEnemy = AIUtils.getNearestEnemy(ship);
+                if(closestEnemy!=null&&Misc.getDistance(closestEnemy.getLocation(),ship.getLocation())>2000f){
+                    closestEnemy = null;
+                }
+            }
+
+            if(closestEnemy!=null){
+                ship.setFacing(Misc.getAngleInDegrees(ship.getLocation(),closestEnemy.getLocation()));
             }
 
             // ship.getVelocity().scale(BLINK_BUFF);
-            // ship.setFacing(ship.);
+
             once = true;
         }
 

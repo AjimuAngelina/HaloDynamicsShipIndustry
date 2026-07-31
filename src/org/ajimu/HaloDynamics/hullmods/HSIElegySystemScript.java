@@ -9,10 +9,7 @@ import com.fs.starfarer.api.impl.combat.MoteControlScript.SharedMoteAIData;
 import com.fs.starfarer.api.loading.WeaponSlotAPI;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.WeightedRandomPicker;
-import org.lazywizard.lazylib.MathUtils;
-import org.lazywizard.lazylib.VectorUtils;
 import org.lazywizard.lazylib.combat.AIUtils;
-import org.lwjgl.opengl.GL11;
 import org.lwjgl.util.vector.Vector2f;
 import org.magiclib.util.MagicTargeting;
 import org.magiclib.util.MagicTargeting.targetSeeking;
@@ -84,34 +81,34 @@ public class HSIElegySystemScript extends BaseCombatLayeredRenderingPlugin {
         if (ship.isHulk()) {
             return;
         }
-        if (primaryTarget != null && primaryTarget.isAlive() && !primaryTarget.isHulk()) {
-            HSIElegySystemListener.getInstance(ship, primaryTarget).maintain(ship);
-        } else {
-            primaryTarget = repickPrimaryTarget();
-        }
-        if (subTarget == null || !subTarget.isAlive() || subTarget.isHulk()
-                || subTarget.getOwner() == ship.getOwner() || subTarget == primaryTarget) {
-            subTarget = repickSubTarget();
-        } else {
-            HSIElegySystemListener.getInstance(ship, subTarget).maintain(ship);
-        }
+//        if (primaryTarget != null && primaryTarget.isAlive() && !primaryTarget.isHulk()) {
+//            HSIElegySystemListener.getInstance(ship, primaryTarget).maintain(ship);
+//        } else {
+//            primaryTarget = repickPrimaryTarget();
+//        }
+//        if (subTarget == null || !subTarget.isAlive() || subTarget.isHulk()
+//                || subTarget.getOwner() == ship.getOwner() || subTarget == primaryTarget) {
+//            subTarget = repickSubTarget();
+//        } else {
+//            HSIElegySystemListener.getInstance(ship, subTarget).maintain(ship);
+//        }
         SharedMoteAIData data = getSharedData(ship);
         data.elapsed += amount;
-        if (ship.getSystem() != null && ship.getSystem().isActive()) {
-            if (subTarget != null && (subTarget.getHullLevel() <= 0.25f||subTarget.getHitpoints()<=2000f)) {
-                data.attractorLock = subTarget;
-                data.attractorTarget = subTarget.getLocation();
-                data.attractorRemaining = 3;
-            }
-            if (primaryTarget != null && (primaryTarget.getHullLevel() <= 0.25f||primaryTarget.getHitpoints()<=2000f)) {
-                data.attractorLock = primaryTarget;
-                data.attractorTarget = primaryTarget.getLocation();
-                data.attractorRemaining = 3;
-            }
-        } else {
-            data.attractorLock = null;
-            data.attractorTarget = null;
-        }
+//        if (ship.getSystem() != null && ship.getSystem().isActive()) {
+//            if (subTarget != null && (subTarget.getHullLevel() <= 0.25f||subTarget.getHitpoints()<=2000f)) {
+//                data.attractorLock = subTarget;
+//                data.attractorTarget = subTarget.getLocation();
+//                data.attractorRemaining = 3;
+//            }
+//            if (primaryTarget != null && (primaryTarget.getHullLevel() <= 0.25f||primaryTarget.getHitpoints()<=2000f)) {
+//                data.attractorLock = primaryTarget;
+//                data.attractorTarget = primaryTarget.getLocation();
+//                data.attractorRemaining = 3;
+//            }
+//        } else {
+//            data.attractorLock = null;
+//            data.attractorTarget = null;
+//        }
         CombatEngineAPI engine = Global.getCombatEngine();
 
         launchInterval.advance(amount);
@@ -165,105 +162,105 @@ public class HSIElegySystemScript extends BaseCombatLayeredRenderingPlugin {
 
     @Override
     public void render(CombatEngineLayers layer, ViewportAPI viewport) {
-        if (layer == this.layer) {
-            SpriteAPI sprite = Global.getSettings().getSprite("graphics/fx/HSI_ContrailParticle.png");
-            {
-                ShipAPI s = primaryTarget;
-                if (s != null && s.hasListenerOfClass(HSIElegySystemListener.class)) {
-                    HSIElegySystemListener l = s.getListeners(HSIElegySystemListener.class).get(0);
-                    float alpha = 0.5f * l.getBrightness().getBrightness()
-                            + 0.49f * ship.getSystem().getEffectLevel();
-                    float elapsed = l.getElapsed();
-                    ShipAPI from = ship;
-                    ShipAPI to = s;
-                    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
-                    GL11.glPushMatrix();
-                    GL11.glEnable(GL11.GL_TEXTURE_2D);
-                    sprite.bindTexture();
-                    GL11.glEnable(GL11.GL_BLEND);
-                    GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-                    GL11.glBegin(GL11.GL_QUAD_STRIP);
-                    float textLength = sprite.getWidth();
-                    float textProgress = elapsed * 1.5f;
-                    Vector2f mp0 = from.getLocation();
-                    Vector2f mp1 = to.getLocation();
-                    float linkAngle = VectorUtils.getAngle(mp0, mp1);
-                    // float width = WIDTH*midpoints.get(i).getOpacity()*0.5f;
-                    float width = 10f;
-                    float length = MathUtils.getDistance(mp0, mp1) / 10f;
-                    for (int i = 0; i < 11; i++) {
-                        Vector2f center = new Vector2f(0.1f * i * mp0.x + 0.1f * (10 - i) * mp1.x,
-                                0.1f * i * mp0.y + 0.1f * (10 - i) * mp1.y);
-                        Vector2f v0 = MathUtils.getPointOnCircumference(center, width, linkAngle + 90f);
-                        Vector2f v1 = MathUtils.getPointOnCircumference(center, width, linkAngle - 90f);
-                        GL11.glColor4ub((byte) HSIElegySystem.LINK.getRed(), (byte) HSIElegySystem.LINK.getGreen(),
-                                (byte) HSIElegySystem.LINK.getBlue(),
-                                (byte) (HSIElegySystem.LINK.getAlpha()
-                                        * alpha * Math.sin(0.314f * i)));
-                        GL11.glTexCoord2f(textProgress, 0f);
-                        GL11.glVertex2f(v0.x, v0.y);
-                        GL11.glTexCoord2f(textProgress, 1f);
-                        GL11.glVertex2f(v1.x, v1.y);
-                        textProgress += (length / (10f * textLength));
-                    }
-                    GL11.glEnd();
-                    GL11.glPopMatrix();
-                    GL11.glPopAttrib();
-                    Lock.setSize(s.getHullSize().ordinal() * 16f, s.getHullSize().ordinal() * 16f);
-                    Lock.setAngle(s.getFacing() + l.getElapsed() * 0.5f);
-                    Lock.setAlphaMult(alpha);
-                    Lock.renderAtCenter(s.getLocation().x, s.getLocation().y);
-                }
-            }
-            {
-                ShipAPI s = subTarget;
-                if (s != null && s.hasListenerOfClass(HSIElegySystemListener.class)) {
-                    HSIElegySystemListener l = s.getListeners(HSIElegySystemListener.class).get(0);
-                    float alpha = 0.5f * l.getBrightness().getBrightness()
-                            + 0.49f * ship.getSystem().getEffectLevel();
-                    float elapsed = l.getElapsed();
-                    ShipAPI from = ship;
-                    ShipAPI to = s;
-                    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
-                    GL11.glPushMatrix();
-                    GL11.glEnable(GL11.GL_TEXTURE_2D);
-                    sprite.bindTexture();
-                    GL11.glEnable(GL11.GL_BLEND);
-                    GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-                    GL11.glBegin(GL11.GL_QUAD_STRIP);
-                    float textLength = sprite.getWidth();
-                    float textProgress = elapsed * 1.5f;
-                    Vector2f mp0 = from.getLocation();
-                    Vector2f mp1 = to.getLocation();
-                    float linkAngle = VectorUtils.getAngle(mp0, mp1);
-                    // float width = WIDTH*midpoints.get(i).getOpacity()*0.5f;
-                    float width = 10f;
-                    float length = MathUtils.getDistance(mp0, mp1) / 10f;
-                    for (int i = 0; i < 11; i++) {
-                        Vector2f center = new Vector2f(0.1f * i * mp0.x + 0.1f * (10 - i) * mp1.x,
-                                0.1f * i * mp0.y + 0.1f * (10 - i) * mp1.y);
-                        Vector2f v0 = MathUtils.getPointOnCircumference(center, width, linkAngle + 90f);
-                        Vector2f v1 = MathUtils.getPointOnCircumference(center, width, linkAngle - 90f);
-                        GL11.glColor4ub((byte) HSIElegySystem.LINK.getRed(), (byte) HSIElegySystem.LINK.getGreen(),
-                                (byte) HSIElegySystem.LINK.getBlue(),
-                                (byte) (HSIElegySystem.LINK.getAlpha()
-                                        * alpha));
-                        GL11.glTexCoord2f(textProgress, 0f);
-                        GL11.glVertex2f(v0.x, v0.y);
-                        GL11.glTexCoord2f(textProgress, 1f);
-                        GL11.glVertex2f(v1.x, v1.y);
-                        textProgress += (length / (10f * textLength));
-                    }
-                    GL11.glEnd();
-                    GL11.glPopMatrix();
-                    GL11.glPopAttrib();
-                    Lock.setSize(s.getHullSize().ordinal() * 16f, s.getHullSize().ordinal() * 16f);
-                    Lock.setAngle(s.getFacing() + l.getElapsed() * 0.5f);
-                    Lock.setAlphaMult(alpha);
-                    Lock.renderAtCenter(s.getLocation().x, s.getLocation().y);
-                }
-            }
-        }
+//        if (layer == this.layer) {
+//            SpriteAPI sprite = Global.getSettings().getSprite("graphics/fx/HSI_ContrailParticle.png");
+//            {
+//                ShipAPI s = primaryTarget;
+//                if (s != null && s.hasListenerOfClass(HSIElegySystemListener.class)) {
+//                    HSIElegySystemListener l = s.getListeners(HSIElegySystemListener.class).get(0);
+//                    float alpha = 0.5f * l.getBrightness().getBrightness()
+//                            + 0.49f * ship.getSystem().getEffectLevel();
+//                    float elapsed = l.getElapsed();
+//                    ShipAPI from = ship;
+//                    ShipAPI to = s;
+//                    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+//                    GL11.glPushMatrix();
+//                    GL11.glEnable(GL11.GL_TEXTURE_2D);
+//                    sprite.bindTexture();
+//                    GL11.glEnable(GL11.GL_BLEND);
+//                    GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+//                    GL11.glBegin(GL11.GL_QUAD_STRIP);
+//                    float textLength = sprite.getWidth();
+//                    float textProgress = elapsed * 1.5f;
+//                    Vector2f mp0 = from.getLocation();
+//                    Vector2f mp1 = to.getLocation();
+//                    float linkAngle = VectorUtils.getAngle(mp0, mp1);
+//                    // float width = WIDTH*midpoints.get(i).getOpacity()*0.5f;
+//                    float width = 10f;
+//                    float length = MathUtils.getDistance(mp0, mp1) / 10f;
+//                    for (int i = 0; i < 11; i++) {
+//                        Vector2f center = new Vector2f(0.1f * i * mp0.x + 0.1f * (10 - i) * mp1.x,
+//                                0.1f * i * mp0.y + 0.1f * (10 - i) * mp1.y);
+//                        Vector2f v0 = MathUtils.getPointOnCircumference(center, width, linkAngle + 90f);
+//                        Vector2f v1 = MathUtils.getPointOnCircumference(center, width, linkAngle - 90f);
+//                        GL11.glColor4ub((byte) HSIElegySystem.LINK.getRed(), (byte) HSIElegySystem.LINK.getGreen(),
+//                                (byte) HSIElegySystem.LINK.getBlue(),
+//                                (byte) (HSIElegySystem.LINK.getAlpha()
+//                                        * alpha * Math.sin(0.314f * i)));
+//                        GL11.glTexCoord2f(textProgress, 0f);
+//                        GL11.glVertex2f(v0.x, v0.y);
+//                        GL11.glTexCoord2f(textProgress, 1f);
+//                        GL11.glVertex2f(v1.x, v1.y);
+//                        textProgress += (length / (10f * textLength));
+//                    }
+//                    GL11.glEnd();
+//                    GL11.glPopMatrix();
+//                    GL11.glPopAttrib();
+//                    Lock.setSize(s.getHullSize().ordinal() * 16f, s.getHullSize().ordinal() * 16f);
+//                    Lock.setAngle(s.getFacing() + l.getElapsed() * 0.5f);
+//                    Lock.setAlphaMult(alpha);
+//                    Lock.renderAtCenter(s.getLocation().x, s.getLocation().y);
+//                }
+//            }
+//            {
+//                ShipAPI s = subTarget;
+//                if (s != null && s.hasListenerOfClass(HSIElegySystemListener.class)) {
+//                    HSIElegySystemListener l = s.getListeners(HSIElegySystemListener.class).get(0);
+//                    float alpha = 0.5f * l.getBrightness().getBrightness()
+//                            + 0.49f * ship.getSystem().getEffectLevel();
+//                    float elapsed = l.getElapsed();
+//                    ShipAPI from = ship;
+//                    ShipAPI to = s;
+//                    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+//                    GL11.glPushMatrix();
+//                    GL11.glEnable(GL11.GL_TEXTURE_2D);
+//                    sprite.bindTexture();
+//                    GL11.glEnable(GL11.GL_BLEND);
+//                    GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+//                    GL11.glBegin(GL11.GL_QUAD_STRIP);
+//                    float textLength = sprite.getWidth();
+//                    float textProgress = elapsed * 1.5f;
+//                    Vector2f mp0 = from.getLocation();
+//                    Vector2f mp1 = to.getLocation();
+//                    float linkAngle = VectorUtils.getAngle(mp0, mp1);
+//                    // float width = WIDTH*midpoints.get(i).getOpacity()*0.5f;
+//                    float width = 10f;
+//                    float length = MathUtils.getDistance(mp0, mp1) / 10f;
+//                    for (int i = 0; i < 11; i++) {
+//                        Vector2f center = new Vector2f(0.1f * i * mp0.x + 0.1f * (10 - i) * mp1.x,
+//                                0.1f * i * mp0.y + 0.1f * (10 - i) * mp1.y);
+//                        Vector2f v0 = MathUtils.getPointOnCircumference(center, width, linkAngle + 90f);
+//                        Vector2f v1 = MathUtils.getPointOnCircumference(center, width, linkAngle - 90f);
+//                        GL11.glColor4ub((byte) HSIElegySystem.LINK.getRed(), (byte) HSIElegySystem.LINK.getGreen(),
+//                                (byte) HSIElegySystem.LINK.getBlue(),
+//                                (byte) (HSIElegySystem.LINK.getAlpha()
+//                                        * alpha));
+//                        GL11.glTexCoord2f(textProgress, 0f);
+//                        GL11.glVertex2f(v0.x, v0.y);
+//                        GL11.glTexCoord2f(textProgress, 1f);
+//                        GL11.glVertex2f(v1.x, v1.y);
+//                        textProgress += (length / (10f * textLength));
+//                    }
+//                    GL11.glEnd();
+//                    GL11.glPopMatrix();
+//                    GL11.glPopAttrib();
+//                    Lock.setSize(s.getHullSize().ordinal() * 16f, s.getHullSize().ordinal() * 16f);
+//                    Lock.setAngle(s.getFacing() + l.getElapsed() * 0.5f);
+//                    Lock.setAlphaMult(alpha);
+//                    Lock.renderAtCenter(s.getLocation().x, s.getLocation().y);
+//                }
+//            }
+//        }
     }
 
     @Override

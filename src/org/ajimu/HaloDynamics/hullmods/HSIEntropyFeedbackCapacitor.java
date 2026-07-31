@@ -17,7 +17,7 @@ import org.magiclib.subsystems.MagicSubsystemsManager;
 
 import java.awt.*;
 
-public class HSIEntrophyFeedbackCapacitor extends BaseHullMod {
+public class HSIEntropyFeedbackCapacitor extends BaseHullMod {
     protected static final int FLUX_PER_LEVEL = 1000;
 
     protected static final float DAMAGE_BUFF = 1f;
@@ -50,6 +50,7 @@ public class HSIEntrophyFeedbackCapacitor extends BaseHullMod {
         public int MAX_FLUX_COST = 19;
 
         public static final String KEY = "HSI_EntropyFeedbackCapacitor_Script";
+        private HSIAntiEntropyActivator subsystem;
 
         public HSIEntropyFeedbackCapacitorListener(ShipAPI ship){
             this.ship = ship;
@@ -57,8 +58,10 @@ public class HSIEntrophyFeedbackCapacitor extends BaseHullMod {
                 MAX_FLUX_STORE = 10;
                 MAX_FLUX_COST = 30;
             }
-            ship.getCustomData().put(KEY,this);
+            ship.setCustomData(KEY,this);
         }
+
+        public void setSubsystem(HSIAntiEntropyActivator subsystem){this.subsystem = subsystem;}
 
         private float LOCK = 0;
         private float lock_dissipation = 0;
@@ -86,12 +89,16 @@ public class HSIEntrophyFeedbackCapacitor extends BaseHullMod {
                 if(hard<lastHard){
                     fluxCost+=(lastHard-hard);
                 }
+                if(fluxCost>=FLUX_PER_LEVEL){
+                    flux_gen_level = Math.min(MAX_FLUX_COST,flux_gen_level+1);
+                    fluxCost -= FLUX_PER_LEVEL;
+                }
                 if (ship.getFluxTracker().isOverloadedOrVenting()) {
                             flux_gen_level = 0;
                             float diff = lastHard+lastSoft - ship.getCurrFlux();
                             if (ship.hasListenerOfClass(HSITurbulanceShieldListenerV2.class)) {
                                 HSITurbulanceShieldListenerV2 shield = HSITurbulanceShieldListenerV2.getInstance(ship);
-                                shield.getShield().regenShield(diff * VENT_REGEN_MULT);
+                                shield.getShield().regenShield(diff * VENT_REGEN_MULT,false);
                             }
                 }
                 lastHard = hard;
@@ -99,9 +106,9 @@ public class HSIEntrophyFeedbackCapacitor extends BaseHullMod {
             }
             int total_level = flux_cost_level+flux_gen_level;
             if(ship == Global.getCombatEngine().getPlayerShip()){
-                Global.getCombatEngine().maintainStatusForPlayerShip("HSI_EntrophyFeedback",
+                Global.getCombatEngine().maintainStatusForPlayerShip("HSI_EntropyFeedback",
                         "graphics/icons/hullsys/temporal_shell.png",
-                        Global.getSettings().getHullModSpec("HSI_EntrophyFeedbackSystem").getDisplayName(), HSII18nUtil.getHullModString("HSIEntrophyFeedBackBuff")+" : "+total_level, false);
+                        Global.getSettings().getHullModSpec("HSI_EntropyFeedbackSystem").getDisplayName(), HSII18nUtil.getHullModString("HSIEntropyFeedBackBuff")+" : "+total_level, false);
             }
             if(!ship.isAlive()) return;
             ship.getMutableStats().getBallisticRoFMult().modifyMult(KEY,1f+total_level*ROF_BUFF/100f);
@@ -118,6 +125,12 @@ public class HSIEntrophyFeedbackCapacitor extends BaseHullMod {
             }else{
                 ship.getMutableStats().getWeaponMalfunctionChance().unmodify(KEY);
                 ship.getMutableStats().getEngineMalfunctionChance().unmodify(KEY);
+            }
+
+            if(subsystem.isOn()){
+                subsystem.getBuiltInNormal().setForceNoFireOneFrame(true);
+            }else{
+                subsystem.getBuiltInSystem().setForceNoFireOneFrame(true);
             }
         }
 
@@ -146,8 +159,11 @@ public class HSIEntrophyFeedbackCapacitor extends BaseHullMod {
 
     @Override
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
-        ship.addListener(new HSIEntropyFeedbackCapacitorListener(ship));
-        MagicSubsystemsManager.addSubsystemToShip(ship,new HSIAntiEntropyActivator(ship));
+        HSIEntropyFeedbackCapacitorListener listener = new HSIEntropyFeedbackCapacitorListener(ship);
+        ship.addListener(listener);
+        HSIAntiEntropyActivator subsystem = new HSIAntiEntropyActivator(ship,listener);
+        MagicSubsystemsManager.addSubsystemToShip(ship,subsystem);
+        listener.setSubsystem(subsystem);
     }
 
     @Override
@@ -182,11 +198,11 @@ public class HSIEntrophyFeedbackCapacitor extends BaseHullMod {
         Color b = new Color(225, 225, 255, 225);
         Color c = new Color(175, 175, 225, 225);
 
-        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackCapacitorIntro0"), opad,c,h,HSII18nUtil.getHullModString("HSIEntrophyFeedBackBuff"),"60%","6");
-        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackCapacitorIntro1"), opad,c,h,""+FLUX_PER_LEVEL,HSII18nUtil.getHullModString("HSIEntrophyFeedBackBuff"),"19");
+        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackCapacitorIntro0"), opad,c,h,HSII18nUtil.getHullModString("HSIEntropyFeedBackBuff"),"60%","6");
+        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackCapacitorIntro1"), opad,c,h,""+FLUX_PER_LEVEL,HSII18nUtil.getHullModString("HSIEntropyFeedBackBuff"),"19");
         tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackCapacitorIntro2"), opad,c,h);
 
-        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackBuffIntro"),opad,c,h,HSII18nUtil.getHullModString("HSIEntrophyFeedBackBuff"),(int)DAMAGE_BUFF+"%",(int)ROF_BUFF+"%",String.format("%.1f",FLUX_GEN_BUFF)   +"%");
+        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackBuffIntro"),opad,c,h,HSII18nUtil.getHullModString("HSIEntropyFeedBackBuff"),(int)DAMAGE_BUFF+"%",(int)ROF_BUFF+"%",String.format("%.1f",FLUX_GEN_BUFF)   +"%");
 
         tooltip.addSectionHeading(HSII18nUtil.getShipSystemString("HSIAntiEntropyName"), Alignment.MID, opad);
         {

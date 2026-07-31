@@ -9,16 +9,8 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.loading.WeaponSlotAPI;
-import com.fs.starfarer.api.ui.Alignment;
-import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import org.ajimu.HaloDynamics.kit.HSII18nUtil;
-import org.ajimu.HaloDynamics.shipsystems.activators.HSIDeckLoadStrikeActivator;
-import org.ajimu.HaloDynamics.shipsystems.activators.HSIFinalFortressActivator;
-import org.ajimu.HaloDynamics.shipsystems.activators.HSIUplinkFireControlActivator;
-import org.magiclib.subsystems.MagicSubsystemsManager;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,7 +25,7 @@ public class HSIModularDreadnought extends HSIBaseShieldModEffect {
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
         FleetMemberAPI member = stats.getFleetMember();
-        stats.getDynamic().getStat(Stats.CORONA_EFFECT_MULT).modifyMult(id,0f);
+        stats.getDynamic().getStat(Stats.CORONA_EFFECT_MULT).modifyMult(id, 0f);
         ShipHullSpecAPI orig = Global.getSettings().getHullSpec(stats.getVariant().getHullSpec().getBaseHullId());
         boolean shouldAddToCargo = isInPlayerFleet(stats);
         if(stats.getVariant().hasHullMod(UkiyoA)){
@@ -122,17 +114,17 @@ public class HSIModularDreadnought extends HSIBaseShieldModEffect {
 
     @Override
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
-        switch (ship.getVariant().getHullSpec().getBaseHullId()){
-            case "HSI_UkiyoA"->{
-                MagicSubsystemsManager.addSubsystemToShip(ship,new HSIUplinkFireControlActivator(ship));
-            }
-            case "HSI_UkiyoB"->{
-                MagicSubsystemsManager.addSubsystemToShip(ship,new HSIDeckLoadStrikeActivator(ship));
-            }
-            case "HSI_UkiyoC"->{
-                MagicSubsystemsManager.addSubsystemToShip(ship,new HSIFinalFortressActivator(ship));
-            }
-        }
+//        switch (ship.getVariant().getHullSpec().getBaseHullId()){
+//            case "HSI_UkiyoA"->{
+//                MagicSubsystemsManager.addSubsystemToShip(ship,new HSIUplinkFireControlActivator(ship));
+//            }
+//            case "HSI_UkiyoB"->{
+//                MagicSubsystemsManager.addSubsystemToShip(ship,new HSIDeckLoadStrikeActivator(ship));
+//            }
+//            case "HSI_UkiyoC"->{
+//                MagicSubsystemsManager.addSubsystemToShip(ship,new HSIFinalFortressActivator(ship));
+//            }
+//        }
     }
 
     private void checkNecessaryWeaponsRemove(ShipHullSpecAPI orig, ShipHullSpecAPI current, ShipVariantAPI variant, boolean shouldAddToCargo){
@@ -158,7 +150,6 @@ public class HSIModularDreadnought extends HSIBaseShieldModEffect {
                 variant.clearSlot(slot.getId());
             }
         }
-
     }
 
 

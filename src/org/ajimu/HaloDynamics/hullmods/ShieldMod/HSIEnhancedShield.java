@@ -17,7 +17,6 @@ public class HSIEnhancedShield extends HSIBaseShieldModEffect{
         shield.getStats().getShieldRegenCooldown().modifyFlat(getStandardId(shield),SHIELD_REC_DELAY);
     }
 
-
     @Override
     public String getDescriptionParam(int index, ShipAPI.HullSize hullSize) {
         if (index == 0)

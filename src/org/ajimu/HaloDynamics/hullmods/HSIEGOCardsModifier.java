@@ -42,6 +42,9 @@ public class HSIEGOCardsModifier {
 
     public static Map<HullSize, Float> Desire = new HashMap<>();
     static {
+        // 原先缺少 FIGHTER 档位，一旦战斗机抽到 Desire 会在 stats.getMaxSpeed()
+        // .modifyPercent("HSIEGODesire", Desire.get(ship.getHullSize())) 处触发 NPE（自动拆箱 null）
+        Desire.put(HullSize.FIGHTER, 15f);
         Desire.put(HullSize.FRIGATE, 13f);
         Desire.put(HullSize.DESTROYER, 10f);
         Desire.put(HullSize.CRUISER, 8f);
@@ -91,6 +94,7 @@ public class HSIEGOCardsModifier {
                     ship.setMaxHitpoints(ship.getMaxHitpoints()+toAdd);
                     ship.setHitpoints(ship.getMaxHitpoints());
                 }
+                ship.addListener(new HSIEGOCardModifierStatsListener(level,HSII18nUtil.getHullModString("HSIEGOCardsEffectPleasure"),ship));
                 break;
             case "Pleasure":
                 ship.setCustomData("HSI_EGO_Pleasure",true);
@@ -105,7 +109,7 @@ public class HSIEGOCardsModifier {
             case "RIP":
                 ship.addListener(new DamageDealtModifier() {
                     public String modifyDamageDealt(Object param, CombatEntityAPI target,
-                            DamageAPI damage, Vector2f point, boolean shieldHit) {
+                                                    DamageAPI damage, Vector2f point, boolean shieldHit) {
                         if (target.getHitpoints() < target.getMaxHitpoints() * 0.33f) {
                             damage.getModifier().modifyMult("HSIEGORIP", 1.15f);
                         }
@@ -117,13 +121,14 @@ public class HSIEGOCardsModifier {
             case "Coffin":
                 ship.addListener(new DamageDealtModifier() {
                     public String modifyDamageDealt(Object param, CombatEntityAPI target,
-                            DamageAPI damage, Vector2f point, boolean shieldHit) {
-                        float frac = Math.max(damage.getBaseDamage() * 0.005f,0.85f);
+                                                    DamageAPI damage, Vector2f point, boolean shieldHit) {
+                        float frac = Math.min(damage.getBaseDamage() * 0.005f, 0.85f);
                         if (Math.random() < frac) {
                             if (target instanceof ShipAPI) {
                                 ShipAPI t = (ShipAPI) target;
                                 List<ShipEngineAPI> engines = t.getEngineController().getShipEngines();
-                                engines.get((int) (Math.min(engines.size() - 1, Math.random() * engines.size())))
+                                if(engines.isEmpty()) return "HSIEGOCoffin";
+                                engines.get((int) (Math.max(0,Math.min(engines.size() - 1, Math.random() * engines.size()))))
                                         .disable();
                             }
                         }
@@ -160,7 +165,7 @@ public class HSIEGOCardsModifier {
             case "Mourning":
                 ship.addListener(new DamageDealtModifier() {
                     public String modifyDamageDealt(Object param, CombatEntityAPI target,
-                            DamageAPI damage, Vector2f point, boolean shieldHit) {
+                                                    DamageAPI damage, Vector2f point, boolean shieldHit) {
                         if (target instanceof ShipAPI) {
                             ShipAPI t = (ShipAPI) target;
                             if (t.getFluxLevel() > 0.8f)
@@ -183,7 +188,7 @@ public class HSIEGOCardsModifier {
             case "Grief":
                 ship.addListener(new DamageDealtModifier() {
                     public String modifyDamageDealt(Object param, CombatEntityAPI target,
-                            DamageAPI damage, Vector2f point, boolean shieldHit) {
+                                                    DamageAPI damage, Vector2f point, boolean shieldHit) {
                         if (target instanceof ShipAPI) {
                             ShipAPI t = (ShipAPI) target;
                             if (t.getFluxTracker().isOverloadedOrVenting())
@@ -194,7 +199,7 @@ public class HSIEGOCardsModifier {
                 });
                 ship.addListener(new DamageTakenModifier() {
                     public String modifyDamageTaken(Object param, CombatEntityAPI target,
-                            DamageAPI damage, Vector2f point, boolean shieldHit) {
+                                                    DamageAPI damage, Vector2f point, boolean shieldHit) {
                         if (target instanceof ShipAPI) {
                             ShipAPI t = (ShipAPI) target;
                             if (t.getFluxTracker().isOverloadedOrVenting())
@@ -214,36 +219,45 @@ public class HSIEGOCardsModifier {
         List<HSIEGOCard> deck = new ArrayList<HSIEGOCard>();
         int P = positive;
         int N = negative;
-        float PFrac = (float) (P / (P + N));
+        // 原代码 (float)(P / (P + N)) 是先做整数除法再转 float，
+        // 结果恒为 0 或 1（P<N为0，P>=N为1），"正面卡权重"这个设计完全没生效；
+        // 同时 P+N==0 时会抛 ArithmeticException。这里改为先转 float 再除，并兜底 P+N==0 的情况。
+        float PFrac = (P + N) > 0 ? (float) P / (float) (P + N) : 0.5f;
         WeightedRandomPicker<HSIEGOCard> card = new WeightedRandomPicker<>();
         for (HSIEGOCard p : PositiveCards) {
             if(picked.contains(p)) continue;
             if (p.isSpecific) {
-                if (p.id.equals(HullId)) {
-                    card.add(p,PFrac);
+                // 原代码写成 p.id.equals(HullId)，比较的是卡牌自身名字（如"RIP"），
+                // 永远不可能等于船体id，导致这类专属卡永远抽不到。应比较 SpecificId。
+                if (p.SpecificId.equals(HullId)) {
+                    card.add(p,Math.max(0.1f,PFrac));
                 }
             } else {
                 if (p.lv <= lv) {
-                    card.add(p,PFrac);
+                    card.add(p,Math.max(0.1f,PFrac));
                 }
             }
         }
         for (HSIEGOCard n : NegativeCards) {
             if(picked.contains(n)) continue;
             if (n.isSpecific) {
-                if (n.id.equals(HullId)) {
-                    card.add(n,1f-PFrac);
+                if (n.SpecificId.equals(HullId)) {
+                    card.add(n,Math.max(0.1f,1f-PFrac));
                 }
             } else {
                 if (n.lv <= lv) {
-                    card.add(n,1f-PFrac);
+                    card.add(n,Math.max(0.1f,1f-PFrac));
                 }
             }
         }
         if(card.isEmpty()){
 
         }else {
-            apply(card.pick().id, ship, lv);
+            HSIEGOCard pickedCard = card.pick();
+            // 记录已抽取的卡，保证同一张卡不会被再次抽到，并让状态栏的持卡数量正确增长
+            picked.add(pickedCard);
+            currCards++;
+            apply(pickedCard.id, ship, lv);
         }
     }
 

@@ -22,6 +22,7 @@ public class HWIGuardianEffect implements BeamEffectPlugin {
             engine.spawnDamagingExplosion(createExplosionSpec(), beam.getSource(), point);
             done = true;
 		}
+        //copyOtherBeamEffectIfNecessary(amount,engine,beam);
     }
 
     public DamagingExplosionSpec createExplosionSpec() {

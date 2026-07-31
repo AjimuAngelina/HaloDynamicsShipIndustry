@@ -116,7 +116,7 @@ public class HSITTMissionIntel extends HubMissionWithSearch {
     public boolean addNextStepText(TooltipMakerAPI info, Color tc, float pad) {
         Color h = Misc.getHighlightColor();
         if (currentStage == Stage.MISSION_START) {
-            if (system.isCurrentLocation()) {
+            if (system!=null&&system.isCurrentLocation()) {
                 info.addPara(HSII18nUtil.getCampaignString("HSI_TTMission_NextStep"), tc, pad);
             }
             return true;

@@ -62,7 +62,8 @@ public class HWIIonLanceEffect extends HWIFocusBeamEffect{
         if(beam.getBrightness()>0.5f){
             arcIntervalUtil.advance(amount);
             if(arcIntervalUtil.intervalElapsed())
-            createVisualArc(beam,beam.getWidth());
+                createVisualArc(beam,beam.getWidth());
         }
+
 	}
 }

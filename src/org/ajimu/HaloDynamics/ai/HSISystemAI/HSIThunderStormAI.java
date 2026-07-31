@@ -1,6 +1,7 @@
 package org.ajimu.HaloDynamics.ai.HSISystemAI;
 
 import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.impl.combat.threat.RoilingSwarmEffect;
 import com.fs.starfarer.api.util.IntervalUtil;
 import org.ajimu.HaloDynamics.shipsystems.scripts.HSIThunderStorm;
 import org.lazywizard.lazylib.MathUtils;
@@ -40,6 +41,10 @@ public class HSIThunderStormAI implements ShipSystemAIScript {
             Arrays.fill(weights,0.0F);
             int low_lim = (int)Math.ceil(ship.getHullLevel()*3);
             for(int i = 0;i<targets.size();i++){
+                if(targets.get(i).getOwner()==ship.getOwner()){
+                    weights[i] = 0f;
+                    continue;
+                }
                 Vector2f iLoc = targets.get(i).getLocation();
                 weights[i]=weights[i]+K( MathUtils.clamp(MathUtils.getDistanceSquared(ship.getLocation(),iLoc)/(getRange(ship)*getRange(ship)),0,1))*getSpeedFactor(targets.get(i),ship);
                 int jcount = 1;
@@ -52,12 +57,15 @@ public class HSIThunderStormAI implements ShipSystemAIScript {
                         jcount++;
                     }
                 }
-                if(jcount<low_lim){
-                    weights[i] = 0;
+                if(RoilingSwarmEffect.getSwarmFor(targets.get(i))==null) {
+                    if (jcount < low_lim && !(targets.get(i) instanceof ShipAPI)) {
+                        weights[i] = 0;
+                    }
+                }else{
+                    weights[i] = weights[i]*1.25f;
                 }
                 if(targets.get(i) instanceof ShipAPI&& targets.get(i).equals(target)){
                     weights[i] = weights[i]*1.1f;
-
                 }
             }
             float maxWeight = 0.75f;

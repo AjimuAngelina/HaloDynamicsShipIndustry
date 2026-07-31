@@ -41,9 +41,10 @@ public class HWIIntercepterController implements EveryFrameWeaponEffectPlugin {
 
 
     public void advance(float amount, CombatEngineAPI engine, WeaponAPI weapon) {
+
         List<HSIInterceptorDroneScript> toRemove = new ArrayList<>();
         for (HSIInterceptorDroneScript drone : drones) {
-            if (!drone.getDrone().isAlive() || !engine.isEntityInPlay(drone.getDrone()) || drone.getDrone().isHulk()) {
+            if (!drone.getDrone().isAlive() || !engine.isEntityInPlay(drone.getDrone()) || drone.getDrone().isHulk()||!weapon.getShip().isAlive()) {
                 toRemove.add(drone);
                 if(!drone.landing){
                     ammo--;
@@ -53,6 +54,9 @@ public class HWIIntercepterController implements EveryFrameWeaponEffectPlugin {
         }
         drones.removeAll(toRemove);
         toRemove.clear();
+        if(!weapon.getShip().isAlive()){
+            return;
+        }
         if (ammo <= 0) weapon.setForceNoFireOneFrame(true);
         if (ammo < MAX_AMMO) {
             if(weapon.getShip().getFluxTracker().increaseFlux(DRONE_COST*amount/8f,false)) {

@@ -9,6 +9,6 @@ import org.ajimu.HaloDynamics.scripts.HSIContrail.HSIContrailEntityPlugin;
 public class HSIContrailMod extends BaseHullMod{
     
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
-        HSIContrailEntityPlugin.getInstance(ship);
+        HSIContrailEntityPlugin.getInstance(ship,0);
     }
 }

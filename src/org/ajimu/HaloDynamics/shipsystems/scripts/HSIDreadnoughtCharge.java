@@ -8,9 +8,10 @@ import com.fs.starfarer.api.util.Misc;
 import org.lazywizard.lazylib.MathUtils;
 
 public class HSIDreadnoughtCharge extends BaseShipSystemScript {
-    private static float SPEED_BOOST = 250f;
+    private static float SPEED_BOOST = 300f;
 
     private ShipAPI ship;
+    private static final float DAMAGE_PER_SIZE = 0.25f;
 
     @Override
     public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
@@ -32,12 +33,21 @@ public class HSIDreadnoughtCharge extends BaseShipSystemScript {
         }
         stats.getMaxSpeed().modifyFlat(id,SPEED_BOOST*effectLevel);
         stats.getAcceleration().modifyPercent(id,SPEED_BOOST*effectLevel);
-
+        stats.getDamageToFrigates().modifyMult(id,1f+DAMAGE_PER_SIZE*1);
+        stats.getDamageToDestroyers().modifyMult(id,1f+DAMAGE_PER_SIZE*2);
+        stats.getDamageToCruisers().modifyMult(id,1f+DAMAGE_PER_SIZE*3);
+        stats.getDamageToCapital().modifyMult(id,1f+DAMAGE_PER_SIZE*4);
+        stats.getDamageToFighters().modifyMult(id,1f+DAMAGE_PER_SIZE*4);
     }
 
     @Override
     public void unapply(MutableShipStatsAPI stats, String id) {
         stats.getMaxSpeed().unmodify(id);
         stats.getAcceleration().unmodify(id);
+        stats.getDamageToFighters().unmodify(id);
+        stats.getDamageToFrigates().unmodify(id);
+        stats.getDamageToDestroyers().unmodify(id);
+        stats.getDamageToCruisers().unmodify(id);
+        stats.getDamageToCapital().unmodify(id);
     }
 }

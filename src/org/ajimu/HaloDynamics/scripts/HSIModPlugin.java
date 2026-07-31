@@ -13,17 +13,13 @@ import org.ajimu.HaloDynamics.ai.HSICrossWindAI;
 import org.ajimu.HaloDynamics.ai.HSILAAMAI;
 import org.ajimu.HaloDynamics.ai.HSIMissileAI.HSIBaseMissileAI;
 import org.ajimu.HaloDynamics.ai.HSIPOSAI;
-import org.ajimu.HaloDynamics.ai.HSIWeaponAI.HSIApocalypseLanceAI;
-import org.ajimu.HaloDynamics.ai.HSIWeaponAI.HSILiebeWeaponAI;
-import org.ajimu.HaloDynamics.ai.HSIWeaponAI.HSIMissilePDAI;
-import org.ajimu.HaloDynamics.ai.HSIWeaponAI.HSIScatterBeamAI;
+import org.ajimu.HaloDynamics.ai.HSIWeaponAI.*;
 import org.ajimu.HaloDynamics.ai.HWIAdvancedPDAI;
 import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDLevelIntel;
 import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDTaleLoader;
 import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIGen;
 import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIIPManager;
 import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIMonthListener;
-import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSI_system.HSITrinity;
 import org.dark.shaders.light.LightData;
 import org.dark.shaders.util.ShaderLib;
 import org.dark.shaders.util.TextureData;
@@ -56,6 +52,7 @@ public class HSIModPlugin extends BaseModPlugin {
             CampaignPlugin.PickPriority.MOD_SPECIFIC);
 
       case "HWI_MGSystem_M":
+      case "HWI_MGSystem_MF":
       case "HWI_Lotus_shot":
         CombatEntityAPI t3= null;
       if(launchingShip!=null
@@ -105,9 +102,16 @@ public class HSIModPlugin extends BaseModPlugin {
       case "HWI_Lotus":
         return new PluginPick<AutofireAIPlugin>(new HSIMissilePDAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
       case "HWI_Liebe":
-        return new PluginPick<AutofireAIPlugin>(new HSILiebeWeaponAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
+          if(weapon.getSlot().isHardpoint()){
+              return null;
+          }else {
+              return new PluginPick<AutofireAIPlugin>(new HSILiebeWeaponAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
+          }
       case "HWI_ScatterCascade":
         return new PluginPick<AutofireAIPlugin>(new HSIScatterBeamAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
+      //case "HWI_Duality":
+      //  return new PluginPick<AutofireAIPlugin>(new HSIDualityAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
+
       default:
         break;
     }

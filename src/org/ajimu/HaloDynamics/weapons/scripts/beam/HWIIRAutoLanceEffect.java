@@ -1,17 +1,11 @@
 package org.ajimu.HaloDynamics.weapons.scripts.beam;
 
-import java.awt.Color;
-
+import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.loading.DamagingExplosionSpec;
 import org.ajimu.HaloDynamics.hullmods.WeaponMod.HSIProtocalMeltDown;
 import org.lwjgl.util.vector.Vector2f;
 
-import com.fs.starfarer.api.combat.BeamAPI;
-import com.fs.starfarer.api.combat.BeamEffectPlugin;
-import com.fs.starfarer.api.combat.CollisionClass;
-import com.fs.starfarer.api.combat.CombatEngineAPI;
-import com.fs.starfarer.api.combat.CombatEntityAPI;
-import com.fs.starfarer.api.combat.DamageType;
-import com.fs.starfarer.api.loading.DamagingExplosionSpec;
+import java.awt.*;
 
 public class HWIIRAutoLanceEffect implements BeamEffectPlugin {
     private boolean done = false;
@@ -32,6 +26,7 @@ public class HWIIRAutoLanceEffect implements BeamEffectPlugin {
             // e.addDamagedAlready(target);
             done = true;
         }
+        //copyOtherBeamEffectIfNecessary(amount,engine,beam);
     }
 
     public DamagingExplosionSpec createExplosionSpec() {

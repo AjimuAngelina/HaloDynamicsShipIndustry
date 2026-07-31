@@ -25,6 +25,11 @@ public class HSIUplinkFireControlActivator extends MagicSubsystem {
     public static final String KEY = "HSI_UplinkControl";
 
     @Override
+    public int getOrder() {
+        return 1000;
+    }
+
+    @Override
     public float getBaseActiveDuration() {
         return 20f;
     }

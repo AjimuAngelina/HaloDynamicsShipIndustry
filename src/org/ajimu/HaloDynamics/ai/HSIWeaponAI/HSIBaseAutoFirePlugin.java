@@ -28,8 +28,7 @@ public class HSIBaseAutoFirePlugin implements AutofireAIPlugin {
 
     @Override
     public boolean shouldFire() {
-        return shouldFire&&
-                Math.abs(MathUtils.getShortestRotation(weapon.getCurrAngle(), VectorUtils.getAngle(weapon.getLocation(),target)))<=0.5f;
+        return shouldFire&&Math.abs(MathUtils.getShortestRotation(weapon.getCurrAngle(), VectorUtils.getAngle(weapon.getLocation(),target)))<=0.5f;
     }
 
     @Override

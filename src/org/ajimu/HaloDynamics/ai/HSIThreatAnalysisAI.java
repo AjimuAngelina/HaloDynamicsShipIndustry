@@ -1,24 +1,17 @@
 package org.ajimu.HaloDynamics.ai;
 
-import java.util.ArrayList;
-import java.util.EnumSet;
-import java.util.List;
-
-import org.lazywizard.lazylib.combat.AIUtils;
-import org.lwjgl.util.vector.Vector2f;
-
-import com.fs.starfarer.api.combat.CombatEngineAPI;
-import com.fs.starfarer.api.combat.MissileAPI;
-import com.fs.starfarer.api.combat.ShipAPI;
-import com.fs.starfarer.api.combat.ShipSystemAIScript;
-import com.fs.starfarer.api.combat.ShipSystemAPI;
-import com.fs.starfarer.api.combat.ShipwideAIFlags;
-import com.fs.starfarer.api.combat.WeaponAPI;
+import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.WeaponAPI.AIHints;
 import com.fs.starfarer.api.combat.WeaponAPI.WeaponType;
 import com.fs.starfarer.api.impl.campaign.ids.Personalities;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
+import org.lazywizard.lazylib.combat.AIUtils;
+import org.lwjgl.util.vector.Vector2f;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
 
 public class HSIThreatAnalysisAI implements ShipSystemAIScript {
     private ShipAPI ship;
@@ -34,6 +27,7 @@ public class HSIThreatAnalysisAI implements ShipSystemAIScript {
     private float useLimit = 2;
     private float maxRangeSelf = 0;
     private float minRangeSelf = 1000;
+    private List<WeaponAPI> heavyWeaponsOnBoard = new ArrayList<>();
 
     public void init(ShipAPI ship, ShipSystemAPI system, ShipwideAIFlags flags, CombatEngineAPI engine) {
         this.ship = ship;
@@ -46,6 +40,11 @@ public class HSIThreatAnalysisAI implements ShipSystemAIScript {
                 maxRangeSelf = range;
             if (minRangeSelf > range)
                 minRangeSelf = range;
+            if(weapon.getSize().equals(WeaponAPI.WeaponSize.LARGE)){
+                if(weapon.getDerivedStats().getBurstFireDuration()>0.6f||weapon.isBeam()){
+                    heavyWeaponsOnBoard.add(weapon);
+                }
+            }
         }
         if (ship.getCaptain() != null) {
             switch (ship.getCaptain().getPersonalityAPI().getId()) {
@@ -87,9 +86,15 @@ public class HSIThreatAnalysisAI implements ShipSystemAIScript {
         boolean shouldDo = false;
         missileThreatUpdater.advance(amount);
         if (missileThreatUpdater.intervalElapsed()) {
-            shouldDo = shouldDo || updateMissileThreats();
+            shouldDo = updateMissileThreats();
         }
         shouldDo = shouldDo || judgeThreats() || hasHeavyEnemyNearby;
+        for(WeaponAPI w:heavyWeaponsOnBoard){
+            if(w.isFiring()&&w.getBurstFireTimeRemaining()>=0.1f){
+                shouldDo = false;
+                break;
+            }
+        }
         if (shouldDo) {
             ship.useSystem();
         }

@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class HSIEntrophyFeedbackSystem extends BaseHullMod {
+public class HSIEntropyFeedbackSystem extends BaseHullMod {
     protected static final int FLUX_PER_LEVEL = 500;
 
     protected static final float DAMAGE_BUFF = 1f;
@@ -71,7 +71,7 @@ public class HSIEntrophyFeedbackSystem extends BaseHullMod {
                         float diff = lastSecFlux - ship.getCurrFlux();
                         if(ship.hasListenerOfClass(HSITurbulanceShieldListenerV2.class)){
                             HSITurbulanceShieldListenerV2 shield = HSITurbulanceShieldListenerV2.getInstance(ship);
-                            shield.getShield().regenShield(diff*VENT_REGEN_MULT);
+                            shield.getShield().regenShield(diff*VENT_REGEN_MULT,false);
                         }
                     }
                 }
@@ -79,9 +79,9 @@ public class HSIEntrophyFeedbackSystem extends BaseHullMod {
             }
             int total_level = flux_store_level+flux_gen_level;
             if(ship == Global.getCombatEngine().getPlayerShip()){
-                Global.getCombatEngine().maintainStatusForPlayerShip("HSI_EntrophyFeedback",
+                Global.getCombatEngine().maintainStatusForPlayerShip("HSI_EntropyFeedback",
                         "graphics/icons/hullsys/temporal_shell.png",
-                        Global.getSettings().getHullModSpec("HSI_EntrophyFeedbackSystem").getDisplayName(), HSII18nUtil.getHullModString("HSIEntrophyFeedBackBuff")+" : "+total_level, false);
+                        Global.getSettings().getHullModSpec("HSI_EntropyFeedbackSystem").getDisplayName(), HSII18nUtil.getHullModString("HSIEntropyFeedBackBuff")+" : "+total_level, false);
             }
             if(!ship.isAlive()) return;
             ship.getMutableStats().getBallisticRoFMult().modifyMult(KEY,1f+total_level*ROF_BUFF/100f);
@@ -159,10 +159,10 @@ public class HSIEntrophyFeedbackSystem extends BaseHullMod {
         Color b = new Color(225, 225, 255, 225);
         Color c = new Color(175, 175, 225, 225);
 
-        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackSystemIntro0"), opad,c,h,HSII18nUtil.getHullModString("HSIEntrophyFeedBackBuff"),"60%","30");
-        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackSystemIntro1"), opad,c,h,""+FLUX_PER_LEVEL,HSII18nUtil.getHullModString("HSIEntrophyFeedBackBuff"),"20","3","5");
+        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackSystemIntro0"), opad,c,h,HSII18nUtil.getHullModString("HSIEntropyFeedBackBuff"),"60%","30");
+        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackSystemIntro1"), opad,c,h,""+FLUX_PER_LEVEL,HSII18nUtil.getHullModString("HSIEntropyFeedBackBuff"),"20","3","5");
 
-        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackBuffIntro"),opad,c,h,HSII18nUtil.getHullModString("HSIEntrophyFeedBackBuff"),(int)DAMAGE_BUFF+"%",(int)ROF_BUFF+"%",String.format("%.1f",FLUX_GEN_BUFF)   +"%");
+        tooltip.addPara(HSII18nUtil.getHullModString("HSIEntropyFeedBackBuffIntro"),opad,c,h,HSII18nUtil.getHullModString("HSIEntropyFeedBackBuff"),(int)DAMAGE_BUFF+"%",(int)ROF_BUFF+"%",String.format("%.1f",FLUX_GEN_BUFF)   +"%");
 
         tooltip.addSectionHeading(HSII18nUtil.getHullModString("HSIEntropyFeedBackSystemRegen"), Alignment.MID, opad);
         {
