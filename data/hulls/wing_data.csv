@@ -16,4 +16,4 @@ HSI_DayTime_wing,HSI_DayTime_variant,"fighter5, auto_fighter, rapid_reform, lead
 HSI_Apocalyse_wing,HSI_Apocalyse_variant,"fighter5, fighter, merc,HSI_bp,HSI_DGS,auto_fighter,leader_no_swarm,rd_no_extra_craft,HSI_Elite_bp",3,0.2,7,18,V,5000,400,200,1,ASSAULT,无人战斗单元,15,20000,,,,,,,,,,,,,
 HSI_Arbaletrier_wing,HSI_Arbaletrier_Strike,"fighter5, fighter, merc,HSI_bp,HSI_DGS,auto_fighter,rd_no_extra_craft,leader_no_swarm,HSI_Elite_bp",3,0.2,6,15,V,3500,900,-300,1,ASSAULT,无人战斗单元,12,20000,,,,,,,,,,,,,
 HSI_Dancer_wing,HSI_Dancer_Scout,"interceptor2, interceptor,HSI_bp,merc,HSI_DGS,auto_fighter,leader_no_swarm, wingmen_no_swarm,HSI_Elite_bp,attack_at_an_angle",2,0.5,4,9,CLAW,4000,400,600,3,INTERCEPTOR,无人战斗单元,10,5000,,,,,,,,,,,,,
-HSI_Sorcerer_wing,HSI_Sorcerer_Misery,"support5,merc,HSI_bp,high,stay_in_front_of_ship",3,0.05,6,15,V,4000,400,200,1,SUPPORT,无人战斗单元,15,80000,,,,,,,,,,,,,
+HSI_Sorcerer_wing,HSI_Sorcerer_Misery,"support5,merc,HSI_Elite_bp,high,stay_in_front_of_ship",3,0.05,6,15,V,4000,400,200,1,SUPPORT,无人战斗单元,15,80000,,,,,,,,,,,,,

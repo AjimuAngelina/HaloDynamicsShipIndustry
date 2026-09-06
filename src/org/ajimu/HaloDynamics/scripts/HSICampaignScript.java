@@ -3,7 +3,6 @@ package org.ajimu.HaloDynamics.scripts;
 import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
-import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
@@ -17,6 +16,7 @@ import com.fs.starfarer.api.loading.VariantSource;
 import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.TimeoutTracker;
+import org.ajimu.HaloDynamics.campaign.HSIExpectedReality.HSIExpectedRealityTravelMissionIntel;
 import org.ajimu.HaloDynamics.campaign.HSITTMission.HSITTMissionIntel;
 import org.ajimu.HaloDynamics.hullmods.HSIHaloV2;
 import org.ajimu.HaloDynamics.kit.HSIIds;
@@ -46,8 +46,6 @@ public class HSICampaignScript implements EveryFrameScript {
     private List<CargoAPI> tempCargos = new ArrayList<>(4);
 
     private boolean wasRefit = false;
-    private boolean HSITC2MoveChecked = false;
-
     private final long TIMESTAMP_BASE;
 
     private static final boolean TEST = true;
@@ -190,10 +188,12 @@ public class HSICampaignScript implements EveryFrameScript {
             if(HSI.getRelationship(Factions.TRITACHYON)>0.0f
                     && (Global.getSector().getClock().getElapsedDaysSince(TIMESTAMP_BASE)>720f||(Global.getSector().getFaction("HSI").getRelToPlayer().getRel()>0.6f&&Global.getSector().getClock().getElapsedDaysSince(TIMESTAMP_BASE)>540f)||(Global.getSector().getFaction("HSI").getRelToPlayer().getRel()>0.8f&&Global.getSector().getClock().getElapsedDaysSince(TIMESTAMP_BASE)>360f)
         ||(Global.getSector().getMemoryWithoutUpdate().contains("$HSITC1AFinished")&&!Global.getSector().getMemoryWithoutUpdate().contains("$HSI_TC1A_JustFinished")))){
-                Global.getSector().getMemoryWithoutUpdate().set("$HSI_TTMission_Start",true);
                 HSITTMissionIntel mission = new HSITTMissionIntel();
                 mission.createAndAbortIfFailed(null,false);
-                mission.accept(null,null);
+                if (!mission.isMissionCreationAborted()) {
+                    mission.accept(null,null);
+                    Global.getSector().getMemoryWithoutUpdate().set("$HSI_TTMission_Start",true);
+                }
             }
 
             if(HSI.getRelationship(Factions.TRITACHYON)<=0.0f) {
@@ -205,30 +205,15 @@ public class HSICampaignScript implements EveryFrameScript {
             }
         }
 
-        //HSITC2Check
-        if(!HSITC2MoveChecked&&Global.getSector().getMemoryWithoutUpdate().contains("HSITC2Finished")){
-            if(!Global.getSector().getMemoryWithoutUpdate().contains("HSITC2JustFinished")){
-                MarketAPI market = Global.getSector().getEconomy().getMarket("kazeron");
-                if (market != null) {
-                    PersonAPI toRemove = null;
-                    for (PersonAPI person : market.getPeopleCopy()) {
-                        if (person.getId().equals(HSIIds.PERSON.THE_COMMISSIONER)) {
-                            toRemove = person;
-                        }
-                    }
-                    if (toRemove == null) {
-                        market.removePerson(toRemove);
-                    }
-                }
-                market = Global.getSector().getEconomy().getMarket("HSI_SpaceBridge_Market");
-                if (market != null) {
-                    PersonAPI director = HSIIPManager.getDirector();
-                    if(director!=null){
-                        market.addPerson(director);
-                        market.setAdmin(director);
-                    }
-                }
-            }
+        // Repair permanent result flags removed by older BaseHubMission cleanup.
+        HSIExpectedRealityTravelMissionIntel.repairLegacySuccessfulEnding();
+        HSITTMissionIntel.repairLegacyCompletionFlag();
+
+        // Keep story availability in memory while the commissioner remains a permanent contact.
+        HSIExpectedRealityTravelMissionIntel.synchronizeDirectorAwayState();
+        if (!HSIExpectedRealityTravelMissionIntel.isDirectorContactPresent())
+        {
+            HSIExpectedRealityTravelMissionIntel.repairLegacyDirectorContact();
         }
     }
 

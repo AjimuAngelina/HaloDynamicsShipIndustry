@@ -244,6 +244,29 @@ public class AjimusUtils {
         return spec;
     }
 
+    public static DamagingExplosionSpec createMuteExplosionSPec(float damage,DamageType type,Color particleC,Color explosionC,float coreR,float R,float dur){
+        DamagingExplosionSpec spec = new DamagingExplosionSpec(
+                dur, // duration
+                R, // radius
+                coreR, // coreRadius
+                damage, // maxDamage
+                damage / 2f, // minDamage
+                CollisionClass.PROJECTILE_FF, // collisionClass
+                CollisionClass.PROJECTILE_FIGHTER, // collisionClassByFighter
+                3f, // particleSizeMin
+                3f, // particleSizeRange
+                0.5f, // particleDuration
+                150, // particleCount
+                particleC, // particleColor
+                explosionC // explosionColor
+        );
+
+        spec.setDamageType(type);
+        spec.setUseDetailedExplosion(false);
+        spec.setSoundVolume(0f);
+        return spec;
+    }
+
     public static boolean hasIncompatible(List<String> IncompatibleMods, HullModSpecAPI spec, ShipAPI ship){
         boolean hasIc = false;
         for(String ic:IncompatibleMods){
@@ -564,37 +587,25 @@ public class AjimusUtils {
         if (bounds == null)
             return null;
 
+        final float epsilon = 1e-5f;
         Matrix2f transform = new Matrix2f();
         TransformUtil.createSimpleRotateMatrix(entityFacing, transform);
 
-        float beamMinX = Math.min(start.x, end.x);
-        float beamMinY = Math.min(start.y, end.y);
-        float beamMaxX = Math.max(start.x, end.x);
-        float beamMaxY = Math.max(start.y, end.y);
-
-        Vector2f beamDir = Vector2f.sub(end, start, null);
-        float beamLength = beamDir.length();
-
-        if (beamLength <= 0.001f)
+        Vector2f rayDirection = Vector2f.sub(end, start, null);
+        if (rayDirection.lengthSquared() <= epsilon * epsilon)
             return null;
 
-        beamDir.scale(1f / beamLength);
-
-        Vector2f beamNormal =
-                new Vector2f(-beamDir.y, beamDir.x);
-
-        float bestDistSq = Float.MAX_VALUE;
+        float bestRayFactor = Float.MAX_VALUE;
         Vector2f bestPoint = null;
 
         Vector2f p1 = new Vector2f();
         Vector2f p2 = new Vector2f();
-        Vector2f segDir = new Vector2f();
-        Vector2f segNormal = new Vector2f();
+        Vector2f segmentDirection = new Vector2f();
 
-        for (BoundsAPI.SegmentAPI seg : bounds.getOrigSegments()) {
+        for (BoundsAPI.SegmentAPI segment : bounds.getOrigSegments()) {
 
-            p1.set(seg.getP1());
-            p2.set(seg.getP2());
+            p1.set(segment.getP1());
+            p2.set(segment.getP2());
 
             Matrix2f.transform(transform, p1, p1);
             Matrix2f.transform(transform, p2, p2);
@@ -605,64 +616,108 @@ public class AjimusUtils {
             p2.x += entityCenter.x;
             p2.y += entityCenter.y;
 
-            float minX = Math.min(p1.x, p2.x);
-            float maxX = Math.max(p1.x, p2.x);
-
-            float minY = Math.min(p1.y, p2.y);
-            float maxY = Math.max(p1.y, p2.y);
-
-            if (beamMaxX < minX ||
-                    beamMinX > maxX ||
-                    beamMaxY < minY ||
-                    beamMinY > maxY)
+            Vector2f.sub(p2, p1, segmentDirection);
+            float cross = rayDirection.x * segmentDirection.y
+                    - rayDirection.y * segmentDirection.x;
+            if (Math.abs(cross) <= epsilon)
                 continue;
 
-            Vector2f.sub(p2, p1, segDir);
+            float relativeX = p1.x - start.x;
+            float relativeY = p1.y - start.y;
+            float rayFactor = (relativeX * segmentDirection.y
+                    - relativeY * segmentDirection.x) / cross;
+            float segmentFactor = (relativeX * rayDirection.y
+                    - relativeY * rayDirection.x) / cross;
 
-            segNormal.set(-segDir.y, segDir.x);
-
-
-            float dn = Vector2f.dot(p1, segNormal);
-
-            float dStart = Vector2f.dot(start, segNormal);
-
-            float dEnd = Vector2f.dot(end, segNormal);
-
-            if ((dStart - dn) * (dEnd - dn) >= 0f)
+            if (rayFactor < -epsilon || rayFactor > 1f + epsilon
+                    || segmentFactor < -epsilon || segmentFactor > 1f + epsilon)
                 continue;
 
+            rayFactor = MathUtils.clamp(rayFactor, 0f, 1f);
+            if (rayFactor < bestRayFactor) {
+                bestRayFactor = rayFactor;
+                bestPoint = new Vector2f(
+                        start.x + rayDirection.x * rayFactor,
+                        start.y + rayDirection.y * rayFactor);
+            }
+        }
 
-            dn = Vector2f.dot(end, beamNormal);
+        return bestPoint;
+    }
 
-            float d1 = Vector2f.dot(p1, beamNormal);
+    /**
+     * Finds the nearest intersection between a finite-width ray segment and an entity's exact bounds.
+     *
+     * The ray width is sampled evenly across its diameter. Each sample uses the endpoint-inclusive
+     * segment intersection above, and the earliest hull contact along the firing direction is returned.
+     *
+     * @param start ray segment start in combat coordinates
+     * @param end ray segment end in combat coordinates
+     * @param bounds entity bounds in their original local coordinates
+     * @param entityCenter entity center in combat coordinates
+     * @param entityFacing entity facing in degrees
+     * @param rayRadius half of the ray's collision width
+     * @param sampleInterval maximum spacing between adjacent sample rays
+     * @return nearest point on the exact bounds touched by the finite-width ray, or null if none is found
+     */
+    @Nullable
+    public static Vector2f getThickRayIntersectionOnBoundV2(
+            Vector2f start,
+            Vector2f end,
+            BoundsAPI bounds,
+            Vector2f entityCenter,
+            float entityFacing,
+            float rayRadius,
+            float sampleInterval)
+    {
+        if (bounds == null)
+            return null;
 
-            float d2 = Vector2f.dot(p2, beamNormal);
+        Vector2f rayDirection = Vector2f.sub(end, start, null);
+        float rayLength = rayDirection.length();
+        if (rayLength <= 0.001f)
+            return null;
 
-            if ((d1 - dn) * (d2 - dn) >= 0f)
+        if (rayRadius <= 0f)
+            return getRayIntersectionOnBoundV2(start, end, bounds, entityCenter, entityFacing);
+
+        rayDirection.scale(1f / rayLength);
+        Vector2f rayNormal = new Vector2f(-rayDirection.y, rayDirection.x);
+
+        float diameter = rayRadius * 2f;
+        int intervalCount = Math.max(2, (int) Math.ceil(diameter / Math.max(sampleInterval, 0.001f)));
+        if ((intervalCount & 1) != 0)
+            intervalCount++;
+
+        float bestAlongRay = Float.MAX_VALUE;
+        float bestOffsetMagnitude = Float.MAX_VALUE;
+        Vector2f bestPoint = null;
+
+        for (int index = 0; index <= intervalCount; index++) {
+            float offset = -rayRadius + diameter * index / intervalCount;
+            Vector2f offsetVector = new Vector2f(rayNormal);
+            offsetVector.scale(offset);
+
+            Vector2f sampleStart = Vector2f.add(start, offsetVector, null);
+            Vector2f sampleEnd = Vector2f.add(end, offsetVector, null);
+            Vector2f hitPoint = getRayIntersectionOnBoundV2(
+                    sampleStart,
+                    sampleEnd,
+                    bounds,
+                    entityCenter,
+                    entityFacing);
+            if (hitPoint == null)
                 continue;
 
-            float cross =
-                    segNormal.x * beamNormal.y
-                            - segNormal.y * beamNormal.x;
-
-            if (Math.abs(cross) < 1e-5f)
-                continue;
-
-            float t = (d1 - dn) / cross;
-
-            Vector2f hit =
-                    new Vector2f(
-                            p1.x + t * segNormal.y,
-                            p1.y - t * segNormal.x);
-
-            float dx = hit.x - start.x;
-            float dy = hit.y - start.y;
-
-            float distSq = dx * dx + dy * dy;
-
-            if (distSq < bestDistSq) {
-                bestDistSq = distSq;
-                bestPoint = hit;
+            Vector2f fromStart = Vector2f.sub(hitPoint, start, null);
+            float alongRay = Vector2f.dot(fromStart, rayDirection);
+            float offsetMagnitude = Math.abs(offset);
+            if (alongRay < bestAlongRay - 0.001f
+                    || (Math.abs(alongRay - bestAlongRay) <= 0.001f
+                    && offsetMagnitude < bestOffsetMagnitude)) {
+                bestAlongRay = alongRay;
+                bestOffsetMagnitude = offsetMagnitude;
+                bestPoint = hitPoint;
             }
         }
 

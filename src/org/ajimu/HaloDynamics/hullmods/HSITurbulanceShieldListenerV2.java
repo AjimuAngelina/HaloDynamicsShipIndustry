@@ -843,8 +843,7 @@ public class HSITurbulanceShieldListenerV2 implements DamageTakenModifier, Advan
         }
 
         public float getExtraShieldCap() {
-
-            return getShieldCap() * 0.5f;
+            return getShieldCap() * 0.75f;
         }
 
         public float getShieldLevel() {

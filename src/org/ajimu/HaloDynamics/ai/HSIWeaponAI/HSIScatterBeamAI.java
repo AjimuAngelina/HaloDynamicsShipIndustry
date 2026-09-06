@@ -26,7 +26,8 @@ public class HSIScatterBeamAI implements AutofireAIPlugin {
 
     @Override
     public void advance(float amount) {
-        shouldFire = effect.hasLegalTarget()
+        shouldFire = effect != null
+                && effect.hasLegalTarget()
                 &&(ship.getFluxTracker().getFluxLevel()<0.95f);
     }
 
@@ -37,17 +38,17 @@ public class HSIScatterBeamAI implements AutofireAIPlugin {
 
     @Override
     public void forceOff() {
-
+        shouldFire = false;
     }
 
     @Override
     public Vector2f getTarget() {
-        return effect.getTargetLoc(weapon);
+        return effect == null ? null : effect.getTargetLoc(weapon);
     }
 
     @Override
     public ShipAPI getTargetShip() {
-        return effect.getTargetShip();
+        return effect == null ? null : effect.getTargetShip();
     }
 
     @Override

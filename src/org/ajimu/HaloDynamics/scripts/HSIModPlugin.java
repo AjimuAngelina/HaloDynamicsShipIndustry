@@ -12,11 +12,17 @@ import com.fs.starfarer.api.impl.campaign.shared.SharedData;
 import org.ajimu.HaloDynamics.ai.HSICrossWindAI;
 import org.ajimu.HaloDynamics.ai.HSILAAMAI;
 import org.ajimu.HaloDynamics.ai.HSIMissileAI.HSIBaseMissileAI;
+import org.ajimu.HaloDynamics.ai.HSIMissileAI.HSIShortRangePDMissileAI;
 import org.ajimu.HaloDynamics.ai.HSIPOSAI;
 import org.ajimu.HaloDynamics.ai.HSIWeaponAI.*;
 import org.ajimu.HaloDynamics.ai.HWIAdvancedPDAI;
 import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDLevelIntel;
 import org.ajimu.HaloDynamics.campaign.HPSID.HSIHPSIDTaleLoader;
+import org.ajimu.HaloDynamics.campaign.AgeisSafety.AgeisSafetyCampaignInstaller;
+import org.ajimu.HaloDynamics.campaign.FearCloud.FearCloudCampaignInstaller;
+import org.ajimu.HaloDynamics.campaign.HSIExpectedReality.HSIExpectedRealityTravelMissionIntel;
+import org.ajimu.HaloDynamics.campaign.Villius.VilliusAcademyInstaller;
+import org.ajimu.HaloDynamics.campaign.crisis.hostileactivity.HSIColonyCrisisInstaller;
 import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIGen;
 import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIIPManager;
 import org.ajimu.HaloDynamics.scripts.HSIGenerator.HSIMonthListener;
@@ -59,11 +65,12 @@ public class HSIModPlugin extends BaseModPlugin {
               &&missile.getWeapon()!=null
               && launchingShip.getWeaponGroupFor(missile.getWeapon())!=null
               &&launchingShip.getWeaponGroupFor(missile.getWeapon()).getAutofirePlugin(missile.getWeapon())!=null){
-        t3 = (launchingShip.getWeaponGroupFor(missile.getWeapon())
-              .getAutofirePlugin(missile.getWeapon()).getTargetMissile());
+        AutofireAIPlugin autofire = launchingShip.getWeaponGroupFor(missile.getWeapon())
+              .getAutofirePlugin(missile.getWeapon());
+        t3 = autofire.getTargetMissile()!=null?autofire.getTargetMissile():autofire.getTargetShip();
       }
         return new PluginPick<MissileAIPlugin>(
-            new HSIBaseMissileAI(t3, missile),
+            new HSIShortRangePDMissileAI(missile, t3),
             CampaignPlugin.PickPriority.MOD_SPECIFIC);
 
 
@@ -88,9 +95,6 @@ public class HSIModPlugin extends BaseModPlugin {
      * }
      */
     switch (weapon.getId()) {
-      //case "HWI_Duality":
-        //return new PluginPick<AutofireAIPlugin>(new HSIThreatAnalysisPDAI(weapon),
-           // CampaignPlugin.PickPriority.MOD_SPECIFIC);
       case "HSI_Apocalypse_RA":
         return new PluginPick<AutofireAIPlugin>(new HSIApocalypseLanceAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
       case "HWI_Wingman":
@@ -99,8 +103,12 @@ public class HSIModPlugin extends BaseModPlugin {
         return new PluginPick<AutofireAIPlugin>(new HSICrossWindAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
       case "HWI_Standard":
       case "HWI_HuoShu":
+      case "HWI_HuoShu_Fighter":
       case "HWI_Lotus":
+      case "HSI_Selenyne":
         return new PluginPick<AutofireAIPlugin>(new HSIMissilePDAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
+      case "HWI_Duality":
+        return new PluginPick<AutofireAIPlugin>(new HSIDualityAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
       case "HWI_Liebe":
           if(weapon.getSlot().isHardpoint()){
               return null;
@@ -109,9 +117,6 @@ public class HSIModPlugin extends BaseModPlugin {
           }
       case "HWI_ScatterCascade":
         return new PluginPick<AutofireAIPlugin>(new HSIScatterBeamAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
-      //case "HWI_Duality":
-      //  return new PluginPick<AutofireAIPlugin>(new HSIDualityAI(weapon), CampaignPlugin.PickPriority.MOD_SPECIFIC);
-
       default:
         break;
     }
@@ -124,6 +129,7 @@ public class HSIModPlugin extends BaseModPlugin {
   @Override
   public void onNewGame() {
     new HSIGen().generate(Global.getSector());
+    FearCloudCampaignInstaller.install();
     //new HSITrinity().generate(Global.getSector());
     SharedData.getData().getPersonBountyEventData().addParticipatingFaction("HSI");
   }
@@ -146,10 +152,17 @@ public class HSIModPlugin extends BaseModPlugin {
             manager.addListener(new HSIHostileActivityDetector());
         }
     }
+    HSIColonyCrisisInstaller.install();
+    VilliusAcademyInstaller.install();
+    AgeisSafetyCampaignInstaller.install();
   }
 
   public void onGameLoad(boolean newGame) {
     addBarEvents();
+    FearCloudCampaignInstaller.install();
+    HSIExpectedRealityTravelMissionIntel.cleanupLegacyIntelEntries();
+    HSIExpectedRealityTravelMissionIntel.synchronizeDirectorAwayState();
+    HSIExpectedRealityTravelMissionIntel.repairLegacyDirectorContact();
     Global.getSector().registerPlugin(new HSICampaignPlugin());
     if (!Global.getSector().hasScript(HSICampaignScript.class)) {
       Global.getSector().addScript(new HSICampaignScript());
@@ -164,6 +177,9 @@ public class HSIModPlugin extends BaseModPlugin {
     HSIHPSIDLevelIntel.getInstance();
     HSISAAdvLoader.load();
     HSIHPSIDTaleLoader.load();
+    HSIColonyCrisisInstaller.install();
+    VilliusAcademyInstaller.install();
+    AgeisSafetyCampaignInstaller.install();
     Global.getSector().getMemoryWithoutUpdate().set("$HPSID_TurnInAICore", HPSIDTurnIn.getBaseCoreRepValueString());
     Global.getSector().getMemoryWithoutUpdate().set("$HPSID_TurnInShip", HPSIDTurnIn.getShipPointsString());
     Global.getSector().getMemoryWithoutUpdate().set("$HPSID_TurnInSD",HPSIDTurnIn.getSDPointsString());

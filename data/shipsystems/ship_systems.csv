@@ -43,3 +43,4 @@ IFF压制器,HSI_IFFDisruptor,,0.2,,,,,,3,0.04,1,10,2,8,,,,,,,,,,TRUE,,,graphics
 缚魂,HSI_SoulCatcher,,,,,,,,,,0.25,0,0.25,25,,,,,,,,,,,,,graphics/icons/hullsys/HSI_Lock.png
 幻象,HSI_Phantom,,,,,,,,,,1,,3,45,,,,,TRUE,TRUE,TRUE,TRUE,,TRUE,,,graphics/icons/hullsys/temporal_shell.png
 等离子增压器,HSI_PlasmaInjector,,,,,,,,,,0.5,6,1,15,,,,,,,,,,,,,graphics/icons/hullsys/burn_drive.png
+浪潮,HSI_Tide,,,,,,,,,,2,14,1,20,,,,,,,,,,,,offensive,graphics/icons/hullsys/lidar_barrage.png

@@ -44,20 +44,20 @@ public class HSIHaloV2 extends BaseHullMod {
 
     protected static Map<HullSize, Float> SHIELDCAP = new HashMap<>();
     static {
-        SHIELDCAP.put(HullSize.CAPITAL_SHIP, 0.4f);
-        SHIELDCAP.put(HullSize.CRUISER, 0.5f);
-        SHIELDCAP.put(HullSize.DESTROYER, 0.7f);
+        SHIELDCAP.put(HullSize.CAPITAL_SHIP, 0.38f);
+        SHIELDCAP.put(HullSize.CRUISER, 0.47f);
+        SHIELDCAP.put(HullSize.DESTROYER, 0.66f);
         SHIELDCAP.put(HullSize.FRIGATE, 1.0f);
         SHIELDCAP.put(HullSize.FIGHTER, 1.0f);
     }
 
     protected static Map<HullSize, Float> REGCD = new HashMap<>();
     static {
-        REGCD.put(HullSize.CAPITAL_SHIP, 8f);
+        REGCD.put(HullSize.CAPITAL_SHIP, 8.5f);
         REGCD.put(HullSize.CRUISER, 10f);
         REGCD.put(HullSize.DESTROYER, 14f);
         REGCD.put(HullSize.FRIGATE, 18f);
-        REGCD.put(HullSize.FIGHTER, 10f);
+        REGCD.put(HullSize.FIGHTER, 18f);
     }
 
     protected static Map<HullSize, Float> REGMAXSPEED = new HashMap<>();

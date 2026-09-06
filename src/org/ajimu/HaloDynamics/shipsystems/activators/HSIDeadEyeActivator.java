@@ -99,7 +99,7 @@ public class HSIDeadEyeActivator extends MagicSubsystem {
 
     @Override
     public int getOrder() {
-        return 1000;
+        return 30;
     }
 
     @Override

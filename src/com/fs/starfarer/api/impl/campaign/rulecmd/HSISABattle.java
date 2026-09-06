@@ -4,11 +4,9 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.FleetEncounterContextPlugin.DataForEncounterSide;
 import com.fs.starfarer.api.campaign.FleetEncounterContextPlugin.FleetMemberData;
-import com.fs.starfarer.api.campaign.listeners.ListenerUtil;
 import com.fs.starfarer.api.campaign.rules.MemKeys;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.MutableCharacterStatsAPI;
-import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.combat.BattleCreationContext;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
@@ -174,30 +172,6 @@ public class HSISABattle extends BaseCommandPlugin {
                                 memory.unset("$hasDefenders");
                                 memory.unset("$defenderFleet");
                                 memory.set("$defenderFleetDefeated", true);
-                                DataForEncounterSide data = context.getDataFor(Global.getSector().getPlayerFleet());
-                                List<FleetMemberData> loss = data.getOwnCasualties();
-                                List<FleetMemberAPI> lossM = new ArrayList<>();
-                                for (FleetMemberData m : loss) {
-                                    // if (m.getMember().getStatus().getNumStatuses() <= 1) {
-                                    lossM.add(m.getMember());
-                                    // }
-                                }
-                                HSISAFEContext.recoverShips(lossM, context, player, defenders);
-                                ListenerUtil.reportShipsRecovered(lossM, dialog);
-                                // 恢复AI核心军官
-                                for (FleetMemberAPI member : lossM) {
-                                    if (member.getCaptain() != null && 
-                                            member.getCaptain().getMemoryWithoutUpdate().contains("$aiCoreIdForRecovery")) {
-                                        String aiCoreId = member.getCaptain().getMemoryWithoutUpdate()
-                                                .getString("$aiCoreIdForRecovery");
-                                        AICoreOfficerPlugin plugin = Misc.getAICoreOfficerPlugin(aiCoreId);
-                                        if (plugin != null) {
-                                            PersonAPI aiCoreCaptain = plugin.createPerson(aiCoreId, "player", new Random());
-                                            member.setCaptain(aiCoreCaptain);
-                                        }
-                                    }
-                                }
-
                                 int level = Global.getSector().getMemoryWithoutUpdate().getInt("$HSISALevelTraining");
                                 Global.getSector().getMemoryWithoutUpdate().set("$HSISALevelTraining", level + 1);
 
@@ -443,30 +417,6 @@ public class HSISABattle extends BaseCommandPlugin {
                                 memory.unset("$hasDefenders");
                                 memory.unset("$defenderFleet");
                                 memory.set("$defenderFleetDefeated", true);
-                                DataForEncounterSide data = context.getDataFor(Global.getSector().getPlayerFleet());
-                                List<FleetMemberData> loss = data.getOwnCasualties();
-                                List<FleetMemberAPI> lossM = new ArrayList<>();
-                                for (FleetMemberData m : loss) {
-                                    // if (m.getMember().getStatus().getNumStatuses() <= 1) {
-                                    lossM.add(m.getMember());
-                                    // }
-                                }
-                                HSISAFEContext.recoverShips(lossM, context, player, defenders);
-                                ListenerUtil.reportShipsRecovered(lossM, dialog);
-                                // 恢复AI核心军官
-                                for (FleetMemberAPI member : lossM) {
-                                    if (member.getCaptain() != null && 
-                                            member.getCaptain().getMemoryWithoutUpdate().contains("$aiCoreIdForRecovery")) {
-                                        String aiCoreId = member.getCaptain().getMemoryWithoutUpdate()
-                                                .getString("$aiCoreIdForRecovery");
-                                        AICoreOfficerPlugin plugin = Misc.getAICoreOfficerPlugin(aiCoreId);
-                                        if (plugin != null) {
-                                            PersonAPI aiCoreCaptain = plugin.createPerson(aiCoreId, "player", new Random());
-                                            member.setCaptain(aiCoreCaptain);
-                                        }
-                                    }
-                                }
-
                                 int level = Global.getSector().getMemoryWithoutUpdate().getInt("$HSISALevelHard");
                                 Global.getSector().getMemoryWithoutUpdate().set("$HSISALevelHard", level + 1);
 
@@ -625,30 +575,6 @@ public class HSISABattle extends BaseCommandPlugin {
                                 memory.unset("$hasDefenders");
                                 memory.unset("$defenderFleet");
                                 memory.set("$defenderFleetDefeated", true);
-                                DataForEncounterSide data = context.getDataFor(Global.getSector().getPlayerFleet());
-                                List<FleetMemberData> loss = data.getOwnCasualties();
-                                List<FleetMemberAPI> lossM = new ArrayList<>();
-                                for (FleetMemberData m : loss) {
-                                    // if (m.getMember().getStatus().getNumStatuses() <= 1) {
-                                    lossM.add(m.getMember());
-                                    // }
-                                }
-                                HSISAFEContext.recoverShips(lossM, context, player, defenders);
-                                ListenerUtil.reportShipsRecovered(lossM, dialog);
-                                // 恢复AI核心军官
-                                for (FleetMemberAPI member : lossM) {
-                                    if (member.getCaptain() != null && 
-                                            member.getCaptain().getMemoryWithoutUpdate().contains("$aiCoreIdForRecovery")) {
-                                        String aiCoreId = member.getCaptain().getMemoryWithoutUpdate()
-                                                .getString("$aiCoreIdForRecovery");
-                                        AICoreOfficerPlugin plugin = Misc.getAICoreOfficerPlugin(aiCoreId);
-                                        if (plugin != null) {
-                                            PersonAPI aiCoreCaptain = plugin.createPerson(aiCoreId, "player", new Random());
-                                            member.setCaptain(aiCoreCaptain);
-                                        }
-                                    }
-                                }
-
                                 int level = Global.getSector().getMemoryWithoutUpdate().getInt("$HSISA_LastAdventureReached");
                                 if(level<15) {
                                     Global.getSector().getMemoryWithoutUpdate().set("$HSISA_LastAdventureReached", level + 1);

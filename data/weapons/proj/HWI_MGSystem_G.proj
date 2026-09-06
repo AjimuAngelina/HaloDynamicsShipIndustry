@@ -17,5 +17,6 @@
 	"pixelsPerTexel":5.0,
 	"bulletSprite":"graphics/missiles/shell_large_blue.png",
 	#"bulletSprite":"",
+	"onFireEffect":"org.ajimu.HaloDynamics.weapons.scripts.HWIThreatAnalysisPDEffect",
 	"onHitEffect":"org.ajimu.HaloDynamics.weapons.scripts.proj.HWIDualityOnHit",
 }

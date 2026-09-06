@@ -83,6 +83,8 @@
             "HSI_HPSID_Operator": "graphics/portraits/IP/HSI_HPSID_Operator.png",
             "HSI_Stalker_Officer": "graphics/portraits/IP/HSI_Stalker_Officer.png",
             "HSI_Salvation": "graphics/portraits/IP/HSI_Salvation.png",
+            "HSI_Villius_Dean": "graphics/portraits/IP/HSI_VilliusDean.png",
+            "HSI_Siran": "graphics/portraits/IP/HSI_Siran.png",
 
             "HSI01": "graphics/portraits/portraits_HSI_01.png",
             "HSI03":"graphics/portraits/portraits_HSI_03.png",
@@ -112,7 +114,15 @@
             "HSI_Minion":"graphics/illustrations/HSI_Minion.png",
             "HSI_Wanderer": "graphics/illustrations/HSI_Wanderer.png",
             "HSI_TTMission_Bar": "graphics/illustrations/story/HSI_TTMission_Bar.png",
-            "HSI_TTMission_Department": "graphics/illustrations/story/HSI_TTMission_Department.png"
+            "HSI_TTMission_Department": "graphics/illustrations/story/HSI_TTMission_Department.png",
+            "HSI_TC2_Morning":"graphics/illustrations/story/HSI_TC2_Morning.png",
+            "HSI_TC2_Study":"graphics/illustrations/story/HSI_TC2_Study.png",
+            "HSI_TC2_Study2":"graphics/illustrations/story/HSI_TC2_Study2.png",
+            "HSI_TC2_Lib":"graphics/illustrations/story/HSI_TC2_Lib.png",
+            "HSI_TC2_Room":"graphics/illustrations/story/HSI_TC2_Room.png",
+            "HSI_TC2_DownStair":"graphics/illustrations/story/HSI_TC2_DownStair.png",
+            "HSI_TC2_Door":"graphics/illustrations/story/HSI_TC2_Door.png",
+            "HSI_TC2_End":"graphics/illustrations/story/HSI_TC2_End.png"
         },
         "HSI_BG": {
             "cloud": "graphics/backgrounds/HSI_TTMission_Atom0.png",

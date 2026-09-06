@@ -42,13 +42,15 @@ public class HSITC1Orders extends BaseCommandPlugin {
 
                 PlanetAPI planet = HSITC1Generator.getPlanet();
 
-                if (planet != null) {
+                if (planet == null) return false;
+
+                if (!Global.getSector().getIntelManager().hasIntelOfClass(HSITC1Intel.class)) {
                     HSITC1Intel intel = new HSITC1Intel();
                     if (!intel.isDone()) {
                         Global.getSector().getIntelManager().addIntel(intel, false, text);
-                        success = true;
                     }
                 }
+                success = true;
                 String icon = Global.getSettings().getSpriteName("intel", "red_planet");
                 Set<String> tags = new LinkedHashSet<String>();
                 tags.add(Tags.INTEL_MISSIONS);
@@ -73,6 +75,7 @@ public class HSITC1Orders extends BaseCommandPlugin {
                 String reason = "";
                 if(params.size()>1) reason = params.get(1).getString(memoryMap);
                 Misc.makeUnimportant(dialog.getInteractionTarget(),reason);
+                break;
             default:
         }
         return success;

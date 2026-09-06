@@ -3,6 +3,34 @@
       
 	},
 	"campaign":{
+		"HSI_Crisis_Name":"光环动力报复行动",
+		"HSI_Crisis_BattleFactor":"与光环动力舰队交战",
+		"HSI_Crisis_BattleFactorTooltip":"玩家舰队与光环动力舰队发生交战；增加量取决于参战舰队规模。",
+		"HSI_Crisis_RelationshipFactor":"与光环动力的关系",
+		"HSI_Crisis_RelationshipTooltip":"敌对时每月增加少量进度；关系达到冷淡或更高时每月减少少量进度。",
+		"HSI_Crisis_LowFleetName":"光环动力复仇舰队",
+		"HSI_Crisis_HighFleetName":"光环动力惩戒舰队",
+		"HSI_Crisis_LowPursuitAction":"追踪玩家舰队",
+		"HSI_Crisis_HighOutboundAction":"前往摧毁 %s",
+		"HSI_Crisis_HighReturnAction":"返回 Intrusion",
+		"HSI_Crisis_LowBullet":"光环动力正在组织一支复仇舰队",
+		"HSI_Crisis_HighBullet":"光环动力正在组织一支殖民地惩戒舰队",
+		"HSI_Crisis_LowStageDesc":"光环动力将派出一支只追踪玩家的复仇舰队。舰队出发后，本轮危机立即结束。",
+		"HSI_Crisis_HighStageDesc":"在 Intrusion 遭到饱和轰炸后，光环动力将派出特大型舰队摧毁玩家殖民地，随后返回 Intrusion 撤离。",
+		"HSI_Crisis_LowStageTitle":"光环动力复仇行动",
+		"HSI_Crisis_HighStageTitle":"光环动力殖民地惩戒行动",
+
+		"HSI_FearCloud_SystemName":"无光深域",
+		"HSI_FearCloud_FixedFleetName":"恐怖之云",
+		"HSI_FearCloud_PeripheralFleetName":"游离云团",
+		"HSI_FearCloud_PeripheralAction":"在星系边缘盘旋",
+		"HSI_FearCloud_MissionName":"恐怖之云",
+		"HSI_FearCloud_StageGather":"在边缘星系搜寻并收集恐怖之云的活动线索。",
+		"HSI_FearCloud_StageFalseSignal":"调查研究人员识别出的异常信号。",
+		"HSI_FearCloud_StageLocate":"前往已经定位的无光深域。",
+		"HSI_FearCloud_StageInvestigate":"接近并调查固定存在的恐怖之云。",
+		"HSI_FearCloud_StageReturn":"返回光环动力空间桥汇报调查结果。",
+
 		"HSITC0_start":"一位与酒吧显得格格不入的少女坐在角落里，不知为何，似乎没有人注意到她。",
 		"HSITC0_startopt":"走过去，站到她对面",
 		"HSITC0_text0":"你的到来成功地让她从tripad上移开目光。\"贵安， %s 阁下。看起来您终于注意到我了?\"",
@@ -54,6 +82,7 @@
 		"HSISAShipProviderRightClick":"右击以获取",
 		"HSISAShopName":"竞技场兑换",
 		"HSISAShipProviderCost":"消耗点数: ",
+		"HSIStalkerShipProviderCost":"价格：%s",
 		"HSISAShopPicked":"这些物品将花费 %s 竞技场点数，而你现在拥有 %s.",
 
 		"HSISAAdvLevel": "当前进度：",
@@ -68,6 +97,7 @@
 		"HPSIDStageJuniorCoopHL":"津贴",
 		"HPSIDStageSeniorCoop":"提供额外的津贴.",
 		"HPSIDStageDSSS":"解锁深空补给系统的权限.",
+        "HPSIDStageSeniorCoopHL2": "高级合作伙伴津贴",
 		"HPSIDStageDSSSHL":"深空补给系统",
 		"HPSIDStageSSP":"解锁订购精英舰船的权限.",
 		"HPSIDStageSSPHL":"精英舰船",
@@ -146,7 +176,6 @@
         "HSI_ExpectedRealityTravelMission_NextStep": "前往 Kazeron 。",
         "HSI_ExpectedRealityTravelMission_NextStep2": "Kazeron 的事情似乎已经解决了，理事长还有其他事务要在那处理。",
         "HSI_ExpectedRealityTravelMission_NextStep3": "理事长没有责怪你，但她确实有不得不前往Kazeron的理由。",
-        "HSI_ExpectedReality_PerseanCrisis_End":"看起来理事长似乎觉得是举手之劳——她甚至没想起来问你要什么报酬。",
 
 
 		"HSI_TTMission_Name": "和平使命",
@@ -168,7 +197,25 @@
 		"HSI_JuggeranutFleetName": "核心惩戒舰队",
 		"HSI_JuggeranutName": "J-01",
 
-		"HSI_Campaign_Destination":"目标:"
+		"HSI_Campaign_Destination":"目标:",
+
+        "HSI_Villius_ResultAccessDenied": "你尚未获得学院军事服务的使用资格。",
+        "HSI_Villius_ResultInvalidDuration": "所选训练时长无效。",
+        "HSI_Villius_ResultOfficerIneligible": "该军官当前不符合课程条件，或已经不在你的舰队中。",
+        "HSI_Villius_ResultTransferFailed": "学院未能安全接收该军官，操作已经取消。",
+        "HSI_Villius_ResultTrainingStarted": "军官已经转入学院，持续托管训练正式开始。",
+        "HSI_Villius_ResultInsufficientCredits": "你的星币不足以支付500000星币的进阶费用。",
+        "HSI_Villius_ResultNoSkillAvailable": "该军官当前没有可供进阶添加的合法技能。",
+        "HSI_Villius_ResultAdvancementStarted": "进阶费用已经支付，军官将在学院中接受十二个月训练。",
+        "HSI_Villius_ResultTrainingStopped": "后续训练已经停止，军官现在等待领取；领取前仍会产生托管费。",
+        "HSI_Villius_ResultOfficerNotReady": "该军官尚未完成课程，或托管记录无法正常读取。",
+        "HSI_Villius_ResultDuplicateOfficer": "玩家舰队中已经存在同一名军官，学院拒绝创建重复人员。",
+        "HSI_Villius_ResultOfficerReturned": "军官已经返回你的舰队，并处于未分配状态。",
+        "HSI_Villius_ResultNoCadet": "当前没有可以招募的实习军官候选人。",
+        "HSI_Villius_ResultOfficerLimit": "你的常规军官数量已达到上限，请先腾出一个名额。",
+        "HSI_Villius_ResultCadetRecruited": "实习军官已经加入你的舰队。本年度招募名额已使用。",
+        "HSI_Villius_ReportName": "维里乌斯军事学院托管训练费用",
+        "HSI_Villius_CourseReadyMessage": "%s 已完成维里乌斯军事学院的课程，等待你返回学院领取。"
 	},
 	"shipSystem": {
 		"HSIShieldSystem":"护盾系统",
@@ -251,6 +298,8 @@
 
         "HSISoulCatcherFloaty":"缚魂!",
 
+        "HSITideActivated": "大幅降低最大航速，大幅提高机动性、能量武器射程和射速",
+        "HSITideDeActivated": "提高最大航速和幅能耗散，降低能量和实弹武器射速",
 
 		"HSIOutOfRange":"超出范围",
 		"HSINoTarget":"无目标",
@@ -521,6 +570,32 @@
         "HSISentryMedium": "中型",
         "HSISentryLight": "轻型",
 
+        "HSINevrielButtonName": "圣怒升级",
+        "HSINevrielButtonTooltip": "配置圣怒-先进火炮系统的专属升级。单击激活，再次单击取消。",
+        "HSINevrielSpentOP": "当前升级占用 %s 装配点。",
+        "HSINevrielPanelTitle": "圣怒-先进火炮系统",
+        "HSINevrielPanelIntro": "三门内置圣怒共享升级，每门分别计算消耗装配点。装配点不足的项目无法激活。射程与伤害百分比按加法合并，射击间隔倍率按乘法合并。",
+        "HSINevrielOPStatus": "升级占用：%s 装配点    当前可用：%r 装配点",
+        "HSINevrielClearAll": "取消全部升级",
+        "HSINevrielClose": "关闭",
+        "HSINevrielInsufficientOP": "装配点不足",
+        "HSINevrielCurrentUpgrades": "圣怒专属升级",
+        "HSINevrielNoUpgrade": "当前未激活任何专属升级。",
+        "HSINevrielRefitHint": "可在整备界面的菜单中修改配置。",
+
+        "HSINevrielFireControl": "火控增强",
+        "HSINevrielFireControlDesc": "基础射程提高 40%。",
+        "HSINevrielArcInduction": "电弧诱发",
+        "HSINevrielArcInductionDesc": "命中时对目标产生 5 道电弧；每道造成 50 能量伤害与 100 EMP 伤害。",
+        "HSINevrielSuperheavyWarhead": "超重弹头",
+        "HSINevrielSuperheavyWarheadDesc": "伤害降低 20%，对护盾的最终直接伤害比例提高到 200%。",
+        "HSINevrielFlakAmmunition": "防空弹药",
+        "HSINevrielFlakAmmunitionDesc": "伤害降低 50%，射击间隔缩短 50%。命中时产生 300 su 半径的无友伤爆炸；原命中目标不会被爆炸重复伤害。",
+        "HSINevrielDoubleTap": "双发速射",
+        "HSINevrielDoubleTapDesc": "基础射程减少 10%。每组第一发后的间隔缩短 90%，第二发后的间隔提高 75%。",
+        "HSINevrielChargedShot": "蓄能射击",
+        "HSINevrielChargedShotDesc": "基础射程减少 10%，伤害提高 125%，射击间隔提高 100%。",
+
         "HSIDeadEyeSystemName": "告死鸟",
         "HSIDeadEyeSystemDesc": "伤害减免穿透增加到 %s ，额外增加 %s 伤害。",
 
@@ -534,6 +609,7 @@
 		"HSIClickToChangeDetail":"按住[ %s ]键以展开详细信息",
         "HSI_NoFrigate_Warning": "不能安装在 护卫舰 上",
         "HSI_Restricted_Warning": "必须安装在 光环动力舰船工业 所属的舰船上",
+
 		"HSIHullModSupplement":"备注"
 	},
 	"econ":{

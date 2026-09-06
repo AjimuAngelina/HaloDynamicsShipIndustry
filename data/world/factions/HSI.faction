@@ -43,7 +43,8 @@
     "tags": ["HSI_bp","HSI_Elite_bp"],
     "hulls": [
       "atlas",
-      "prometheus"
+      "prometheus",
+      "HSI_Vision_M"
     ],
   },
   # listing ships here will make the faction mostly use them even if other hulls become available
@@ -232,6 +233,8 @@
             "HSI_TheCommisioner":{"name":"理事长"},
             "HPSIDOperator":{"name":"安全部对外干员"},
             "HSI_ForgeProvider":{"name":"舰船工业及武器工业代理人"},
+            "HSI_Academy_Dean":{"name":"教务长"},
+            "HSI_AgeisSafetyLiaison":{"name":"圣盾安保联络员"}
 		},
   },
   "custom": {

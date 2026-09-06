@@ -23,6 +23,7 @@ import com.fs.starfarer.api.util.IntervalUtil;
 import com.fs.starfarer.api.util.Misc;
 import org.ajimu.HaloDynamics.kit.AjimusUtils;
 import org.ajimu.HaloDynamics.kit.HSII18nUtil;
+import org.ajimu.HaloDynamics.scripts.HSIWaveAdmiralProfile;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.*;
@@ -280,6 +281,9 @@ public class HSIDreadnought {
         fleet.getMemoryWithoutUpdate().set(MemFlags.FLEET_INTERACTION_DIALOG_CONFIG_OVERRIDE_GEN,
                 new HSIDreadnoughtFIDConfig());
         fleet.getMemoryWithoutUpdate().set("$HSI_BossProtection",true);
+        fleet.getMemoryWithoutUpdate().set(
+                HSIWaveAdmiralProfile.MEMORY_KEY,
+                HSIWaveAdmiralProfile.DREADNOUGHT_PROFILE_ID);
 
         fleet.addAssignment(FleetAssignment.DEFEND_LOCATION,rock,1000000f);
 

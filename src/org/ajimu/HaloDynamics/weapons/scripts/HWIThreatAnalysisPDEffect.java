@@ -8,6 +8,8 @@ import com.fs.starfarer.api.combat.OnFireEffectPlugin;
 import com.fs.starfarer.api.combat.WeaponAPI;
 
 import org.ajimu.HaloDynamics.ai.HSIThreatSharedData;
+import org.ajimu.HaloDynamics.ai.HSIPDCoordinator;
+import org.ajimu.HaloDynamics.ai.HSIPDCoordinator.Profile;
 
 public class HWIThreatAnalysisPDEffect implements OnFireEffectPlugin{
 
@@ -17,6 +19,7 @@ public class HWIThreatAnalysisPDEffect implements OnFireEffectPlugin{
             AutofireAIPlugin ai = weapon.getShip().getWeaponGroupFor(weapon).getAutofirePlugin(weapon);
             CombatEntityAPI target = ai.getTargetMissile()!=null?ai.getTargetMissile():ai.getTargetShip();
             HSIThreatSharedData.addProjAuto(proj, target);
+            HSIPDCoordinator.getInstance().registerProjectile(proj,target,Profile.DUALITY_GUN);
         }
     }
     

@@ -4,6 +4,7 @@
   "type": "ENERGY",
   "size": "LARGE",
   "everyFrameEffect": "org.ajimu.HaloDynamics.weapons.scripts.beam.HSIScatterBeamEveryFrameEffect",
+  "beamEffect": "org.ajimu.HaloDynamics.weapons.scripts.beam.HSIMoltenBeamEffect",
   "collisionClass": "RAY",
   "collisionClassByFighter": "RAY_FIGHTER",
   "turretSprite": "graphics/weapons/HWI_rift_cascade_turret_base.png",

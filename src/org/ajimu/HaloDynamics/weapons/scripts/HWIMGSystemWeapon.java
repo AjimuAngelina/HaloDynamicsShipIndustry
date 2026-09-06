@@ -1,10 +1,10 @@
 package org.ajimu.HaloDynamics.weapons.scripts;
 
 import com.fs.starfarer.api.combat.*;
-import org.ajimu.HaloDynamics.ai.HSIAutoFirePlugins.HSIAutoFireShipData;
-import org.ajimu.HaloDynamics.ai.HSIAutoFirePlugins.HSIAutoFireTargetingUnitData;
+import org.ajimu.HaloDynamics.ai.HSIPDCoordinator;
+import org.ajimu.HaloDynamics.ai.HSIPDCoordinator.Profile;
+import org.ajimu.HaloDynamics.ai.HSIPDCoordinator.TargetSolution;
 import org.ajimu.HaloDynamics.ai.HSIThreatSharedData;
-import org.ajimu.HaloDynamics.kit.HSIAIUtils;
 import org.ajimu.HaloDynamics.kit.HSIExtraAmmoTracker;
 import org.lazywizard.lazylib.VectorUtils;
 import org.lwjgl.util.vector.Vector2f;
@@ -14,13 +14,10 @@ import java.util.*;
 public class HWIMGSystemWeapon implements EveryFrameWeaponEffectPlugin {
     public static final String DATA_KEY = "HSIThreatSharedData";
     private boolean init = true;
-    private boolean AIControl = false;
     private ShipAPI ship;
     private HWIMGSystemData data;
     private HSIExtraAmmoTracker ammoTracker;
-    private ShipAPI targetShip;
-    private MissileAPI targetMissile;
-    private HSIAutoFireShipData shipData;
+    private HSIPDCoordinator coordinator;
     public void advance(float amount, CombatEngineAPI engine, WeaponAPI weapon) {
         if(init){
             init = init(weapon);
@@ -29,40 +26,10 @@ public class HWIMGSystemWeapon implements EveryFrameWeaponEffectPlugin {
         ammoTracker.advance(amount);
         if(weapon.isDisabled()||ship.getFluxTracker().isOverloadedOrVenting()||!ship.isAlive()||ship.isHoldFire()||
         (ship.getPhaseCloak()!=null&&!ship.getPhaseCloak().getSpecAPI().isFiringAllowed()&&ship.getPhaseCloak().isActive())) return;
-        if(!ammoTracker.isAvailable()) return;
-        if(weapon.getCooldownRemaining()<=0&&((targetShip==null||!targetShip.isAlive())&&(targetMissile==null||targetMissile.isExpired()||!engine.isEntityInPlay(targetMissile)))) {
-            int num = 4;
-            List<HSIAutoFireTargetingUnitData> datas = new ArrayList<>();
-            datas.addAll(shipData.getBestTargetingDataInRange(num, HSIAutoFireShipData.TYPE.MISSILE, data.getRange()));
-            datas.addAll(shipData.getBestTargetingDataInRange(num, HSIAutoFireShipData.TYPE.FIGHTER, data.getRange()));
-            Collections.sort(datas, new HSIAutoFireTargetingUnitData.HSIAutoFireTargetingUnitDataScoreComparator());
-            HSIAutoFireTargetingUnitData chosen = null;
-            for (HSIAutoFireTargetingUnitData d : datas) {
-                if (HSIAIUtils.isAcceptableAimLocation(d.getTarget().getLocation(), weapon)) {
-                    chosen = d;
-                    break;
-                }
-            }
-            if (chosen == null) {
-                num = 99;
-                datas.clear();
-            }
-            datas.addAll(shipData.getBestTargetingDataInRange(num, HSIAutoFireShipData.TYPE.MISSILE, weapon.getRange()));
-            datas.addAll(shipData.getBestTargetingDataInRange(num, HSIAutoFireShipData.TYPE.FIGHTER, weapon.getRange()));
-            Collections.sort(datas, new HSIAutoFireTargetingUnitData.HSIAutoFireTargetingUnitDataScoreComparator());
-            for (HSIAutoFireTargetingUnitData d : datas) {
-                if (HSIAIUtils.isAcceptableAimLocation(d.getTarget().getLocation(), weapon)&&!HSIAIUtils.isOverKilled(d.getTarget())) {
-                    chosen = d;
-                    break;
-                }
-            }
-            if (chosen == null) return;
-            if(chosen.getTarget() instanceof MissileAPI){
-                targetMissile = (MissileAPI) chosen.getTarget();
-            }
-            if(chosen.getTarget() instanceof ShipAPI){
-                targetShip = (ShipAPI) chosen.getTarget();
-            }
+        if(!ammoTracker.isAvailable()||ammoTracker.getAmmo()<=0) return;
+        TargetSolution chosen = coordinator.acquireTarget(weapon, Profile.SHORT_RANGE_MISSILE,
+                data.getRange(), data.getProjectileSpeed(), data.getDamage());
+        if(chosen!=null) {
             float facing = weapon.getCurrAngle();
             Vector2f currLoc = new Vector2f(0, 0);
             VectorUtils.rotateAroundPivot(data.getBoundLocation().get(0), new Vector2f(0f, 0f), facing, currLoc);
@@ -74,15 +41,9 @@ public class HWIMGSystemWeapon implements EveryFrameWeaponEffectPlugin {
             ammoTracker.Fire();
             if (msl.getAI() instanceof GuidedMissileAI) {
                 ((GuidedMissileAI) msl.getAI()).setTarget(chosen.getTarget());
-                if (chosen.getTarget().getCustomData().containsKey(DATA_KEY)) {
-                    HSIThreatSharedData data = (HSIThreatSharedData) chosen.getTarget().getCustomData().get(DATA_KEY);
-                    data.addProj(msl);
-                }else{
-                    HSIThreatSharedData data = new HSIThreatSharedData(chosen.getTarget());
-                    data.addProj(msl);
-                    chosen.getTarget().setCustomData(DATA_KEY,data);
-                }
             }
+            coordinator.registerProjectile(msl,chosen.getTarget(),Profile.SHORT_RANGE_MISSILE);
+            HSIThreatSharedData.addProjAuto(msl,chosen.getTarget());
         }
     }
 
@@ -91,7 +52,7 @@ public class HWIMGSystemWeapon implements EveryFrameWeaponEffectPlugin {
         data = HWIMGSystemDataProvider.data.get(weapon.getSpec().getWeaponId());
         if(data == null) return true;
         ammoTracker = new HSIExtraAmmoTracker(data.getAmmo(),data.getRegen(),data.getAmmo()/2,data.getCooldown());
-        shipData = HSIAutoFireShipData.getInstance(ship);
+        coordinator = HSIPDCoordinator.getInstance();
         return false;
     }
 
@@ -102,14 +63,21 @@ public class HWIMGSystemWeapon implements EveryFrameWeaponEffectPlugin {
         private String weapon = "";
         private float regen = 1f;
         private float range = 1000f;
+        /** 内置拦截弹用于开火前可达性估算的速度。 */
+        private float projectileSpeed = 500f;
+        /** 内置拦截弹用于火力预留的单发伤害。 */
+        private float damage = 250f;
         private List<Vector2f> boundLocation = new ArrayList<>();
 
-        public HWIMGSystemData(float cooldown,int ammo,String weapon,float regen,float range,List<Vector2f> boundLocation){
+        public HWIMGSystemData(float cooldown,int ammo,String weapon,float regen,float range,float projectileSpeed,
+                              float damage,List<Vector2f> boundLocation){
             setAmmo(ammo);
             setWeapon(weapon);
             setCooldown(cooldown);
             setRegen(regen);
             setRange(range);
+            this.projectileSpeed = projectileSpeed;
+            this.damage = damage;
             this.boundLocation = boundLocation;
         }
 
@@ -156,12 +124,23 @@ public class HWIMGSystemWeapon implements EveryFrameWeaponEffectPlugin {
         public List<Vector2f> getBoundLocation() {
             return boundLocation;
         }
+
+        /** @return 内置拦截弹的预计飞行速度 */
+        public float getProjectileSpeed() {
+            return projectileSpeed;
+        }
+
+        /** @return 内置拦截弹的单发预计伤害 */
+        public float getDamage() {
+            return damage;
+        }
     }
 
     public static class HWIMGSystemDataProvider{
         public static Map<String,HWIMGSystemData> data = new HashMap<>();
         static{
-            data.put("HWI_Duality",new HWIMGSystemData(2f,4,"HWI_MGSystem_M",0.15f,1100f,new ArrayList<Vector2f>(Arrays.asList(new Vector2f(-6,6)))));
+            data.put("HWI_Duality",new HWIMGSystemData(2f,4,"HWI_MGSystem_M",0.15f,1100f,500f,250f,
+                    new ArrayList<Vector2f>(Arrays.asList(new Vector2f(-6,6)))));
         }
     }
 

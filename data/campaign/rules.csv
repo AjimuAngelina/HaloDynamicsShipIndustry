@@ -59,23 +59,31 @@ $faction.id == HSI
 $market.id == HSI_SpaceBridge_Market","AddText ""这座设施上几乎只有科学家和警卫。偶尔也有一些期望能找到优秀合作者的人物到访。"" marketFlavorTextColor
 ",,,
 convCommissionerGreetingRefuse,PickGreeting,"HSIPersonIdentityCheck PersonIsTheCommissioner
+$global.HSIDirectorAway
+$isPerson","$contact_printedFirstReturnGreeting = true 0
+ShowDefaultVisual",秘书委婉地拒绝了你的通讯请求。,cutCommLink:离开,
+convCommissionerGreetingUnintroduced,PickGreeting,"HSIPersonIdentityCheck PersonIsTheCommissioner
+!$global.HSIDirectorAway
 !$global.HSITC0Finished
 $isPerson","$contact_printedFirstReturnGreeting = true 0
-ShowDefaultVisual
-HSIAddDelayedFire convCommissionerGreetingTraitor_test 1.5",理事长并不是那么好预约的，秘书委婉地拒绝了你的请求。,cutCommLink:离开,
+ShowDefaultVisual",理事长并不是那么好预约的，秘书委婉地拒绝了你的请求。,cutCommLink:离开,
 convCommissionerGreetingAccept,PickGreeting,"HSIPersonIdentityCheck PersonIsTheCommissioner
+!$global.HSIDirectorAway
 $global.HSITC0Finished
 !$faction.HSIisTraitor
 $isPerson","$contact_printedFirstReturnGreeting = true 0
 ShowPersonVisual
 FireAll PopulateOptions","""贵安， $playerName 阁下。""",,
 convCommissionerGreetingTraitor,PickGreeting,"HSIPersonIdentityCheck PersonIsTheCommissioner
+!$global.HSIDirectorAway
 $global.HSITC0Finished
 $faction.HSIisTraitor
 !$faction.HSIforgiven
 $isPerson","$contact_printedFirstReturnGreeting = true 0
-HSIAddDelayedFire convCommissionerGreetingTraitor_test 1.5","""贵安， $playerName 阁下。""",,
+ShowPersonVisual
+FireBest HSITraitor","""贵安， $playerName 阁下。您最近好像弄出了不小的动静。""",,
 convCommissionerGreetingTraitor2,PickGreeting,"HSIPersonIdentityCheck PersonIsTheCommissioner
+!$global.HSIDirectorAway
 $global.HSITC0Finished
 $faction.HSIisTraitor
 $faction.HSIforgiven
@@ -121,6 +129,7 @@ HSITraitorTurnOff10M,HSITraitorDealTurnOffOptions,$player.credits < 10000000,Set
 #Common,,,,,,
 HSISA_First,PopulateOptions,"$faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
+!$global.HSIDirectorAway
 $global.HSITC0Finished
 !$global.HSISA_FCFinished
 $isPerson
@@ -133,6 +142,7 @@ $global.HSISALevelTraining = 1
 $global.HSISALevelHard = 1","""那不如我现在开始?""",HSISA_Join:访问群星竞技场,
 HSISA_Greetings,PopulateOptions,"$faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
+!$global.HSIDirectorAway
 $global.HSISA_FCFinished
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner
@@ -333,6 +343,7 @@ HSI_Stalker_Shop,DialogOptionSelected,$option == HSI_Stalker_OpenShop,HSIStalker
 HSI_DirectorRandomTalk_Start,PopulateOptions,"$global.HSITC1AFinished
 $faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
+!$global.HSIDirectorAway
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner",,,HSI_DirectorRandomTalk_Begin:和理事长讨论你的见闻,
 HSI_DirectorRandomTalk_Menu,DialogOptionSelected,$option == HSI_DirectorRandomTalk_Begin,FireAll HSIDirectorRandomTalk,"""$playerName 阁下，这次又有什么新故事？""
@@ -420,6 +431,7 @@ $global.HSITC0Finished = true",,"backToBar:""请来空间桥面谈……这是�
 # 绝望侵染,,,,,,
 HSI_TC1_Start,PopulateOptions,"$faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
+!$global.HSIDirectorAway
 $global.HSITC0Finished
 !$global.HSITC1Accepted
 $isPerson
@@ -506,6 +518,7 @@ HSI_TC1_A_0,PopulateOptions,"$global.HSITC1Finished
 !$global.HSITC1AFinished
 $faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
+!$global.HSIDirectorAway
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner",,,HSI_TC1_A_1:你依稀记得上次来接你的并不是这位秘书……,
 HSI_TC1_A_1,DialogOptionSelected,$option == HSI_TC1_A_1,,"""$playerName $PlayerSirOrMadam ，请您带上回收的实体和我来。""
@@ -536,9 +549,14 @@ $global.HSI_TC1A_JustFinished = true 5","""这是一点安全测试。对您的�
 # 期望现实,,,,,,
 HSI_TC2_Start,PopulateOptions,"$faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
+!$global.HSIDirectorAway
 $global.HSITC1AFinished
 !$global.HSITC2Accepted
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished
+!$global.HSITC2TravelInProgress
 !$global.HSI_TC1A_JustFinished
+HSIStoryCMD canOfferChap2Travel
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner",,,HSI_TC2_1:理事长看起来格外悠闲。,
 HSI_TC2_1_1,DialogOptionSelected,$option == HSI_TC2_1,HSIAddDelayedFire HSI_TC2_1_2 3,"作为""助手""，或者说""助手阁下""，你的一项特权就是可以去理事长办公室逛逛。你时常能听到一些有意思的见闻，但这并不是免费的——有些时候它们会变成一次加班的引子，比如当刚刚理事长谈到她早年间以青年学者的身份出席一场学术会议时和英仙座的几位知名学者为了一桩历史事件争执了一小时的时候，她突然想起了一个名字。随即她从一叠文件中抽出了一份报告，并把它推到了你面前。",,
@@ -568,22 +586,52 @@ HSI_TC2_2_AskedContract,DialogOptionSelected,$option == HSI_TC2_2_Contract,"$Ask
 FireAll HSITC2StartChoice",你不由得怀疑这部分是某种格式合同。和其他部分相比，员工守则看起来和此次行动毫无关系，保密条款复杂而全面，显然不是临时起草的。,,
 HSI_TC2_NoWayEscapeAsked,DialogOptionSelected,$option == HSI_TC2_NoWayEscape,"$AskedEscape = true 0
 FireAll HSITC2StartChoice",理事长 没有说话，只是静静地看着你。,,
-HSI_TC2_Accepted,DialogOptionSelected,$option == HSI_TC2_Accept,"$global.HSITC2Accepted = true
+HSI_TC2_Accepted,DialogOptionSelected,"$option == HSI_TC2_Accept
+$global.HSITC1AFinished
+!$global.HSITC2Accepted
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished
+!$global.HSITC2TravelInProgress
+$market.id == HSI_SpaceBridge_Market
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner
+HSIStoryCMD canOfferChap2Travel","$global.HSITC2Accepted = true
 $global.HSITC2PersonName = Cecilia","""等您准备好了再来找我。""","cutCommLink:也许还有别的事要做
 HSI_TC2_Journey_Start:""现在就可以出发。""",
 HSI_TC2_BeforeJourney_Revisit,PopulateOptions,"$faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
+!$global.HSIDirectorAway
 $global.HSITC1AFinished
 $global.HSITC2Accepted
-!$global.HSITC2Failed
+!$global.HSITC2FailedArriveOnTime
 !$global.HSITC2Finished
+!$global.HSITC2TravelInProgress
+HSIStoryCMD canBeginChap2Travel
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner",,,"HSI_TC2_Journey_Start:""我准备好了，现在可以出发了。""",
-HSI_TC2_Journey_Start,DialogOptionSelected,$option == HSI_TC2_Journey_Start,"HSIStoryCMD beginChap2Travel
-HSIStoryCMD removeDirectorFrom HSI_SpaceBridge_Market","理事长点了点头，""走吧，$playerName 阁下。""","cutCommLink:该出发了
+HSI_TC2_Journey_Start,DialogOptionSelected,"$option == HSI_TC2_Journey_Start
+$global.HSITC1AFinished
+$global.HSITC2Accepted
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished
+!$global.HSITC2TravelInProgress
+$market.id == HSI_SpaceBridge_Market
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner
+!HSIStoryCMD isPLBlockadeOnGoing
+HSIStoryCMD canBeginChap2Travel",HSIStoryCMD beginChap2Travel,"理事长点了点头，""走吧，$playerName 阁下。""","cutCommLink:该出发了
 HSI_TC2_Journey_Start_Extra_Scene:""我还需要做些准备工作。""",
 HSI_TC2_Journey_Start_InPLBlockade,DialogOptionSelected,"$option == HSI_TC2_Journey_Start
+$global.HSITC1AFinished
+$global.HSITC2Accepted
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished
+!$global.HSITC2TravelInProgress
+$market.id == HSI_SpaceBridge_Market
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner
 HSIStoryCMD isPLBlockadeOnGoing
+HSIStoryCMD canBeginChap2Travel
 ",HSIStoryCMD beginChap2Travel,"理事长点了点头。正当她准备和你一起离开时，秘书不动声色地和她说了几句。声音很小，你什么都没听到。
 
 理事长打量了你一眼。等秘书说完，理事长示意秘书离开，""走吧，$playerName阁下。""","cutCommLink:该出发了
@@ -657,21 +705,28 @@ HSI_TC2_Journey_Start_Extra_2_WOD_EXP_1,DialogOptionSelected,$option == HSI_TC2_
 看起来舰桥上的误会进一步加深了。早就从后勤官那里问出舱室在哪的某人溜之大吉，把你留在舰桥接受高级船员们的目光洗礼。",cutCommLink:事已至此，该出发了,
 ,,,,,,
 ,,,,,,
-,,,,,,
 HSI_TC2_OnArrival,MarketPostOpen,"$market.id == kazeron
 $faction.id == persean
 $hasMarket
 $player.transponderOn
 !$faction.isHostile
 !$global.HSITC2FailedArriveOnTime
-!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"Kazeron对你们的到来非常热情——绝非一般人想要的那种热情。你明显感到许多在暗处审视你的眼神，或许你的履历已经摆上了某个安全部门官员的案头。对于你船上这位声名不显的""高级专员""，英仙座联盟显然希望从任何他们能获取的情报中揣测她来访的目的。",,
+!$global.HSITC2Finished
+$global.HSITC2TravelInProgress
+HSIStoryCMD isChap2TravelActive
+!$global.HSITC2ArrivalStarted","$global.HSITC2ArrivalStarted = true
+HSIAddDelayedFire HSI_TC2_3_1 2","Kazeron对你们的到来非常热情——绝非一般人想要的那种热情。你明显感到许多在暗处审视你的眼神，或许你的履历已经摆上了某个安全部门官员的案头。对于你船上这位声名不显的""高级专员""，英仙座联盟显然希望从任何他们能获取的情报中揣测她来访的目的。",,
 HSI_TC2_OnArrival_Hostile,MarketPostOpen,"$market.id == kazeron
 $faction.id == persean
 $hasMarket
 $player.transponderOn
 $faction.isHostile
 !$global.HSITC2FailedArriveOnTime
-!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"你和英仙座联盟结怨已久，原则上他们不会接受你的入港申请。
+!$global.HSITC2Finished
+$global.HSITC2TravelInProgress
+HSIStoryCMD isChap2TravelActive
+!$global.HSITC2ArrivalStarted","$global.HSITC2ArrivalStarted = true
+HSIAddDelayedFire HSI_TC2_3_1 2","你和英仙座联盟结怨已久，原则上他们不会接受你的入港申请。
 
 但是这次例外。因为英仙座联盟的原则本人也不得不批准你船上这位""高级专员""的""私人拜访""。",,
 HSI_TC2_OnArrival_TransponderOff,MarketPostOpen,"$market.id == kazeron
@@ -679,43 +734,151 @@ $faction.id == persean
 $hasMarket
 !$player.transponderOn
 !$global.HSITC2FailedArriveOnTime
-!$global.HSITC2Finished",HSIAddDelayedFire HSI_TC2_3_1 2,"港务局没有怀疑你那""应答器故障""的说辞。理事长对此不置可否。
+!$global.HSITC2Finished
+$global.HSITC2TravelInProgress
+HSIStoryCMD isChap2TravelActive
+!$global.HSITC2ArrivalStarted","$global.HSITC2ArrivalStarted = true
+HSIAddDelayedFire HSI_TC2_3_1 2","港务局没有怀疑你那""应答器故障""的说辞。理事长对此不置可否。
 
 ""英仙座是个自由的地方。""",,
-HSI_TC2_3_1,DialogOptionSelected,$option == HSI_TC2_3_1,"FireAll HSITC2OnArrivalChoice
-HSIStoryCMD addDirectorTo kazeron","本地的光环动力大使馆官员和英仙座联盟的外交官员在港口迎接你们。场面不大，但是官员级别不低，显然英仙座联盟对这位""高级专员""的接待工作还是上了点心的。
+HSI_TC2_3_1,DialogOptionSelected,"$option == HSI_TC2_3_1
+$global.HSITC2ArrivalStarted
+HSIStoryCMD isChap2TravelActive",FireAll HSITC2OnArrivalChoice,"本地的光环动力大使馆官员和英仙座联盟的外交官员在港口迎接你们。场面不大，但是官员级别不低，显然英仙座联盟对这位""高级专员""的接待工作还是上了点心的。
 
 $global.HSITC2PersonName 和他们一一寒暄。你则在一边扮演着随从的角色：眼观鼻鼻观心。简短的交谈过后，$global.HSITC2PersonName 和一部分官员先行离开，一位级别稍低的光环动力官员找上了你。
 
-""$playerName $SirOrMadam，我是光环动力驻Kazeron大使馆的秘书，您可以叫我瓦西里。""他确认了你的名牌，""按照规定，我们可以为您安排交通和住所。您是希望前往我们安排的住所，还是自行处理？""",,
+""$playerName $playerSirOrMadam，我是光环动力驻Kazeron大使馆的秘书，您可以叫我瓦西里。""他确认了你的名牌，""按照规定，我们可以为您安排交通和住所。您是希望前往我们安排的住所，还是自行处理？""",,
 HSI_TC2_3_1_AskAboutCrew,HSITC2OnArrivalChoice,!$AskedCrew,,,"HSI_TC2_OnArrival_AskCrew:""我的船员们怎么办？""",
 HSI_TC2_3_1_AskAboutHotel,HSITC2OnArrivalChoice,,,,"HSI_TC2_OnArrival_GoToHotel:""带我去吧。""",
 HSI_TC2_3_1_AskAboutAlone,HSITC2OnArrivalChoice,,,,"HSI_TC2_OnArrival_Alone:""不用麻烦了，我自己找地方就行。""",
 HSI_TC2_3_1_AskedAboutCrew,DialogOptionSelected,$option == HSI_TC2_OnArrival_AskCrew,"$AskedCrew = true 0
 FireAll HSITC2OnArrivalChoice","瓦西里犹豫片刻，回答道:""专员女士的随员名单里不包括您的船员，我们无法为您的船员也提供住所。""",,
-HSI_TC2_3_1_GoToHotel_1,DialogOptionSelected,$option == HSI_TC2_OnArrival_GoToHotel,,"瓦西里带你办理入住的是Kazeron上的著名的豪华酒店，以奢华的服务和昂贵的价格闻名。光环动力为了这次访问，在此包下了几个楼层，你注意到进进出出的人群中许多明显不像本地人的面孔。
+HSI_TC2_3_1_GoToHotel_1,DialogOptionSelected,"$option == HSI_TC2_OnArrival_GoToHotel
+!HSITC2PLCrisisCMD canOfferDinner",,"瓦西里带你办理入住的是Kazeron上的著名的豪华酒店，以奢华的服务和昂贵的价格闻名。光环动力为了这次访问，在此包下了几个楼层，你注意到进进出出的人群中许多明显不像本地人的面孔。
 
 很快，瓦西里办完了入住手续，递给你一张房卡。""专员女士让我转告您，明天早上0600出发。""
 
 你点点头，表示知道了。",HSI_TC2_DepartureHotel:一夜好梦,
-HSI_TC2_3_1_GoToHotel_2,DialogOptionSelectedNN,"$option == HSI_TC2_OnArrival_GoToHotel
-HSIStoryCMD isPLBlockadeOnGoing",,"瓦西里带你办理入住的是Kazeron上的著名的豪华酒店，以奢华的服务和昂贵的价格闻名。光环动力为了这次访问，在此包下了几个楼层，你注意到进进出出的人群中许多明显不像本地人的面孔。
+HSI_TC2_3_1_GoToHotel_2,DialogOptionSelected,"$option == HSI_TC2_OnArrival_GoToHotel
+HSITC2PLCrisisCMD canOfferDinner",,"瓦西里带你办理入住的是Kazeron上的著名的豪华酒店，以奢华的服务和昂贵的价格闻名。光环动力为了这次访问，在此包下了几个楼层，你注意到进进出出的人群中许多明显不像本地人的面孔。
 
 很快，瓦西里办完了入住手续，递给你一张房卡。""专员女士让我转告您，今晚在这里会有一场宴会。""他谨慎地挑选着字眼，""如果您希望拓展一些人脉，可以出席。""
 
 ""以及，明天早上0600出发。""","HSI_TC2_ShowAtDinner:出席宴会
 HSI_TC2_DepartureHotel:一夜好梦",
 HSI_TC2_3_1_AskedAboutAlone,DialogOptionSelected,$option == HSI_TC2_OnArrival_Alone,,"瓦西里没有强求，他点了点头，然后说道：""专员女士让我转告您，她明天早上0600出发。请您安顿好了告知她住址。""","HSI_TC2_DepartureAlone:""我会的，明天见。""",
+HSITC2PLDinnerStart,DialogOptionSelected,$option == HSI_TC2_ShowAtDinner,,"无论是增加筹码，还是为了某些更进一步的目标，你确实需要一些联盟内部的朋友。理事长的邀请来得恰到好处，你并不想错过这次难得的机会。
+
+晚宴开始得很早，你注意到一些在联盟新闻中常常出现的面孔。这场宴会的主角——毫无疑问，正是让这些大人物都不得不揣测来意的专员女士。她的身边围绕着各式各样的氏族代表、执政官、统领、王公和议员。即使她注意到了你，也只是略微挑了挑眉，没有把那些大人物的注意转移到你身上。
+
+你漫无目的地打量着宴会中的各色人等，思考着该找什么人来解决自己面对的问题。",HSI_TC2_PL_Dinner_LookAround:寻找可以交谈的人,
+HSITC2PLHorusApproachBetrayed,DialogOptionSelected,"$option == HSI_TC2_PL_Dinner_LookAround
+$player.talkedAboutNarcingOnHorusYaribay score:1000",ShowSecondPerson horus_yaribay,"Horus Yaribay出现在你身边。他当然认得你，只是目光里没有半点故人重逢的温度。
+
+""看来我们又不得不合作一次了。""他低声说道，""我们去阳台谈谈。""
+
+你点了点头。",HSI_TC2_PL_Dinner_Balcony:跟上Horus,
+HSITC2PLHorusApproachCompleted,DialogOptionSelected,"$option == HSI_TC2_PL_Dinner_LookAround
+$global.gaATG_missionCompleted
+!$player.talkedAboutNarcingOnHorusYaribay score:200",ShowSecondPerson horus_yaribay,"你很快认出了Horus Yaribay。学院的委托、与至高霸主Daud的联络，以及后来围绕星门发生的一切，让你们早已不需要再次自我介绍。
+
+Yaribay氏族家主从交谈的人群中脱身，来到你身边，低声说道：""看来我们又有共同利益了。我们去阳台谈谈。""
+
+你点了点头。",HSI_TC2_PL_Dinner_Balcony:跟上Horus,
+HSITC2PLHorusApproachKnown,DialogOptionSelected,"$option == HSI_TC2_PL_Dinner_LookAround
+$player.metHorusYaribay
+!$global.gaATG_missionCompleted
+!$player.talkedAboutNarcingOnHorusYaribay score:100",ShowSecondPerson horus_yaribay,"你很快认出了Horus Yaribay。那位Yaribay氏族家主从交谈的人群中脱身，来到你身边，低声说道：""我们去阳台谈谈。""
+
+你点了点头。",HSI_TC2_PL_Dinner_Balcony:跟上Horus,
+HSITC2PLHorusApproachUnknown,DialogOptionSelected,"$option == HSI_TC2_PL_Dinner_LookAround
+!$player.metHorusYaribay
+!$player.talkedAboutNarcingOnHorusYaribay",ShowSecondPerson horus_yaribay,"一位衣着考究的男子来到你身边。他胸前佩戴着Yaribay氏族那枚优雅的鱼形徽记。
+
+""Horus Yaribay。""他只用名字和姓氏完成了介绍，仿佛除此以外的一切都无需说明，""我们去阳台谈谈。""
+
+你点了点头。",HSI_TC2_PL_Dinner_Balcony:跟上Horus,
+HSITC2PLDinnerBalcony,DialogOptionSelected,$option == HSI_TC2_PL_Dinner_Balcony,,"Horus带着你绕开人群，来到了阳台上。这里不容易被监听，是密谋的好地点。
+
+他开门见山：""我听说了联盟对你的封锁。专员女士先前暗示过我，对新兴势力的打压可能让光环动力质疑联盟的自由立场。""","HSI_TC2_PL_Dinner_Blockade:""那恐怕不是打压可以概括的。""
+HSI_TC2_PL_Dinner_Business:""想来那会对Yaribay氏族的生意造成一点影响。""",
+HSITC2PLDinnerReplyBlockade,DialogOptionSelected,$option == HSI_TC2_PL_Dinner_Blockade,"$option = HSI_TC2_PL_Dinner_Proposal 0
+FireBest DialogOptionSelected",Horus不置可否，只是重新打量了你一眼。,,
+HSITC2PLDinnerReplyBusiness,DialogOptionSelected,$option == HSI_TC2_PL_Dinner_Business,"$option = HSI_TC2_PL_Dinner_Proposal 0
+FireBest DialogOptionSelected",Horus没有接茬。你不知道这意味着猜中了，还是他认为这个问题根本不值得回答。,,
+HSITC2PLDinnerProposal,DialogOptionSelected,$option == HSI_TC2_PL_Dinner_Proposal,,"""我希望你知道自己该做什么。""Horus深吸一口气，语速极快地说道，""我们会把你的事情提上议会议程，而你需要接受议会询问。准备好你的陈述、证据和一切可以用来施压的筹码，动员一切你可动员的力量——你知道我在说什么——逼迫Reynard Hannan低头。""
+
+他停顿了一下，""如果成功了，对我们都好。你也知道，不依赖我们，你不可能用政治手段解决你面对的问题。""","HSI_TC2_PL_Dinner_Challenge:""""如果失败了，你们可是跳进火坑了。我怎么相信你不会落井下石？""""",
+HSITC2PLDinnerSchedule,DialogOptionSelected,$option == HSI_TC2_PL_Dinner_Challenge,HSITC2PLCrisisCMD scheduleHearing,"Horus平静地看着你。""我们不过是做一次小小的押宝而已。他会报复，但不会在代价尚未计算清楚前同时得罪我们所有人。不出意外的话，三天后就能进行议会询问，你最好在Kazeron等着。""",HSI_TC2_PL_Dinner_Return:返回宴会,
+HSITC2PLDinnerReturn,DialogOptionSelected,$option == HSI_TC2_PL_Dinner_Return,,"你们先后回到宴会厅。Horus很快消失在联盟权贵中，仿佛刚才的密谈从未发生。
+
+理事长仍然被客人们簇拥着。她遥遥朝你举了一下酒杯，然后继续应付面前那些试图猜测她来意的人。
+
+无论三天后会发生什么，明早0600的行程并没有改变。",HSI_TC2_DepartureHotel:一夜好梦,
+HSITC2PLHearingOption,PopulateOptions,"$isPerson
+$id == reynard_hannan
+$market.id == kazeron
+$global.HSITC2PLHearingScheduled
+!$global.HSITC2PLHearingFinished
+HSITC2PLCrisisCMD isHearingReady
+HSITC2PLCrisisCMD isBlockadeActive",,,1:HSI_TC2_PL_Hearing_Start:出席Yaribay氏族安排的议会询问,
+HSITC2PLHearingCancelledOption,PopulateOptions,"$isPerson
+$id == reynard_hannan
+$market.id == kazeron
+$global.HSITC2PLHearingScheduled
+!$global.HSITC2PLHearingFinished
+HSITC2PLCrisisCMD isHearingReady
+!HSITC2PLCrisisCMD isBlockadeActive",,,1:HSI_TC2_PL_Hearing_Cancelled:询问封锁议题的后续安排,
+HSITC2PLHearingCancelled,DialogOptionSelected,$option == HSI_TC2_PL_Hearing_Cancelled,HSITC2PLCrisisCMD cancelHearing,"你收到了一份措辞客气的通知：由于针对你殖民地的封锁行动已经结束，Yaribay氏族撤回了要求联盟理事会进行询问的议案。
+
+无论那次押宝原本会有怎样的结果，现在都已经没有继续进行的理由。",cutCommLink:结束谈话,
+HSITC2PLHearingStart,DialogOptionSelected,$option == HSI_TC2_PL_Hearing_Start,ShowSecondPerson horus_yaribay,"联盟议会，一个名义上所有成员都能发声，实际上被Kazeron各大氏族掌控着的传声筒。今天的情况略有不同。按照约定，Yaribay氏族将支持你对Reynard Hannan的攻击。
+
+这是一场硬仗。你的陈述不需要Hannan氏族亲自反驳，议会中自有愿意搏上位的人替他们说话。Reynard Hannan好整以暇地看着你，好像在看一场表演。",HSI_TC2_PL_Hearing_Statement:开始陈述,
+HSITC2PLHearingStatement,DialogOptionSelected,$option == HSI_TC2_PL_Hearing_Statement,ShowSecondPerson HSI_TheCommisioner,"不过同样地，你其实也好整以暇地看着他。在Yaribay家主背后、从来不会被大人物们关注的随员位置，正坐着最近风头正盛的光环动力特使。Hannan不会想到这位特使会为你出头——但他确实知道这位特使恐怕来意不善。
+
+你竭尽全力斥责英仙座联盟的行径，而支持封锁的议员总能找到借口粉饰联盟。当一名议员说到：""只要$playerName $playerSirOrMadam加入我们，联盟就能更好地评估如何保护我们之间的贸易往来，也就不必准备这么多海军兵力——""的时候，一个熟悉的女声从Yaribay氏族的席位上响起：
+
+""联盟成员反对。""",HSI_TC2_PL_Hearing_Objection:看向Yaribay氏族的席位,
+HSITC2PLHearingObjection,DialogOptionSelected,$option == HSI_TC2_PL_Hearing_Objection,"$HSITC2PLHearingArguments = true 0
+FireAll PopulateOptions","正在欣赏演出的Reynard注意到Yaribay氏族的代表不知何时换了人。他面无表情，喉结上下动了动。
+
+""这是Yaribay氏族的席位。您代表谁的意思？""
+
+""您可以认为自己正在和理事会对话。Yaribay家主将本次议题的发言权交给了我——以重建我们对联盟的信心。""她委婉地说道，""但今天的事情让我很难认为联盟对于新兴势力，甚至对于联盟内部的小型加盟国，有充分的尊重。""",,
+HSITC2PLHearingLaicailleOption,PopulateOptions,"$HSITC2PLHearingArguments
+$global.gaFC_missionCompleted",,,1:HSI_TC2_PL_Hearing_Laicaille:说出Laicaille的故事,
+HSITC2PLHearingHegemonyOption,PopulateOptions,$HSITC2PLHearingArguments,,,2:HSI_TC2_PL_Hearing_Hegemony:指责联盟的霸权主义行径,
+HSITC2PLHearingLaicaille,DialogOptionSelected,$option == HSI_TC2_PL_Hearing_Laicaille,"unset $HSITC2PLHearingArguments
+$option = HSI_TC2_PL_Hearing_Closing 0
+FireBest DialogOptionSelected","你讲起了Laicaille。联盟情报部门绕过当地政府，把秘密行动和由此引来的风险全部留给这个小型成员政体；当Laicaille终于拒绝继续服从Kazeron时，它的执政官很快被一位Hannan取代。
+
+这不是联盟尊重成员自由的证明，而是Hannan氏族如何对待弱小盟友的范例。",,
+HSITC2PLHearingHegemony,DialogOptionSelected,$option == HSI_TC2_PL_Hearing_Hegemony,"unset $HSITC2PLHearingArguments
+$option = HSI_TC2_PL_Hearing_Closing 0
+FireBest DialogOptionSelected",你继续指责联盟以保护自由为名，对不愿屈服的新兴政体实施经济封锁和军事威胁。如果所谓的自由必须以服从Kazeron为前提，那它就不过是经过修饰的霸权。,,
+HSITC2PLHearingClosing,DialogOptionSelected,$option == HSI_TC2_PL_Hearing_Closing,"ShowPersonVisual
+HSITC2PLCrisisCMD resolveBlockade","理事长朝你点了点头。""与一颗冉冉升起的新星交恶不利于联盟的利益，也很难让我们认为英仙座联盟足够开放和自由。我恐怕不得不在向理事会报告时降低对联盟的评价。""
+
+Reynard沉默了。他可能在思考这位专员到底是基于什么立场，也可能在想她为什么要替你出头，或者更进一步，在考虑Yaribay氏族与光环动力的关系。但这些都不重要了。
+
+他几乎是挤出了一个笑容。""联盟始终尊重所有合作伙伴。既然此次行动已经充分展示了联盟维护星区秩序的决心，也就没必要继续部署舰队了。""
+
+这句话为后续的投票盖棺定论。议程结束，你被工作人员引导离场，理事长朝你笑了笑。
+
+Kazeron的官僚体系以惊人的速度完成了后续全部手续和文书，封锁行动就像从未存在过一样。",cutCommLink:离开联盟议会,
 ,,,,,,
 ,,,,,,
-,,,,,,
-HSI_TC2_3_2_DepartureHotel,DialogOptionSelected,$option == HSI_TC2_DepartureHotel,"$option = HSI_TC2_Visit_Begin
+HSI_TC2_3_2_DepartureHotel,DialogOptionSelected,$option == HSI_TC2_DepartureHotel,"HSITC2PLCrisisCMD closeDinnerOpportunity
+$option = HSI_TC2_Visit_Begin
 FireBest DialogOptionSelected
 ",第二天一早，理事长和你一起出发，目的地是富人区的一幢洋房——足以说明房子主人的地位。离目的地还有几分钟路程的时候，你们检查了仪容，下车往目的地走去。,,
-HSI_TC2_3_2_DepartureAlone,DialogOptionSelected,$option == HSI_TC2_DepartureAlone,"$option = HSI_TC2_Visit_Begin
+HSI_TC2_3_2_DepartureAlone,DialogOptionSelected,$option == HSI_TC2_DepartureAlone,"HSITC2PLCrisisCMD closeDinnerOpportunity
+$option = HSI_TC2_Visit_Begin
 FireBest DialogOptionSelected
 ",第二天一早，瓦西里来到你的住处接你。你和理事长在目的地———富人区的一幢洋房附近会合。重新检查了仪容之后，理事长带着你往目的地走去。,,
-HSI_TC2_3_2_VisitBegin,DialogOptionSelected,$option == HSI_TC2_Visit_Begin,HSIAddDelayedFire HSI_TC2_Visit_1 3,"Kazeron的清晨带着未散的凉意。透过围墙的铁栅栏，洋房里灯火通明，似乎暗示着这座房子已经醒来。
+HSI_TC2_3_2_VisitBegin,DialogOptionSelected,$option == HSI_TC2_Visit_Begin,"HSIAddDelayedFire HSI_TC2_Visit_1 3
+ShowImageVisual HSI_TC2_Morning","Kazeron的清晨带着未散的凉意。透过围墙的铁栅栏，洋房里灯火通明，似乎暗示着这座房子已经醒来。
 
 理事长在大门前停下脚步，她平视着门禁，突然开口说:",,
 HSI_TC2_3_2_Visit_1,DialogOptionSelected,$option == HSI_TC2_Visit_1,HSIAddDelayedFire HSI_TC2_Visit_2 3,"""我上次拜访这里还是十几年前。Tarada，""她停顿了一下，""我好像从来没提过他的名字。Tarada教授那时候已经是位很有名望的学者了，我们那时候对着一个历史问题在会上大吵一架————好在会后我说服了他。很快我们成了朋友，我们讨论历史和未来，经常在书房里一谈就是一个下午。英仙座以前是边缘星区，许多遗迹连可靠的记录都没有，他热衷于去现场考察，毫不顾忌这片星区里的各种危险。""
@@ -728,7 +891,8 @@ HSI_TC2_3_2_Visit_1,DialogOptionSelected,$option == HSI_TC2_Visit_1,HSIAddDelaye
 HSI_TC2_3_2_Visit_2,DialogOptionSelected,$option == HSI_TC2_Visit_2,HSIAddDelayedFire HSI_TC2_Visit_3 3,"很快，一位头发有些灰白的老人打开了门，看起来是这里的管家。得知你们的来意后，管家打开通讯，简单地说了几句，随即热情地说：""教授请你们去书房。""他侧身将你们迎进房门，理事长走在前面，没有回头。
 
 你跟着她身后，打量着这间发生了所谓异常情况的屋子。",,
-HSI_TC2_3_2_Visit_3,DialogOptionSelected,$option == HSI_TC2_Visit_3,FireAll HSITC2VisitDirectorRole,"从右手边的楼梯上楼，转过一个弯就到了书房。Tarada教授坐在椅子上，正等待着你们的到来。
+HSI_TC2_3_2_Visit_3,DialogOptionSelected,$option == HSI_TC2_Visit_3,"FireAll HSITC2VisitDirectorRole
+ShowImageVisual HSI_TC2_Study","从右手边的楼梯上楼，转过一个弯就到了书房。Tarada教授坐在椅子上，正等待着你们的到来。
 
 理事长简单地介绍了你们此行的目的。Tarada教授似乎对此接受良好，欣然接受了你们的帮助，""之前那些小朋友已经试了好几次啦，你们要再试试也没关系。""
 
@@ -737,15 +901,15 @@ HSI_TC2_3_2_Visit_3,DialogOptionSelected,$option == HSI_TC2_Visit_3,FireAll HSIT
 理事长……
 
 ",,
-HSITC2VisitDirectorRoleDescendant,HSITC2VisitDirectorRole,,,,HSI_TC2_Visit_DirectorPlayAs‌Descendant‌:以晚辈的身份回答他。,
-HSITC2VisitDirectorRoleCollegue,HSITC2VisitDirectorRole,,,,HSI_TC2_Visit_DirectorPlayAs‌Collegue‌:以同事的身份回答他。,
-HSITC2VisitDirectorRoleTrue,HSITC2VisitDirectorRole,HSIStoryCMD checkRep HSI_TheCommissioner L 16,,,HSI_TC2_Visit_DirectorPlayAs‌True:以Cecilia本人的身份回答他。,
-HSITC2VisitDirectorRoleDescendantContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAs‌Descendant‌,,"""她老人家现在忙着呢。""理事长俏皮地说，""但仍然关心您这边的情况。听说事情解决的不顺利，就派我们来了。""
+HSITC2VisitDirectorRoleDescendant,HSITC2VisitDirectorRole,,,,HSI_TC2_Visit_DirectorPlayAsDescendant:以晚辈的身份回答他。,
+HSITC2VisitDirectorRoleCollegue,HSITC2VisitDirectorRole,,,,HSI_TC2_Visit_DirectorPlayAsColleague:以同事的身份回答他。,
+HSITC2VisitDirectorRoleTrue,HSITC2VisitDirectorRole,HSIStoryCMD checkRep HSI_TheCommisioner L 16,,,HSI_TC2_Visit_DirectorPlayAsTrue:以Cecilia本人的身份回答他。,
+HSITC2VisitDirectorRoleDescendantContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAsDescendant,,"""她老人家现在忙着呢。""理事长俏皮地说，""但仍然关心您这边的情况。听说事情解决的不顺利，就派我们来了。""
 
 眼见你似乎不好插入对话，理事长示意你自行调查。教授没有阻拦，你得以离开书房。",HSI_TC2_Visit_SearchTheHouse:搜索其他地方,
-HSITC2VisitDirectorRoleCollegueContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAs‌Collegue‌,,"""前辈忙得脱不开身，有好几项研究等着她主持。""理事长露出一个抱歉的笑容，""听说部里没能解决您的麻烦，专门让我来处理。""
+HSITC2VisitDirectorRoleCollegueContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAsColleague,,"""前辈忙得脱不开身，有好几项研究等着她主持。""理事长露出一个抱歉的笑容，""听说部里没能解决您的麻烦，专门让我来处理。""
 
-理事长打开Tripad，提起笔，好像突然想起你似的，""这是我的助手，我想让$HeOrShe在房子里调查一下，同时我再和您确认一下细节，不知道教授您是否方便？""
+理事长打开Tripad，提起笔，好像突然想起你似的，""这是我的助手，我想让$playerHeOrShe在房子里调查一下，同时我再和您确认一下细节，不知道教授您是否方便？""
 
 教授点头同意，眼见理事长开始询问教授各种细节，你离开书房开始调查。",HSI_TC2_Visit_SearchTheHouse:搜索其他地方,
 HSITC2VisitDirectorRoleFakeTrueContinue,DialogOptionSelected,$option == HSI_TC2_Visit_DirectorPlayAsTrue,$awareness = true 0,"""究竟是怎么回事，Tarada。我看了报告，感觉事情比预想中的还要复杂。""理事长的表情有些凝重，""想想我们可能漏掉了什么。""
@@ -755,7 +919,8 @@ HSITC2VisitDirectorRoleFakeTrueContinue,DialogOptionSelected,$option == HSI_TC2_
 ""那我们只能一件件查过去了。""她环顾四周，视线落在你身上，""我来查书房和卧室，$playerName 阁下，你来查其他地方。有什么感觉不对劲的地方就立刻联系我，相信你的直觉。""
 
 教授点了点头，你礼貌地告辞，离开书房去房子里碰碰运气。",HSI_TC2_Visit_SearchTheHouse:搜索其他地方,
-HSITC2VisitSearchTheHouse,DialogOptionSelected,$option == HSI_TC2_Visit_SearchTheHouse,FireAll HSITC2VisitSTHLib,"你随意推开一扇门。这里似乎是一间藏书室，恒温恒湿的空气缺乏人气。
+HSITC2VisitSearchTheHouse,DialogOptionSelected,$option == HSI_TC2_Visit_SearchTheHouse,"FireAll HSITC2VisitSTHLib
+ShowImageVisual HSI_TC2_Lib","你随意推开一扇门。这里似乎是一间藏书室，恒温恒湿的空气缺乏人气。
 
 这里看起来不像有秘密的样子，你决定……",HSI_TC2_Visit_STH_Lib_In:进去,
 HSITC2VisitSearchTheHouseInLib,DialogOptionSelected,$option == HSI_TC2_Visit_STH_Lib_In,"SetStoryOption HSI_TC2_STH_Lib_Call_SP 1 HSIStory25 ui_char_spent_story_point ""保持自我""","藏书室比你想象中要大。直达天花板的书架上摆满了纸质书籍，在如今这个时代更显得奢侈。
@@ -782,7 +947,8 @@ HSITC2VisitSearchTheHouseInLibCall1,DialogOptionSelected,$option == HSI_TC2_STH_
 HSITC2VisitSearchTheHouseOutLib,DialogOptionSelected,$option == HSI_TC2_Visit_STH_Lib_Out,HSIAddDelayedFire HSI_TC2_STH_Bedroom_In 5,"经过藏书室，回廊里的灯暗淡了几分，深邃的走廊显得房子似乎永无尽头，像一头沉默的怪物等待着你。
 
 你用力把这种念头甩出脑海，推开了下一扇门。",,
-HSITC2VisitSearchTheHouseInBedroom,DialogOptionSelected,$option == HSI_TC2_STH_Bedroom_In,FireAll HSITC2VisitSTHBedroom,"这是一间显然不属于Tarada教授的卧室。各种装饰透露着年轻的风格，中性的配色让你摸不清房间主人的性别。
+HSITC2VisitSearchTheHouseInBedroom,DialogOptionSelected,$option == HSI_TC2_STH_Bedroom_In,"FireAll HSITC2VisitSTHBedroom
+ShowImageVisual HSI_TC2_Room","这是一间显然不属于Tarada教授的卧室。各种装饰透露着年轻的风格，中性的配色让你摸不清房间主人的性别。
 
 房子又一次向你发出了邀请：教授一生没有子嗣，你将成为他的继承人。
 
@@ -814,7 +980,7 @@ FireAll HSITC2EndOfSearch","这间房子很希望你留下。
 
 它在维护什么？",,
 HSITC2VisitBackToStudy,HSITC2EndOfSearch,"$whosLife
-$why",,"你需要一个人，一个知道房子里发生了什么的人。
+$why",ShowImageVisual HSI_TC2_Study2,"你需要一个人，一个知道房子里发生了什么的人。
 
 既然幕后主使完全没有现身的意思，恐怕你只能回到书房寻找答案了。
 
@@ -829,13 +995,14 @@ HSITC2VisitAskProf,DialogOptionSelected,$option == HSITC2AskProf,,"教授愣了�
 
 那种呼唤感没有再出现。不知道是它放弃了，还是教授与它无关。
 
-理事长也笑了。你从未见过的大笑。她摇摇头，""$playerName $SirOrMadam，这里没有其他人。""",HSITC2Think:(沉默),
+理事长也笑了。你从未见过的大笑。她摇摇头，""$playerName $playerSirOrMadam，这里没有其他人。""",HSITC2Think:(沉默),
 HSITC2VisitRUN,DialogOptionSelected,$option == HSITC2RUN,,"你没有等到教授的答复。这一切都不重要了。你转过身，把背后仿佛答录机一样的对话丢在书房里。
 
 在你认识到自己所见的一切都是幻景之后，房子的蒙蔽失去了大部分效果。你终于听见一阵嗡鸣，它已经响了很久；房屋里温热的空气逐渐变得冷寂。
 
 你握住嗡鸣着的通讯器，决定把问题重新问一遍。","HSITC2AskDirectorTrue:""这间房子里还有什么人？""",
-HSITC2VisitThink,DialogOptionSelected,$option == HSITC2Think,,"你盯着他们。是什么时候呢？你终于意识到问题出在哪里。
+HSITC2VisitThink,DialogOptionSelected,$option == HSITC2Think,"HSISetPerson TheCommissioner
+ShowPersonVisual","你盯着他们。是什么时候呢？你终于意识到问题出在哪里。
 
 它顺应你的思想，试着让你沉浸在它构造的现实中。但有一个它不熟悉而你足够熟悉的素材，这点破绽足够让你产生违和感。
 
@@ -850,7 +1017,8 @@ HSITC2End3,DialogOptionSelected,$option == HSI_TC2_End_3,HSIAddDelayedFire HSI_T
 HSITC2End4,DialogOptionSelected,$option == HSI_TC2_End_4,,"""闭上眼睛。""",HSI_TC2_End_5:闭上眼睛,
 HSITC2End5,DialogOptionSelected,$option == HSI_TC2_End_5,,"""走到大门。""",HSI_TC2_End_6:走到大门,
 HSITC2End6,DialogOptionSelected,$option == HSI_TC2_End_6,,"""开门。""",HSI_TC2_End_7:开门,
-HSITC2End7,DialogOptionSelected,$option == HSI_TC2_End_7,HSIAddDelayedFire HSI_TC2_End_8 3,"你闭着眼睛，摸索着门把手，终于打开了门。
+HSITC2End7,DialogOptionSelected,$option == HSI_TC2_End_7,"HSIAddDelayedFire HSI_TC2_End_8 3
+ShowImageVisual HSI_TC2_Door","你闭着眼睛，摸索着门把手，终于打开了门。
 
 有些暖意的风吹在你脸上，你睁开眼睛，理事长正站在门外。
 
@@ -865,7 +1033,8 @@ HSITC2End9,DialogOptionSelected,$option == HSI_TC2_End_9,,"""她知道我会叫�
 ""你是对此一无所知的陌生人，她无法阻止你，只能寄希望于你也和她一起沉沦。""
 
 ","HSI_TC2_End_10:""那她的手法太拙劣了。""",
-HSITC2End10,DialogOptionSelected,$option == HSI_TC2_End_10,HSIAddDelayedFire HSI_TC2_End_11 3,"你们重新走上楼。路过书房和藏书室，最终在卧室前停下。理事长最后说了一句:""抱歉，好像又利用了你。""
+HSITC2End10,DialogOptionSelected,$option == HSI_TC2_End_10,"HSIAddDelayedFire HSI_TC2_End_11 3
+ShowImageVisual HSI_TC2_End","你们重新走上楼。路过书房和藏书室，最终在卧室前停下。理事长最后说了一句:""抱歉，好像又利用了你。""
 你没接话。
 
 理事长敲了敲门。过了很久，门打开了。
@@ -891,7 +1060,13 @@ HSITC2EndSilence2,DialogOptionSelected,$option == HSITC2EndSilence2,HSIAddDelaye
 理事长温和地看着她。过了一会，理事长才继续说:""要不要换个地方讨论？""
 
 她向Siran伸出手。",,
-HSITC2EndSilence3,DialogOptionSelected,$option == HSITC2EndSilence3,$global.HSITC2Finished = true,"Siran没有搭理她，穿过你们向楼下走去。
+HSITC2EndSilence3,DialogOptionSelected,"$option == HSITC2EndSilence3
+$global.HSITC2Accepted
+$global.HSITC2TravelInProgress
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished
+HSIStoryCMD isChap2TravelActive","HSIStoryCMD finishChap2
+$global.HSITC2Finished = true","Siran没有搭理她，穿过你们向楼下走去。
 
 理事长摇了摇头，示意你一起出去。",cutCommLink:离开,
 HSITC2EndProf,DialogOptionSelected,$option == HSITC2EndProf,HSIAddDelayedFire HSITC2EndProf2 7,"Siran愤怒的眼神盯住了你。""你又知道些什么，就在这里说他会怎么想。""
@@ -899,7 +1074,13 @@ HSITC2EndProf,DialogOptionSelected,$option == HSITC2EndProf,HSIAddDelayedFire HS
 ""那你就愿意把他变成一个束缚在这里的幽灵吗？他会愿意吗？""你盯着Siran，一字一句地说，""你不会觉得愧对他吗？""
 
 实际上你也不知道自己怎么了。按理说这事和你也没什么关系，或许只是气氛到了，又或者你的确不太满意自己刚刚差点被她困在这里。",,
-HSITC2EndProf2,DialogOptionSelected,$option == HSITC2EndProf2,$global.HSITC2Finished = true,"Siran仿佛受了重击。她握着门框的手无意识地用力，指节泛白。""不……不是这样的。""
+HSITC2EndProf2,DialogOptionSelected,"$option == HSITC2EndProf2
+$global.HSITC2Accepted
+$global.HSITC2TravelInProgress
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished
+HSIStoryCMD isChap2TravelActive","HSIStoryCMD finishChap2
+$global.HSITC2Finished = true","Siran仿佛受了重击。她握着门框的手无意识地用力，指节泛白。""不……不是这样的。""
 
 ""不是……""她好像失去了力气，撑着门的手松开，整个人向前倒去。好在理事长接住了她。
 
@@ -918,14 +1099,22 @@ HSITC2EndWalkAway2,DialogOptionSelected,$option == HSITC2EndWalkAway2,HSIAddDela
 ""抱歉。晚安。""
 
 她没再说什么，继续往楼下走去。你耸了耸肩，追了上去。楼梯上，你们不约而同地加重了脚步。在你们出门的时候，楼梯上响起了第三个人的脚步。",,
-HSITC2EndWalkAway3,DialogOptionSelected,$option == HSITC2EndWalkAway3,"$global.HSITC2Finished = true
-$global.HSITC2JustFinished = true 15","Siran追上了你们。她的表情仍然不太好看，""用不着你来。""
+HSITC2EndWalkAway3,DialogOptionSelected,"$option == HSITC2EndWalkAway3
+$global.HSITC2Accepted
+$global.HSITC2TravelInProgress
+!$global.HSITC2FailedArriveOnTime
+!$global.HSITC2Finished
+HSIStoryCMD isChap2TravelActive","HSIStoryCMD finishChap2
+$global.HSITC2Finished = true","Siran追上了你们。她的表情仍然不太好看，""用不着你来。""
 
 然后小声地，听起来是对着你说的，""对不起。""",cutCommLink:离开,
 ,,,,,,
 #期望现实 后日谈,,,,,,
 HSITC2AStart,PopulateOptions,"$global.HSITC2Finished
 !$global.HSITC2AFinished
+$market.id == HSI_SpaceBridge_Market
+!$global.HSIDirectorAway
+$global.HSITC2DirectorRestored
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner",,,"HSITC2AStart:""你还好吗？""",
 HSITC2A1,DialogOptionSelected,$option == HSITC2AStart,HSIAddDelayedFire HSI_TC2_A_2 2,"她难得看起来有些疲倦，不过还是和你打了招呼:""贵安，$playerName 阁下。我还是不太擅长和小孩子打交道。""
@@ -933,12 +1122,19 @@ HSITC2A1,DialogOptionSelected,$option == HSITC2AStart,HSIAddDelayedFire HSI_TC2_
 ""她看起来可不像小孩子。""她示意你在沙发上坐下，你边走边说着，""怎么说，是恨上你了？""",,
 HSITC2A2,DialogOptionSelected,$option == HSI_TC2_A_2,,"""也不算。""她揉了揉太阳穴，""体检、现实分析、调查报告一样都不能少，大部分内容也不能丢给秘书处处理，即使是我也要忙上一两天。""
 
-""至于她的态度可能是对我影响最小的部分。""","HSITC2A_3:""哦？""",
+""至于她的态度可能是对我影响最小的部分。""","HSI_TC2_A_3:""哦？""",
 HSITC2A3,DialogOptionSelected,$option == HSI_TC2_A_3,,"理事长瞥了你一眼。
 
-""我现在就让秘书计算一下怎么没收你这次行动的工资。""","HSITC2A_4:""不——————————""",
-HSITC2A4,DialogOptionSelected,$option == HSI_TC2_A_4,"AddCommodity credits 400000
-$global.HSITC2AFinished = true","她挥了挥手:""不想写报告就赶紧走。""",cutCommLink:逃离这间低气压的办公室,
+""我现在就让秘书计算一下怎么没收你这次行动的工资。""","HSI_TC2_A_4:""不——————————""",
+HSITC2A4,DialogOptionSelected,"$option == HSI_TC2_A_4
+$global.HSITC2Finished
+!$global.HSITC2AFinished
+$market.id == HSI_SpaceBridge_Market
+$global.HSITC2DirectorRestored
+$isPerson
+HSIPersonIdentityCheck PersonIsTheCommissioner","AddCommodity credits 400000
+$global.HSITC2AFinished = true
+$global.HSITC2AJustFinished = true 30","她挥了挥手:""不想写报告就赶紧走。""",cutCommLink:逃离这间低气压的办公室,
 ,,,,,,
 ,,,,,,
 ,,,,,,
@@ -1127,6 +1323,7 @@ AdjustRepPerson HSI_TheCommisioner FRIENDLY 5","你沉浸在劫后余生的虚�
 ,,,,,,
 HSI_TTMission_After_0,PopulateOptions,"$faction.id == HSI
 $market.id == HSI_SpaceBridge_Market
+!$global.HSIDirectorAway
 $isPerson
 HSIPersonIdentityCheck PersonIsTheCommissioner
 $global.HSI_TTMission_Combat_Finished
@@ -1150,9 +1347,244 @@ $global.HSI_TTMission_Apostle_Got = true","""您会用得上的，$playerName �
 
 好在她很快放弃了这个主意，""去船坞看看吧，$playerName 阁下。""",cutCommLink:去船坞看看,
 #END 和平使命,,,,,,
+,,,,,,
+#BEGIN 维里乌斯军事学院,,,,,,
+VilliusRegistrarGreeting,PickGreeting,"VilliusAcademyCMD isRegistrar score:1000
+$isPerson","VilliusAcademyCMD prepareRegistrar
+FireAll VilliusAcademyMain","""这里是维里乌斯军事学院。学院向英仙座的友好势力开放军事训练服务，为现役军官提供正规化培训。""",,学院教务官入口
+VilliusMainAccessDenied,VilliusAcademyMain,VilliusAcademyCMD noAccess,,学院的军事训练服务只向光环动力的盟友开放。你需要至少达到友好关系。,,主菜单-无权限提示
+VilliusMainTrainingOption,VilliusAcademyMain,VilliusAcademyCMD hasAccess,,,1:HSI_Villius_MainTraining:安排军官参加托管训练,主菜单-普通训练
+VilliusMainAdvancementOption,VilliusAcademyMain,VilliusAcademyCMD hasAccess,,,2:HSI_Villius_MainAdvancement:安排满级军官参加进阶课程,主菜单-军官进阶
+VilliusMainRecruitmentOption,VilliusAcademyMain,VilliusAcademyCMD hasAccess,,,3:HSI_Villius_MainRecruitment:查看本年度实习军官,主菜单-实习军官
+VilliusMainRecordsOption,VilliusAcademyMain,,,,4:HSI_Villius_MainRecords:查看托管军官与领取记录,主菜单-托管记录始终可用
+VilliusMainLeaveOption,VilliusAcademyMain,,,,99:HSI_Villius_Leave:离开学院,主菜单-离开
+VilliusOpenTraining,DialogOptionSelected,$option == HSI_Villius_MainTraining,FireAll VilliusAcademyTrainingPage,,,训练入口
+VilliusOpenAdvancement,DialogOptionSelected,$option == HSI_Villius_MainAdvancement,FireAll VilliusAcademyAdvancementPage,,,进阶入口
+VilliusOpenRecruitment,DialogOptionSelected,$option == HSI_Villius_MainRecruitment,FireAll VilliusAcademyRecruitmentPage,,,招募入口
+VilliusOpenRecords,DialogOptionSelected,$option == HSI_Villius_MainRecords,FireAll VilliusAcademyRecordsPage,,,记录入口
+VilliusBackToMain,DialogOptionSelected,$option == HSI_Villius_Back,"VilliusAcademyCMD clearPending
+VilliusAcademyCMD prepareRegistrar
+FireAll VilliusAcademyMain",,,通用返回主菜单
+VilliusLeave,DialogOptionSelected,$option == HSI_Villius_Leave,DismissDialog,,,离开学院
+VilliusTrainingContent,VilliusAcademyTrainingPage,VilliusAcademyCMD hasAccess,"VilliusAcademyCMD showTrainingCandidates ""%s（等级 %s）"" ""当前没有符合普通训练条件的军官。满级军官、雇佣军和AI核心不能参加。""",托管训练每满30日为军官提供固定 5000 XP，直到军官达到等级上限。军官留在学院期间，每个经济月合计收取 5000 星币托管费，费用会分摊到当月各个经济结算节点。,,普通训练页面
+VilliusTrainingBackOption,VilliusAcademyTrainingPage,,"AddOption 99 HSI_Villius_Back ""返回学院服务菜单""",,,普通训练返回选项
+VilliusTrainingPick,DialogOptionSelected,VilliusAcademyCMD isTrainingPick,"VilliusAcademyCMD selectTrainingOfficer
+VilliusAcademyCMD prepareRegistrar
+FireAll VilliusAcademyTrainingConfirm",该军官将离开你的舰队并由学院持续托管。军官每满30日获得 5000 XP，达到等级上限后停止获得经验；在你亲自领取之前，每个经济月仍会产生合计 5000 星币的托管费。,,训练托管确认页
+VilliusTrainingConfirmOption,VilliusAcademyTrainingConfirm,,,,1:HSI_Villius_ConfirmTraining:确认开始托管训练,训练确认
+VilliusTrainingCancelOption,VilliusAcademyTrainingConfirm,,,,2:HSI_Villius_CancelTraining:取消并返回训练列表,训练取消
+VilliusTrainingConfirmed,DialogOptionSelected,$option == HSI_Villius_ConfirmTraining,"VilliusAcademyCMD startPendingTraining
+VilliusAcademyCMD prepareRegistrar
+FireAll VilliusAcademyMain",,,执行训练报名
+VilliusTrainingCancelled,DialogOptionSelected,$option == HSI_Villius_CancelTraining,"VilliusAcademyCMD clearPending
+FireAll VilliusAcademyTrainingPage",,,取消训练报名
+VilliusAdvancementContent,VilliusAcademyAdvancementPage,VilliusAcademyCMD hasAccess,"VilliusAcademyCMD showAdvancementCandidates ""%s（等级 %s）"" ""当前没有同时满足满级和额外技能条件的军官。""",进阶课程预付 500000 星币，持续 360 日。完成后军官获得一个额外随机技能，并将全部当前战斗技能精英化。,,军官进阶页面
+VilliusAdvancementBackOption,VilliusAcademyAdvancementPage,,"AddOption 99 HSI_Villius_Back ""返回学院服务菜单""",,,进阶返回选项
+VilliusAdvancementSelect,DialogOptionSelected,VilliusAcademyCMD isAdvancementStart,"VilliusAcademyCMD selectAdvancement
+VilliusAcademyCMD prepareRegistrar
+FireAll VilliusAcademyAdvancementConfirm",将立即支付 500000 星币的进阶费用，军官会在学院中停留十二个月。确认继续？,,进阶确认页
+VilliusAdvancementConfirmOption,VilliusAcademyAdvancementConfirm,,,,1:HSI_Villius_ConfirmAdvancement:确认支付并开始进阶,进阶确认
+VilliusAdvancementCancelOption,VilliusAcademyAdvancementConfirm,,,,2:HSI_Villius_CancelAdvancement:取消并返回进阶列表,进阶取消
+VilliusAdvancementConfirmed,DialogOptionSelected,$option == HSI_Villius_ConfirmAdvancement,"VilliusAcademyCMD startPendingAdvancement
+VilliusAcademyCMD prepareRegistrar
+FireAll VilliusAcademyMain",,,执行进阶报名
+VilliusAdvancementCancelled,DialogOptionSelected,$option == HSI_Villius_CancelAdvancement,"VilliusAcademyCMD clearPending
+FireAll VilliusAcademyAdvancementPage",,,取消进阶报名
+VilliusRecordsContent,VilliusAcademyRecordsPage,,"VilliusAcademyCMD showRecords ""%s 正在参加托管训练：已完成 %s 个训练月，累计获得 %s XP。"" ""%s 正在参加进阶课程，预计还需 %s 日。"" ""%s 已经结束课程，正在学院等待领取。普通训练军官在领取前仍会产生托管费。"" ""%s 的学院记录需要检查：%s。"" ""停止 %s 的后续训练"" ""领取 %s"" ""学院当前没有托管你的军官。""",学院当前保存着以下军官记录：,,托管记录页面
+VilliusRecordsBackOption,VilliusAcademyRecordsPage,,"AddOption 99 HSI_Villius_Back ""返回学院服务菜单""",,,记录返回选项
+VilliusStopTrainingSelect,DialogOptionSelected,VilliusAcademyCMD isStopTraining,"VilliusAcademyCMD selectStopTraining
+VilliusAcademyCMD prepareRegistrar
+FireAll VilliusAcademyStopTrainingConfirm",停止后不会结算未完成训练月的经验，军官将等待你领取；在领取之前，学院仍会按照每个经济月 5000 星币收取托管费。,,停止训练确认页
+VilliusStopTrainingConfirmOption,VilliusAcademyStopTrainingConfirm,,,,1:HSI_Villius_ConfirmStopTraining:确认停止后续训练,停止训练确认
+VilliusStopTrainingCancelOption,VilliusAcademyStopTrainingConfirm,,,,2:HSI_Villius_CancelStopTraining:取消并返回托管记录,停止训练取消
+VilliusStopTrainingConfirmed,DialogOptionSelected,$option == HSI_Villius_ConfirmStopTraining,"VilliusAcademyCMD stopPendingTraining
+FireAll VilliusAcademyRecordsPage",,,执行停止训练
+VilliusStopTrainingCancelled,DialogOptionSelected,$option == HSI_Villius_CancelStopTraining,"VilliusAcademyCMD clearPending
+FireAll VilliusAcademyRecordsPage",,,取消停止训练
+VilliusClaimOfficer,DialogOptionSelected,VilliusAcademyCMD isClaim,"VilliusAcademyCMD claimSelected
+FireAll VilliusAcademyRecordsPage",,,领取托管军官
+VilliusRecruitmentContent,VilliusAcademyRecruitmentPage,VilliusAcademyCMD hasAccess,"VilliusAcademyCMD showRecruitment ""实习军官招募尚未开放。"" ""本年度实习军官名额已经使用，下一名候选人预计在 %s 日后出现。"" ""学院无法生成候选人：实习军官首技能池没有有效条目。请检查配置文件。"" ""%s 是学院本年度推荐的三级实习军官。其第一个技能由学院技能池抽取，本次为“%s”。""",,,实习军官页面
+VilliusRecruitmentRecruitOption,VilliusAcademyRecruitmentPage,"VilliusAcademyCMD hasAccess
+VilliusAcademyCMD canRecruitCadet","AddOption 1 HSI_Villius_Recruit ""招募这名实习军官""",,,实习军官招募选项
+VilliusRecruitmentBackOption,VilliusAcademyRecruitmentPage,,"AddOption 99 HSI_Villius_Back ""返回学院服务菜单""",,,实习军官返回选项
+VilliusRecruitmentSelect,DialogOptionSelected,$option == HSI_Villius_Recruit,"VilliusAcademyCMD prepareRegistrar
+FireAll VilliusAcademyRecruitmentConfirm",确认招募这名三级实习军官？本年度名额将在招募后进入冷却。,,招募确认页
+VilliusRecruitmentConfirmOption,VilliusAcademyRecruitmentConfirm,,,,1:HSI_Villius_ConfirmRecruit:确认招募,招募确认
+VilliusRecruitmentCancelOption,VilliusAcademyRecruitmentConfirm,,,,2:HSI_Villius_CancelRecruit:取消并返回候选人页面,招募取消
+VilliusRecruitmentConfirmed,DialogOptionSelected,$option == HSI_Villius_ConfirmRecruit,"VilliusAcademyCMD recruitCadet
+VilliusAcademyCMD prepareRegistrar
+FireAll VilliusAcademyMain",,,执行招募
+VilliusRecruitmentCancelled,DialogOptionSelected,$option == HSI_Villius_CancelRecruit,FireAll VilliusAcademyRecruitmentPage,,,取消招募
+VilliusSiranGreeting,PickGreeting,"VilliusAcademyCMD isSiran score:1000
+$isPerson","VilliusAcademyCMD prepareSiran
+FireAll VilliusAcademySiranPage",,,Siran入口
+VilliusSiranCompleted,VilliusAcademySiranPage,VilliusAcademyCMD siranCompleted,,Siran 已经整理完这次外勤调查的主要资料。学院也因此开放了实习军官推荐名额。,,Siran任务完成
+VilliusSiranInProgress,VilliusAcademySiranPage,VilliusAcademyCMD siranInProgress,,Siran 正在整理你传回的调查数据。她提醒你继续关注任务记录中的下一处目标。,,Siran任务进行中
+VilliusSiranAvailableText,VilliusAcademySiranPage,VilliusAcademyCMD siranCanStart,,Siran 的情绪已经稳定了许多。作为学院聘请的研究员，她正在继续 Tarada 教授留下的研究，并希望你能护送她完成一次与“恐怖之云”有关的外勤调查。,,Siran任务介绍
+VilliusSiranStartOption,VilliusAcademySiranPage,VilliusAcademyCMD siranCanStart,,,1:HSI_Villius_SiranStart:接受 Siran 的外勤调查委托,Siran任务选项
+VilliusSiranLeaveOption,VilliusAcademySiranPage,,,,99:HSI_Villius_Leave:离开学院,Siran离开
+VilliusSiranStart,DialogOptionSelected,$option == HSI_Villius_SiranStart,"VilliusAcademyCMD startSiran ""Siran 把调查资料发送到你的终端，并约定在学院等待你的最终报告。"" ""当前无法建立调查任务。任务可能已经存在，或必要的地点尚未生成。""
+VilliusAcademyCMD prepareSiran
+FireAll VilliusAcademySiranPage",,,启动Siran任务
+#END 维里乌斯军事学院,,,,,,
 #END 支线,,,,,,
 #END 剧情,,,,,,
 ,,,,,,
+# TC2 联盟封锁支线 DEV 调试菜单,,,,,,
+HSITC2PLDevOpenAtSpaceBridge,PopulateOptions,"$global.isDevMode
+!$isPerson
+$market.id == HSI_SpaceBridge_Market",SetOptionColor HSI_TC2_PL_DEV_Open gray,,290:HSI_TC2_PL_DEV_Open:>> (dev) TC2 联盟封锁支线调试,仅 DEV 模式显示
+HSITC2PLDevOpenAtKazeron,PopulateOptions,"$global.isDevMode
+!$isPerson
+$market.id == kazeron",SetOptionColor HSI_TC2_PL_DEV_Open gray,,290:HSI_TC2_PL_DEV_Open:>> (dev) TC2 联盟封锁支线调试,仅 DEV 模式显示
+HSITC2PLDevOpenAtPlayerMarket,PopulateOptions,"$global.isDevMode
+!$isPerson
+$hasMarket
+$market.isPlayerOwned",SetOptionColor HSI_TC2_PL_DEV_Open gray,,290:HSI_TC2_PL_DEV_Open:>> (dev) TC2 联盟封锁支线调试,仅 DEV 模式显示
+HSITC2PLDevOpenAtCommissioner,PopulateOptions,"$global.isDevMode
+!$global.HSIDirectorAway
+$isPerson
+$id == HSI_TheCommisioner",SetOptionColor HSI_TC2_PL_DEV_Open gray,,290:HSI_TC2_PL_DEV_Open:>> (dev) TC2 联盟封锁支线调试,仅 DEV 模式显示
+HSITC2PLDevOpenAtReynard,PopulateOptions,"$global.isDevMode
+$isPerson
+$id == reynard_hannan",SetOptionColor HSI_TC2_PL_DEV_Open gray,,290:HSI_TC2_PL_DEV_Open:>> (dev) TC2 联盟封锁支线调试,仅 DEV 模式显示
+HSITC2PLDevOpen,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Open,"HSITC2PLDevCMD showStatus
+FireAll HSITC2PLDevRootOptions",,,打开调试根菜单
+HSITC2PLDevRootStatus,HSITC2PLDevRootOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_Status gray,,1:HSI_TC2_PL_DEV_Status:刷新并显示完整状态,根菜单
+HSITC2PLDevRootStory,HSITC2PLDevRootOptions,$global.isDevMode,,,2:HSI_TC2_PL_DEV_Story:TC2 任务前提与行程,根菜单
+HSITC2PLDevRootCharacters,HSITC2PLDevRootOptions,$global.isDevMode,,,3:HSI_TC2_PL_DEV_Characters:Horus 与学院文本条件,根菜单
+HSITC2PLDevRootBranch,HSITC2PLDevRootOptions,$global.isDevMode,,,4:HSI_TC2_PL_DEV_Branch:封锁支线状态与节点,根菜单
+HSITC2PLDevRootCrisis,HSITC2PLDevRootOptions,$global.isDevMode,,,5:HSI_TC2_PL_DEV_Crisis:真实联盟殖民地危机,根菜单
+HSITC2PLDevRootAudit,HSITC2PLDevRootOptions,$global.isDevMode,,,6:HSI_TC2_PL_DEV_Audit:结局基线与审计,根菜单
+HSITC2PLDevRootLeave,HSITC2PLDevRootOptions,$global.isDevMode,,,99:HSI_TC2_PL_DEV_Leave:返回当前交互,根菜单
+HSITC2PLDevStatusSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Status,"HSITC2PLDevCMD showStatus
+FireAll HSITC2PLDevRootOptions",,,刷新状态
+HSITC2PLDevStorySelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Story,FireAll HSITC2PLDevStoryOptions,,,打开任务前提菜单
+HSITC2PLDevCharactersSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Characters,FireAll HSITC2PLDevCharacterOptions,,,打开角色条件菜单
+HSITC2PLDevBranchSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Branch,FireAll HSITC2PLDevBranchOptions,,,打开支线状态菜单
+HSITC2PLDevCrisisSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Crisis,FireAll HSITC2PLDevCrisisOptions,,,打开真实危机菜单
+HSITC2PLDevAuditSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Audit,FireAll HSITC2PLDevAuditOptions,,,打开审计菜单
+HSITC2PLDevLeaveSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Leave,FireAll PopulateOptions,,,返回当前交互
+HSITC2PLDevStoryOffer,HSITC2PLDevStoryOptions,$global.isDevMode,,,1:HSI_TC2_PL_DEV_StoryOffer:预设为 TC2 可接取,任务前提菜单
+HSITC2PLDevStoryDeparture,HSITC2PLDevStoryOptions,$global.isDevMode,,,2:HSI_TC2_PL_DEV_StoryDeparture:预设为合同已接受、待出发,任务前提菜单
+HSITC2PLDevStoryStart,HSITC2PLDevStoryOptions,$global.isDevMode,,,3:HSI_TC2_PL_DEV_StoryStart:立即创建真实 TC2 行程,任务前提菜单
+HSITC2PLDevStoryClear,HSITC2PLDevStoryOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_StoryClear gray,,4:HSI_TC2_PL_DEV_StoryClear:清理行程并恢复可接取状态,任务前提菜单
+HSITC2PLDevStoryBack,HSITC2PLDevStoryOptions,$global.isDevMode,,,99:HSI_TC2_PL_DEV_Root:返回调试根菜单,任务前提菜单
+HSITC2PLDevStoryOfferSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_StoryOffer,"HSITC2PLDevCMD prepareOffer
+FireAll HSITC2PLDevStoryOptions",,,设置可接取
+HSITC2PLDevStoryDepartureSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_StoryDeparture,"HSITC2PLDevCMD prepareDeparture
+FireAll HSITC2PLDevStoryOptions",,,设置待出发
+HSITC2PLDevStoryStartSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_StoryStart,"HSITC2PLDevCMD startTravel
+FireAll HSITC2PLDevStoryOptions",,,创建真实行程
+HSITC2PLDevStoryClearSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_StoryClear,"HSITC2PLDevCMD clearTravel
+FireAll HSITC2PLDevStoryOptions",,,清理行程
+HSITC2PLDevRootSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Root,FireAll HSITC2PLDevRootOptions,,,返回根菜单
+HSITC2PLDevCharacterUnknown,HSITC2PLDevCharacterOptions,$global.isDevMode,,,1:HSI_TC2_PL_DEV_HorusUnknown:Horus：从未见过,角色条件菜单
+HSITC2PLDevCharacterKnown,HSITC2PLDevCharacterOptions,$global.isDevMode,,,2:HSI_TC2_PL_DEV_HorusKnown:Horus：见过但未完成学院线,角色条件菜单
+HSITC2PLDevCharacterCompleted,HSITC2PLDevCharacterOptions,$global.isDevMode,,,3:HSI_TC2_PL_DEV_HorusCompleted:Horus：已完成启动星门,角色条件菜单
+HSITC2PLDevCharacterBetrayed,HSITC2PLDevCharacterOptions,$global.isDevMode,,,4:HSI_TC2_PL_DEV_HorusBetrayed:Horus：曾经告发,角色条件菜单
+HSITC2PLDevCharacterAcademyOn,HSITC2PLDevCharacterOptions,$global.isDevMode,,,5:HSI_TC2_PL_DEV_AcademyOn:学院：允许 Laicaille 论据,角色条件菜单
+HSITC2PLDevCharacterAcademyOff,HSITC2PLDevCharacterOptions,$global.isDevMode,,,6:HSI_TC2_PL_DEV_AcademyOff:学院：隐藏 Laicaille 论据,角色条件菜单
+HSITC2PLDevCharacterBack,HSITC2PLDevCharacterOptions,$global.isDevMode,,,99:HSI_TC2_PL_DEV_Root:返回调试根菜单,角色条件菜单
+HSITC2PLDevHorusUnknownSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_HorusUnknown,"HSITC2PLDevCMD setHorus UNKNOWN
+FireAll HSITC2PLDevCharacterOptions",,,设置 Horus 状态
+HSITC2PLDevHorusKnownSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_HorusKnown,"HSITC2PLDevCMD setHorus KNOWN
+FireAll HSITC2PLDevCharacterOptions",,,设置 Horus 状态
+HSITC2PLDevHorusCompletedSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_HorusCompleted,"HSITC2PLDevCMD setHorus COMPLETED
+FireAll HSITC2PLDevCharacterOptions",,,设置 Horus 状态
+HSITC2PLDevHorusBetrayedSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_HorusBetrayed,"HSITC2PLDevCMD setHorus BETRAYED
+FireAll HSITC2PLDevCharacterOptions",,,设置 Horus 状态
+HSITC2PLDevAcademyOnSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_AcademyOn,"HSITC2PLDevCMD setAcademy true
+FireAll HSITC2PLDevCharacterOptions",,,设置学院状态
+HSITC2PLDevAcademyOffSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_AcademyOff,"HSITC2PLDevCMD setAcademy false
+FireAll HSITC2PLDevCharacterOptions",,,设置学院状态
+HSITC2PLDevBranchLive,HSITC2PLDevBranchOptions,$global.isDevMode,,,1:HSI_TC2_PL_DEV_BlockadeLive:封锁判断：使用真实危机,支线状态菜单
+HSITC2PLDevBranchActive,HSITC2PLDevBranchOptions,$global.isDevMode,,,2:HSI_TC2_PL_DEV_BlockadeActive:封锁判断：模拟正在进行,支线状态菜单
+HSITC2PLDevBranchInactive,HSITC2PLDevBranchOptions,$global.isDevMode,,,3:HSI_TC2_PL_DEV_BlockadeInactive:封锁判断：模拟已经结束,支线状态菜单
+HSITC2PLDevBranchRecordDeparture,HSITC2PLDevBranchOptions,$global.isDevMode,,,4:HSI_TC2_PL_DEV_RecordDeparture:按当前状态记录出发资格,支线状态菜单
+HSITC2PLDevBranchEligible,HSITC2PLDevBranchOptions,$global.isDevMode,,,5:HSI_TC2_PL_DEV_Eligible:强制设置出发资格,支线状态菜单
+HSITC2PLDevBranchIneligible,HSITC2PLDevBranchOptions,$global.isDevMode,,,6:HSI_TC2_PL_DEV_Ineligible:清除出发资格,支线状态菜单
+HSITC2PLDevBranchWait,HSITC2PLDevBranchOptions,$global.isDevMode,,,7:HSI_TC2_PL_DEV_HearingWait:听证：刚安排、等待三天,支线状态菜单
+HSITC2PLDevBranchReady,HSITC2PLDevBranchOptions,$global.isDevMode,,,8:HSI_TC2_PL_DEV_HearingReady:听证：立即就绪,支线状态菜单
+HSITC2PLDevBranchHearingClear,HSITC2PLDevBranchOptions,$global.isDevMode,,,9:HSI_TC2_PL_DEV_HearingClear:清除听证安排,支线状态菜单
+HSITC2PLDevBranchHotel,HSITC2PLDevBranchOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_NodeHotel gray,,20:HSI_TC2_PL_DEV_NodeHotel:节点直达：酒店分流,支线状态菜单
+HSITC2PLDevBranchDinner,HSITC2PLDevBranchOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_NodeDinner gray,,21:HSI_TC2_PL_DEV_NodeDinner:节点直达：宴会开场,支线状态菜单
+HSITC2PLDevBranchHearing,HSITC2PLDevBranchOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_NodeHearing gray,,22:HSI_TC2_PL_DEV_NodeHearing:节点直达：议会询问,支线状态菜单
+HSITC2PLDevBranchCancelled,HSITC2PLDevBranchOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_NodeCancelled gray,,23:HSI_TC2_PL_DEV_NodeCancelled:节点直达：听证取消,支线状态菜单
+HSITC2PLDevBranchClear,HSITC2PLDevBranchOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_BranchClear gray,,30:HSI_TC2_PL_DEV_BranchClear:清理本支线与模拟封锁,支线状态菜单
+HSITC2PLDevBranchBack,HSITC2PLDevBranchOptions,$global.isDevMode,,,99:HSI_TC2_PL_DEV_Root:返回调试根菜单,支线状态菜单
+HSITC2PLDevBlockadeLiveSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_BlockadeLive,"HSITC2PLDevCMD setBlockadeOverride LIVE
+FireAll HSITC2PLDevBranchOptions",,,设置封锁判断
+HSITC2PLDevBlockadeActiveSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_BlockadeActive,"HSITC2PLDevCMD setBlockadeOverride ACTIVE
+FireAll HSITC2PLDevBranchOptions",,,设置封锁判断
+HSITC2PLDevBlockadeInactiveSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_BlockadeInactive,"HSITC2PLDevCMD setBlockadeOverride INACTIVE
+FireAll HSITC2PLDevBranchOptions",,,设置封锁判断
+HSITC2PLDevRecordDepartureSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_RecordDeparture,"HSITC2PLDevCMD recordDeparture
+FireAll HSITC2PLDevBranchOptions",,,记录出发资格
+HSITC2PLDevEligibleSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Eligible,"HSITC2PLDevCMD setDepartureEligible true
+FireAll HSITC2PLDevBranchOptions",,,设置出发资格
+HSITC2PLDevIneligibleSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_Ineligible,"HSITC2PLDevCMD setDepartureEligible false
+FireAll HSITC2PLDevBranchOptions",,,清除出发资格
+HSITC2PLDevHearingWaitSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_HearingWait,"HSITC2PLDevCMD setHearing WAIT
+FireAll HSITC2PLDevBranchOptions",,,设置听证等待
+HSITC2PLDevHearingReadySelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_HearingReady,"HSITC2PLDevCMD setHearing READY
+FireAll HSITC2PLDevBranchOptions",,,设置听证就绪
+HSITC2PLDevHearingClearSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_HearingClear,"HSITC2PLDevCMD setHearing CLEAR
+FireAll HSITC2PLDevBranchOptions",,,清除听证
+HSITC2PLDevNodeHotelSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_NodeHotel,"$option = HSI_TC2_OnArrival_GoToHotel 0
+FireBest DialogOptionSelected",,,直达酒店分流
+HSITC2PLDevNodeDinnerSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_NodeDinner,"$option = HSI_TC2_ShowAtDinner 0
+FireBest DialogOptionSelected",,,直达宴会
+HSITC2PLDevNodeHearingSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_NodeHearing,"$option = HSI_TC2_PL_Hearing_Start 0
+FireBest DialogOptionSelected",,,直达听证
+HSITC2PLDevNodeCancelledSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_NodeCancelled,"$option = HSI_TC2_PL_Hearing_Cancelled 0
+FireBest DialogOptionSelected",,,直达取消
+HSITC2PLDevBranchClearSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_BranchClear,"HSITC2PLDevCMD clearBranch
+FireAll HSITC2PLDevBranchOptions",,,清理支线
+HSITC2PLDevCrisisStart,HSITC2PLDevCrisisOptions,$global.isDevMode,,,1:HSI_TC2_PL_DEV_CrisisStart:创建真实联盟封锁,真实危机菜单
+HSITC2PLDevCrisisAdvance,HSITC2PLDevCrisisOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_CrisisAdvance gray,,2:HSI_TC2_PL_DEV_CrisisAdvance:快进真实封锁当前阶段,真实危机菜单
+HSITC2PLDevCrisisEnd,HSITC2PLDevCrisisOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_CrisisEnd gray,,3:HSI_TC2_PL_DEV_CrisisEnd:撤销真实封锁（不结算胜负）,真实危机菜单
+HSITC2PLDevCrisisResetLocks,HSITC2PLDevCrisisOptions,$global.isDevMode,SetOptionColor HSI_TC2_PL_DEV_CrisisResetLocks gray,,4:HSI_TC2_PL_DEV_CrisisResetLocks:清除危机胜负锁,真实危机菜单
+HSITC2PLDevCrisisBack,HSITC2PLDevCrisisOptions,$global.isDevMode,,,99:HSI_TC2_PL_DEV_Root:返回调试根菜单,真实危机菜单
+HSITC2PLDevCrisisStartSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_CrisisStart,"HSITC2PLDevCMD startRealBlockade
+FireAll HSITC2PLDevCrisisOptions",,,创建真实封锁
+HSITC2PLDevCrisisAdvanceSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_CrisisAdvance,"HSITC2PLDevCMD advanceRealBlockade
+FireAll HSITC2PLDevCrisisOptions",,,推进真实封锁
+HSITC2PLDevCrisisEndSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_CrisisEnd,"HSITC2PLDevCMD endRealBlockade
+FireAll HSITC2PLDevCrisisOptions",,,撤销真实封锁
+HSITC2PLDevCrisisResetLocksSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_CrisisResetLocks,"HSITC2PLDevCMD resetLeagueLocks
+FireAll HSITC2PLDevCrisisOptions",,,清除胜负锁
+HSITC2PLDevAuditCapture,HSITC2PLDevAuditOptions,$global.isDevMode,,,1:HSI_TC2_PL_DEV_AuditCapture:记录结局前基线,审计菜单
+HSITC2PLDevAuditRun,HSITC2PLDevAuditOptions,$global.isDevMode,,,2:HSI_TC2_PL_DEV_AuditRun:运行结局与状态机审计,审计菜单
+HSITC2PLDevAuditStatus,HSITC2PLDevAuditOptions,$global.isDevMode,,,3:HSI_TC2_PL_DEV_AuditStatus:显示完整状态,审计菜单
+HSITC2PLDevAuditBack,HSITC2PLDevAuditOptions,$global.isDevMode,,,99:HSI_TC2_PL_DEV_Root:返回调试根菜单,审计菜单
+HSITC2PLDevAuditCaptureSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_AuditCapture,"HSITC2PLDevCMD captureBaseline
+FireAll HSITC2PLDevAuditOptions",,,记录审计基线
+HSITC2PLDevAuditRunSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_AuditRun,"HSITC2PLDevCMD audit
+FireAll HSITC2PLDevAuditOptions",,,执行审计
+HSITC2PLDevAuditStatusSelected,DialogOptionSelected,$option == HSI_TC2_PL_DEV_AuditStatus,"HSITC2PLDevCMD showStatus
+FireAll HSITC2PLDevAuditOptions",,,显示审计状态
+#END TC2 联盟封锁支线 DEV 调试菜单,,,,,,
+,,,,,,
+,,,,,,
+# 圣盾安保双重入口,,,,,,
+AgeisSafetyLiaisonFirstGreeting,PickGreeting,"AgeisSafetyCMD isLiaison score:1000
+AgeisSafetyCMD isLocked
+$isPerson","AgeisSafetyCMD prepare
+FireAll AgeisSafetyLiaisonLockedPage",联络员核对了你的身份。“这里是圣盾安保。我们可以向获得授权的客户提供随行安保舰队，以及后续扩展的风险管理服务。”,,圣盾安保联络员初次介绍
+AgeisSafetyLiaisonLockedUnlockOption,AgeisSafetyLiaisonLockedPage,,,,1:HSI_AgeisSafety_Unlock:接受介绍并启用远程终端,初次介绍确认
+AgeisSafetyLiaisonLockedLeaveOption,AgeisSafetyLiaisonLockedPage,,,,99:cutCommLink:暂时不需要,初次介绍离开
+AgeisSafetyLiaisonUnlockSelected,DialogOptionSelected,$option == HSI_AgeisSafety_Unlock,"AgeisSafetyCMD unlock
+AgeisSafetyCMD prepare
+FireAll AgeisSafetyLiaisonMain",联络员将一份加密认证发送到你的终端。现在，你既可以通过任意一名圣盾安保联络员访问服务，也可以使用生涯界面上的圣盾悬浮终端。,,解锁远程悬浮球
+AgeisSafetyLiaisonGreeting,PickGreeting,"AgeisSafetyCMD isLiaison score:1000
+AgeisSafetyCMD isUnlocked
+$isPerson","AgeisSafetyCMD prepare
+FireAll AgeisSafetyLiaisonMain",联络员接通了安全线路。“圣盾安保终端已经就绪。需要查看当前服务吗？”,,已解锁后的联络员入口
+AgeisSafetyLiaisonOpenOption,AgeisSafetyLiaisonMain,,,,1:HSI_AgeisSafety_Open:打开圣盾安保界面,联络员主菜单
+AgeisSafetyLiaisonLeaveOption,AgeisSafetyLiaisonMain,,,,99:cutCommLink:结束通讯,联络员主菜单
+AgeisSafetyLiaisonOpenSelected,DialogOptionSelected,$option == HSI_AgeisSafety_Open,AgeisSafetyCMD open,,,从联络员打开主界面
+#END 圣盾安保双重入口,,,,,,
 ,,,,,,
 ,,,,,,
 ,,,,,,

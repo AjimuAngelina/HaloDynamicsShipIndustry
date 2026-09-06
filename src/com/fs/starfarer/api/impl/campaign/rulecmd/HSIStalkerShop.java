@@ -23,10 +23,14 @@ public class HSIStalkerShop extends BaseCommandPlugin{
     static {
         COMM.put(new HSISAShopComm("STK_FRG_1_1", "HSI_Scarab_Stalker", HSISAShopComm.Type.SHIP, 0, 1), 2);
         COMM.put(new HSISAShopComm("STK_FRG_1_2", "HSI_TianGuang_Stalker", HSISAShopComm.Type.SHIP, 0, 1), 2);
-        COMM.put(new HSISAShopComm("STK_DD", "HSI_Medusa_Stalker", HSISAShopComm.Type.SHIP, 0, 1), 0);
-        COMM.put(new HSISAShopComm("STK_CA", "HSI_Eagle_Stalker", HSISAShopComm.Type.SHIP, 0, 1), 0);
-        COMM.put(new HSISAShopComm("STK_BB", "HSI_Oath_Stalker", HSISAShopComm.Type.SHIP, 0, 1), 0);
-        COMM.put(new HSISAShopComm("STK_BC", "HSI_ShanYu_Stalker", HSISAShopComm.Type.SHIP, 0, 1), 0);
+        COMM.put(new HSISAShopComm("STK_DD", "HSI_Medusa_Stalker", HSISAShopComm.Type.SHIP, 0, 1,
+                "$HSI_Stalker_2_succeeded"), 0);
+        COMM.put(new HSISAShopComm("STK_CA", "HSI_Eagle_Stalker", HSISAShopComm.Type.SHIP, 0, 1,
+                "$HSI_Stalker_3_succeeded"), 0);
+        COMM.put(new HSISAShopComm("STK_BB", "HSI_Oath_Stalker", HSISAShopComm.Type.SHIP, 0, 1,
+                "$HSI_Stalker_4_succeeded"), 0);
+        COMM.put(new HSISAShopComm("STK_BC", "HSI_ShanYu_Stalker", HSISAShopComm.Type.SHIP, 0, 1,
+                "$HSI_Stalker_5_succeeded"), 0);
     }
 
     public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Misc.Token> params,
@@ -48,47 +52,28 @@ public class HSIStalkerShop extends BaseCommandPlugin{
         Iterator<HSISAShopComm> comms = COMM.keySet().iterator();
         while (comms.hasNext()) {
             HSISAShopComm c = comms.next();
-            if (global.contains("$HSISS_" + c.id)) {
-                checkUpdates(global,c);
-                int num = global.getInt("$HSISS_" + c.id);
-                if (num > 0) {
-                    switch (c.type) {
-                        case RESOURCE:
-                            cargo.addItems(CargoAPI.CargoItemType.RESOURCES, c.spec, num);
-                            break;
-                        case SHIP:
-                            cargo.addItems(CargoAPI.CargoItemType.SPECIAL, new SpecialItemData("HSISA_ShipProvider", c.spec),
-                                    num);
-                            break;
-                        case WEAPON:
-                            cargo.addItems(CargoAPI.CargoItemType.WEAPONS, c.spec, num);
-                            break;
-                        default:
-                            break;
-
-                    }
-                }
-            }else{
-                int num = COMM.get(c);
-                global.set("$HSISS_" + c.id, num);
-                checkUpdates(global,c);
-                num = global.getInt("$HSISS_" + c.id);
-                if (num > 0) {
-                    switch (c.type) {
-                        case RESOURCE:
-                            cargo.addItems(CargoAPI.CargoItemType.RESOURCES, c.spec, num);
-                            break;
-                        case SHIP:
-                            cargo.addItems(CargoAPI.CargoItemType.SPECIAL, new SpecialItemData("HSISA_ShipProvider", c.spec),
-                                    num);
-                            break;
-                        case WEAPON:
-                            cargo.addItems(CargoAPI.CargoItemType.WEAPONS, c.spec, num);
-                            break;
-                        default:
-                            break;
-
-                    }
+            if (!global.contains("$HSISS_" + c.id)) {
+                global.set("$HSISS_" + c.id, COMM.get(c));
+            }
+            checkUpdates(global, c);
+            if (!c.isUnlocked(global)) {
+                continue;
+            }
+            int num = global.getInt("$HSISS_" + c.id);
+            if (num > 0) {
+                switch (c.type) {
+                    case RESOURCE:
+                        cargo.addItems(CargoAPI.CargoItemType.RESOURCES, c.spec, num);
+                        break;
+                    case SHIP:
+                        cargo.addItems(CargoAPI.CargoItemType.SPECIAL,
+                                new SpecialItemData("HSISA_ShipProvider", c.spec), num);
+                        break;
+                    case WEAPON:
+                        cargo.addItems(CargoAPI.CargoItemType.WEAPONS, c.spec, num);
+                        break;
+                    default:
+                        break;
                 }
             }
         }
@@ -97,37 +82,37 @@ public class HSIStalkerShop extends BaseCommandPlugin{
     private void checkUpdates(MemoryAPI memory,HSISAShopComm comm){
         switch (comm.id){
             case "STK_FRG_1_1":
-                if(!memory.contains("$STK_FRG_1_1_P")&&memory.contains("$HSI_Stalker_1")&&memory.getBoolean("$HSI_Stalker_1")){
+                if(!memory.contains("$STK_FRG_1_1_P") && hasSuccessfulBounty(memory, "$HSI_Stalker_1")){
                     memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+2);
                     memory.set("$STK_FRG_1_1_P",true);
                 }
                 break;
             case "STK_FRG_1_2":
-                if(!memory.contains("$STK_FRG_1_2_P")&&memory.contains("$HSI_Stalker_1")&&memory.getBoolean("$HSI_Stalker_1")){
+                if(!memory.contains("$STK_FRG_1_2_P") && hasSuccessfulBounty(memory, "$HSI_Stalker_1")){
                     memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+2);
                     memory.set("$STK_FRG_1_2_P",true);
                 }
                 break;
             case "STK_DD":
-                if(!memory.contains("$STK_DD_P")&&memory.contains("$HSI_Stalker_2")&&memory.getBoolean("$HSI_Stalker_2")){
+                if(!memory.contains("$STK_DD_P") && hasSuccessfulBounty(memory, "$HSI_Stalker_2")){
                     memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+2);
                     memory.set("$STK_DD_P",true);
                 }
                 break;
             case "STK_CA":
-                if(!memory.contains("$STK_CA_P")&&memory.contains("$HSI_Stalker_3")&&memory.getBoolean("$HSI_Stalker_3")){
+                if(!memory.contains("$STK_CA_P") && hasSuccessfulBounty(memory, "$HSI_Stalker_3")){
                     memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+2);
                     memory.set("$STK_CA_P",true);
                 }
                 break;
             case "STK_BB":
-                if(!memory.contains("$STK_BB_P")&&memory.contains("$HSI_Stalker_4")&&memory.getBoolean("$HSI_Stalker_4")){
+                if(!memory.contains("$STK_BB_P") && hasSuccessfulBounty(memory, "$HSI_Stalker_4")){
                     memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+1);
                     memory.set("$STK_BB_P",true);
                 }
                 break;
             case "STK_BC":
-                if(!memory.contains("$STK_BC_P")&&memory.contains("$HSI_Stalker_5")&&memory.getBoolean("$HSI_Stalker_5")){
+                if(!memory.contains("$STK_BC_P") && hasSuccessfulBounty(memory, "$HSI_Stalker_5")){
                     memory.set("$HSISS_" + comm.id, memory.getInt("$HSISS_" + comm.id)+1);
                     memory.set("$STK_BC_P",true);
                 }
@@ -135,37 +120,29 @@ public class HSIStalkerShop extends BaseCommandPlugin{
         }
     }
 
+    /**
+     * Checks MagicLib's success-specific bounty memory key.
+     *
+     * The unsuffixed bounty key becomes true for failures and expiration as well,
+     * so it must not be used as a shop-unlock condition.
+     *
+     * @param memory sector-global campaign memory
+     * @param bountyKey unsuffixed Magic Bounty memory key
+     * @return {@code true} only after the bounty succeeds
+     */
+    private boolean hasSuccessfulBounty(MemoryAPI memory, String bountyKey)
+    {
+        String successKey = bountyKey + "_succeeded";
+        return memory.contains(successKey) && memory.getBoolean(successKey);
+    }
+
     public static HSISAShopComm getComm(CargoStackAPI stack) {
         Iterator<HSISAShopComm> comms = COMM.keySet().iterator();
         while (comms.hasNext()) {
             HSISAShopComm c = comms.next();
-            switch (c.type) {
-                case RESOURCE:
-                    if (stack.isCommodityStack()) {
-                        if (stack.getCommodityId().equals(c.spec)) {
-                            return c;
-                        }
-                    }
-                    break;
-                case SHIP:
-                    if (stack.isSpecialStack()) {
-                        if (stack.getSpecialDataIfSpecial().getData().equals(c.spec)) {
-                            return c;
-                        }
-                    }
-                    break;
-                case WEAPON:
-                    if (stack.isWeaponStack()) {
-                        if (stack.getWeaponSpecIfWeapon().getWeaponId().equals(c.spec)) {
-                            return c;
-                        }
-                    }
-                    break;
-                default:
-                    break;
-
+            if (c.matches(stack)) {
+                return c;
             }
-
         }
         return null;
     }
@@ -181,7 +158,10 @@ public class HSIStalkerShop extends BaseCommandPlugin{
             this.memorymap = memoryMap;
         }
 
-        private static float getValueForComm(HSISAShopComm c){
+        public static float getValueForComm(HSISAShopComm c){
+            if (c == null || c.type == null || c.spec == null) {
+                return 0;
+            }
             switch (c.type) {
                 case RESOURCE:
                     CommoditySpecAPI spec = Global.getSector().getEconomy().getCommoditySpec(c.spec);
@@ -216,25 +196,38 @@ public class HSIStalkerShop extends BaseCommandPlugin{
 
             for (CargoStackAPI stack : cargo.getStacksCopy()) {
                 HSISAShopComm c = getComm(stack);
-                if (c!=null&&sa_cr >= getValueForComm(c)* stack.getSize()) {
+                if (c == null) {
+                    Global.getLogger(HSIStalkerShop.class).warn("Ignoring an unrecognized Stalker Shop cargo stack.");
+                    continue;
+                }
+                ShipHullSpecAPI hullSpec = Global.getSettings().getHullSpec(c.spec);
+                if (hullSpec == null) {
+                    Global.getLogger(HSIStalkerShop.class).warn(
+                            "Ignoring a Stalker Shop entry with a missing hull spec: " + c.spec);
+                    continue;
+                }
+                float totalValue = getValueForComm(c) * stack.getSize();
+                if (sa_cr >= totalValue) {
                     TextPanelAPI text = dialog.getTextPanel();
                     text.setFontSmallInsignia();
-                    String str = Misc.getDGSCredits(getValueForComm(c) * stack.getSize());
+                    String str = Misc.getDGSCredits(totalValue);
                     text.addParagraph("- " + str + "", Misc.getNegativeHighlightColor());
                     text.highlightInLastPara(Misc.getHighlightColor(), str);
                     text.setFontInsignia();
                     //cargo1.addFromStack(stack);
-                    ShipVariantAPI v = Global.getSettings().createEmptyVariant(c.spec+"_hull",Global.getSettings().getHullSpec(c.spec));
+                    ShipVariantAPI v = Global.getSettings().createEmptyVariant(c.spec+"_hull", hullSpec);
                     for(int i = 0;i<stack.getSize();i++){
-                        Global.getSector().getPlayerFleet().getFleetData().addFleetMember(Global.getFactory().createFleetMember(FleetMemberType.SHIP,v));
+                        Global.getSector().getPlayerFleet().getFleetData().addFleetMember(
+                                Global.getFactory().createFleetMember(FleetMemberType.SHIP,v));
                         AddRemoveCommodity.addFleetMemberGainText(v,text);
                     }
-                    Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(stack.getSize()*getValueForComm(c));
-                }
+                    Global.getSector().getPlayerFleet().getCargo().getCredits().subtract(totalValue);
+                    sa_cr -= totalValue;
 
                     int num = Global.getSector().getMemoryWithoutUpdate().getInt("$HSISS_" + c.id);
-                    Global.getSector().getMemoryWithoutUpdate().set("$HSISS_" + c.id, num-(int)(stack.getSize()));
-
+                    Global.getSector().getMemoryWithoutUpdate().set("$HSISS_" + c.id,
+                            num-(int)(stack.getSize()));
+                }
             }
             FireAll.fire(null, dialog, memorymap, "PopulateOptions");
         }

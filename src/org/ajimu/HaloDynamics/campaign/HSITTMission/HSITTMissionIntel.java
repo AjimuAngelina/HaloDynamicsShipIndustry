@@ -4,6 +4,7 @@ import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
+import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithSearch;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
@@ -12,6 +13,18 @@ import org.ajimu.HaloDynamics.kit.HSII18nUtil;
 import java.awt.*;
 
 public class HSITTMissionIntel extends HubMissionWithSearch {
+
+    /** Global reference owning the one live peace mission. */
+    public static final String REFERENCE_KEY = "$HSITTMission_ref";
+
+    /** Persistent flag indicating that the peace mission was offered and accepted. */
+    public static final String STARTED_KEY = "$HSI_TTMission_Start";
+
+    /** Persistent flag indicating that the scripted combat was completed. */
+    public static final String COMBAT_FINISHED_KEY = "$HSI_TTMission_Combat_Finished";
+
+    /** Persistent flag indicating that the complete peace-mission story was finished. */
+    public static final String FINISHED_KEY = "$HSI_TTMission_Finished";
 
     public static float MISSION_DAYS = 120f;
 
@@ -38,7 +51,7 @@ public class HSITTMissionIntel extends HubMissionWithSearch {
 
         addFailureStages(Stage.NO_ENGAGE_END);
 
-        if (!setGlobalReference("$HSITTMission_ref")) {
+        if (!setGlobalReference(REFERENCE_KEY)) {
             return false;
         }
 
@@ -50,12 +63,38 @@ public class HSITTMissionIntel extends HubMissionWithSearch {
 
         makeImportant(culann, "$HSI_TTMission_Visit", Stage.MISSION_START);
 
-        setStageOnGlobalFlag(Stage.END, "$HSI_TTMission_Finished");
-
-        setStageOnGlobalFlag(Stage.NO_ENGAGE_END, "$HSI_TTMission_Finished");
+        // FINISHED_KEY is written permanently by the final rules scene. A normal
+        // setStageOnGlobalFlag() connection would erase it during mission cleanup.
+        setStageOnCustomCondition(Stage.END, new GlobalBooleanChecker(FINISHED_KEY));
 
         setTimeLimit(Stage.NO_ENGAGE_END, MISSION_DAYS, null);
 
+        return true;
+    }
+
+    /**
+     * Restores the permanent completion flag removed by older mission cleanup.
+     *
+     * The old implementation could only lose FINISHED_KEY after the battle had completed and
+     * the mission reference had been released. Keeping the active-reference check prevents a
+     * save made during the final conversation from being completed prematurely.
+     *
+     * @return true when this call restored the permanent completion flag
+     */
+    public static boolean repairLegacyCompletionFlag()
+    {
+        if (Global.getSector() == null) return false;
+
+        MemoryAPI memory = Global.getSector().getMemoryWithoutUpdate();
+        if (memory.getBoolean(FINISHED_KEY)
+                || !memory.getBoolean(STARTED_KEY)
+                || !memory.getBoolean(COMBAT_FINISHED_KEY)
+                || memory.contains(REFERENCE_KEY))
+        {
+            return false;
+        }
+
+        memory.set(FINISHED_KEY, true);
         return true;
     }
 

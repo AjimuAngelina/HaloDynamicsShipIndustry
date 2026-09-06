@@ -1235,7 +1235,7 @@ public class HSIHPSIDLevelIntel extends BaseEventIntel implements FleetEventList
     }
 
     public void reportEconomyTick(int iterIndex) {
-        if (Global.getSector().getFaction("HSI") == null)
+        if (Global.getSector().getFaction("HSI") == null||isHidden())
             return;
         int credits = computeCreditsPerTick();
 
@@ -1250,38 +1250,39 @@ public class HSIHPSIDLevelIntel extends BaseEventIntel implements FleetEventList
     }
 
     public FDNode getMonthlyReportNode() {
-        MonthlyReport report = SharedData.getData().getCurrentReport();
-        FDNode marketsNode = report.getNode(MonthlyReport.EXPORTS);
-        if (marketsNode.name == null) {
-            marketsNode.name = "Exports";
-            marketsNode.custom = MonthlyReport.EXPORTS;
-            marketsNode.tooltipCreator = report.getMonthlyReportTooltip();
-        }
+            MonthlyReport report = SharedData.getData().getCurrentReport();
+            FDNode marketsNode = report.getNode(MonthlyReport.EXPORTS);
+            if (marketsNode.name == null) {
+                marketsNode.name = "Exports";
+                marketsNode.custom = MonthlyReport.EXPORTS;
+                marketsNode.tooltipCreator = report.getMonthlyReportTooltip();
+            }
 
-        FDNode paymentNode = report.getNode(marketsNode, "HPSIDTrade");
-        paymentNode.name = "HPSID" + HSII18nUtil.getCampaignString("HPSIDStageSeniorCoopHL2");
-        // paymentNode.upkeep += payment;
-        // paymentNode.icon = Global.getSettings().getSpriteName("income_report",
-        // "generic_expense");
-        paymentNode.icon = Global.getSector().getFaction("HSI").getCrest();
+            FDNode paymentNode = report.getNode(marketsNode, "HPSIDTrade");
+            paymentNode.name = "HPSID" + HSII18nUtil.getCampaignString("HPSIDStageSeniorCoopHL2");
+            // paymentNode.upkeep += payment;
+            // paymentNode.icon = Global.getSettings().getSpriteName("income_report",
+            // "generic_expense");
+            paymentNode.icon = Global.getSector().getFaction("HSI").getCrest();
 
-        if (paymentNode.tooltipCreator == null) {
-            paymentNode.tooltipCreator = new TooltipCreator() {
-                public boolean isTooltipExpandable(Object tooltipParam) {
-                    return false;
-                }
+            if (paymentNode.tooltipCreator == null) {
+                paymentNode.tooltipCreator = new TooltipCreator() {
+                    public boolean isTooltipExpandable(Object tooltipParam) {
+                        return false;
+                    }
 
-                public float getTooltipWidth(Object tooltipParam) {
-                    return 450;
-                }
+                    public float getTooltipWidth(Object tooltipParam) {
+                        return 450;
+                    }
 
-                public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, Object tooltipParam) {
-                    tooltip.addPara(HSII18nUtil.getCampaignString("HPSIDFNDesc"), 0f);
-                }
-            };
-        }
+                    public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, Object tooltipParam) {
+                        tooltip.addPara(HSII18nUtil.getCampaignString("HPSIDFNDesc"), 0f);
+                    }
+                };
+            }
 
-        return paymentNode;
+            return paymentNode;
+
     }
 
     public int computeCreditsPerMonth() {

@@ -70,7 +70,7 @@ public class HSIEchoActivator extends MagicSubsystem {
                 shieldAboutToGet+=allyShield.getShield().getCurrent()*RATIO;
             }
         }
-        if((shield.getShield().getShieldLevel()<=0.5f&&shieldAboutToGet>0)||(shieldAboutToGet>=1500)){
+        if((shield.getShield().getExtraShieldCap()-shield.getShield().getExtra()>=1000&&shield.getShield().getShieldLevel()<=0.5f&&shieldAboutToGet>0)||(shieldAboutToGet>=1500)){
             shouldDo = true;
         }
         return shouldDo;
@@ -85,7 +85,7 @@ public class HSIEchoActivator extends MagicSubsystem {
                 shieldAboutToGet+=allyShield.getShield().getCurrent()*RATIO;
             }
         }
-        shield.getShield().setExtra(shield.getShield().getExtra()+shieldAboutToGet);
+        shield.getShield().addExtraShield(shieldAboutToGet);
     }
 
     public static final Color JITTER_COLOR = new Color(25, 171, 224, 55);

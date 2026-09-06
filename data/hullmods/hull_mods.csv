@@ -1,5 +1,12 @@
 name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hiddenEverywhere,cost_frigate,cost_dest,cost_cruiser,cost_capital,script,desc,short,sModDesc,sprite
 #unique bulitin#,,,,,,,,,,,,,,,,,,,
+圣怒-先进火炮系统,HSI_NevrielAdvancedArtillery,4,,光环动力舰船工业,"special,no_drop,no_drop_salvage",,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.Nevriel.NevrielAdvancedArtillerySystem,允许在整备界面为内置的圣怒火炮配置专属升级。升级会占用相应装配点。,圣怒升级,,graphics/weapons/HSI_Wrath_turret_base.png
+圣怒升级-火控增强,HSI_NevrielUpgrade_FireControl,4,,光环动力舰船工业,"special,no_drop,no_drop_salvage",,0,,TRUE,TRUE,24,24,24,24,org.ajimu.HaloDynamics.hullmods.Nevriel.NevrielUpgradeHullMod,,,,
+圣怒升级-电弧诱发,HSI_NevrielUpgrade_ArcInduction,4,,光环动力舰船工业,"special,no_drop,no_drop_salvage",,0,,TRUE,TRUE,12,12,12,12,org.ajimu.HaloDynamics.hullmods.Nevriel.NevrielUpgradeHullMod,,,,
+圣怒升级-超重弹头,HSI_NevrielUpgrade_SuperheavyWarhead,4,,光环动力舰船工业,"special,no_drop,no_drop_salvage",,0,,TRUE,TRUE,9,9,9,9,org.ajimu.HaloDynamics.hullmods.Nevriel.NevrielUpgradeHullMod,,,,
+圣怒升级-防空弹药,HSI_NevrielUpgrade_FlakAmmunition,4,,光环动力舰船工业,"special,no_drop,no_drop_salvage",,0,,TRUE,TRUE,3,3,3,3,org.ajimu.HaloDynamics.hullmods.Nevriel.NevrielUpgradeHullMod,,,,
+圣怒升级-双发速射,HSI_NevrielUpgrade_DoubleTap,4,,光环动力舰船工业,"special,no_drop,no_drop_salvage",,0,,TRUE,TRUE,12,12,12,12,org.ajimu.HaloDynamics.hullmods.Nevriel.NevrielUpgradeHullMod,,,,
+圣怒升级-蓄能射击,HSI_NevrielUpgrade_ChargedShot,4,,光环动力舰船工业,"special,no_drop,no_drop_salvage",,0,,TRUE,TRUE,12,12,12,12,org.ajimu.HaloDynamics.hullmods.Nevriel.NevrielUpgradeHullMod,,,,
 轻型炮塔套件,HSI_LightTurret,2,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,0,,TRUE,TRUE,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSILightTurret,,,,
 重型炮塔套件,HSI_HeavyTurret,2,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,0,,TRUE,TRUE,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIHeavyTurret,,,,
 涡轮聚焦,HSI_TurboFocus,2,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSITurboFocus,涡轮炮射程增加 %s 。征服者涡轮炮的射程与舰船上射程最长的非导弹武器保持一致，此效果无法超过1000。,,,graphics/icons/hullmods/HSI_TurboFocus.png
@@ -50,7 +57,7 @@ E.G.O,HSI_EGO,2,0,光环动力L部门,"special, no_drop, no_drop_salvage",,,,TRU
 链路屏障架构,HSI_ShieldLinkFrame,2,0,光环动力舰船工业,"special, no_drop, no_drop_salvage",,,,TRUE,TRUE,0,0,0,0,org.ajimu.HaloDynamics.hullmods.ShieldMod.HSIShieldLinkFrame,为小型舰船设计的链接屏障架构。允许周围约 %s 范围内的携带此架构的友方舰船相互补充屏障，此速度为较低一方恢复速度的 %s。,,,graphics/icons/hullmods/HSI_ShieldLinkFrame.png
 近卫第三舰队,HSI_GuardFleet3,2,0,,"special, no_drop, no_drop_salvage",,,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIGuardFleet3,免受日冕造成的效果影响。超空间航速提高 %s 。,,,graphics/icons/hullmods/HSI_GuardFleet3.png
 追猎者,HSI_Stalker,2,0,,"special, no_drop, no_drop_salvage",,,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIAvangers,"安装了特别设置的子系统，武器射程超过 %s 的部分大幅度降低，提高 %s 屏障恢复率，幅能耗散变为 %s 倍，可以在任何情况下激活零幅能加速。
-副作用导致屏障容量降低 %s ，峰值时间降低 %s ，无法进行主动排幅。部署点提高 %s 。
+副作用导致屏障容量降低 %s ，峰值时间降低 %s ，无法进行主动排幅，在战斗中，武器和引擎可能在高压下损坏。部署点提高 %s 。
 不与 %s 兼容。",,,graphics/icons/hullmods/HSI_Avangers.png
 精锐铸造,HSI_EliteForge,2,0,光环动力舰船工业,"special, no_drop, no_drop_salvage",,,,TRUE,TRUE,0,0,0,0,org.ajimu.HaloDynamics.hullmods.ShieldMod.HSIEliteForge,使用新锐技术生产的精锐舰船。配有更好的屏障系统，提高 %s 屏障容量和 %s 屏障恢复速度。屏障受击时产生的幅能降低 %s 。,,,graphics/icons/hullmods/HSI_ShieldLinkFrame.png
 近卫第一舰队,HSI_GuardFleet1,2,0,,"special, no_drop, no_drop_salvage",,,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIGuardFleet1,最大航速提高 %s ，机动性提高 %s 。,,,graphics/icons/hullmods/HSI_GuardFleet3.png
@@ -150,11 +157,13 @@ V排效果,HSI_SpecialVent,2,,光环动力舰船工业,"special, no_drop, no_dro
 变体引擎,HSI_AlternativeEngine,2,,光环动力舰船工业,"special,req_spaceport,no_drop, no_drop_salvage",,0,,TRUE,TRUE,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIAlternativeEngine,渲染特效。,,,
 俄耳甫斯调整,HSI_OrpheusMod,2,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,0,,TRUE,TRUE,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIOrpheusMod,,,,
 赛琳调整,HSI_CellinMod,2,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,0,,TRUE,TRUE,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSICellinMod,,,,
+特殊入场效果,HSI_CinematicEntrance,2,,光环动力舰船工业,"special, no_drop, no_drop_salvage",,0,,TRUE,TRUE,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSICinematicEntrance,,,,
+,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,
 冒险模式投影,HSI_AdventureEnemy,2,0,群星竞技场,"special, no_drop, no_drop_salvage",,0,,TRUE,TRUE,0,0,0,0,org.ajimu.HaloDynamics.hullmods.HSIAdventureEnemy,猎杀时刻？,,,
 ,,,,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,,,,
-,,,,,,,,,,,,,,,,,,,
+#Others#,,,,,,,,,,,,,,,,,,,
+恐怖之云,HSI_FearCloudHullMod,4,0,未知,hide_in_codex,,0,,TRUE,,0,0,0,0,org.ajimu.HaloDynamics.hullmods.FearCloud.FearCloudHullMod,这些诡异的存在以群居形式存在，只有所有成员死去才会彻底消失。小心不要被缠上了。,,,
 ,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,

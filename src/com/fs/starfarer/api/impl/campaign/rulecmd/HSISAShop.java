@@ -22,6 +22,8 @@ public class HSISAShop extends BaseCommandPlugin {
         COMM.put(new HSISAShopComm("DAYTIME","HSI_DayTime_wing",Type.FIGHTER,5,1),1);
         COMM.put(new HSISAShopComm("AB", "HWI_ArcBlaster", Type.WEAPON, 2, 1), 1);
         COMM.put(new HSISAShopComm("FakeStar","HSI_FakeStar",Type.SPECIAL,2,1),1);
+        // Level unlock: new HSISAShopComm(..., "$HSISALevelTraining", 5)
+        // Combined unlock: new HSISAShopComm(..., "$HSI_TTMission_Finished", "$HSISALevelHard", 10)
         //COMM.put(new HSISAShopComm("Apostle", "HSI_Apostle", Type.SHIP, 0, 1,"$HSI_TTMission_Finished"), 1);
     }
 
@@ -44,10 +46,8 @@ public class HSISAShop extends BaseCommandPlugin {
         Iterator<HSISAShopComm> comms = COMM.keySet().iterator();
         while (comms.hasNext()) {
             HSISAShopComm c = comms.next();
-            if(!Objects.equals(c.globalFlag, "NAN")){
-                if(!global.contains(c.globalFlag)){
-                    continue;
-                }
+            if (!c.isUnlocked(global)) {
+                continue;
             }
             if (global.contains("$HSISA_" + c.id)) {
                 int num = global.getInt("$HSISA_" + c.id);
@@ -93,7 +93,7 @@ public class HSISAShop extends BaseCommandPlugin {
                             cargo.addItems(CargoItemType.FIGHTER_CHIP,c.spec,num);
                             break;
                         case SPECIAL:
-                            cargo.addItems(CargoItemType.SPECIAL,new SpecialItemData("HSI_FakeStar",null),num);
+                            cargo.addItems(CargoItemType.SPECIAL,new SpecialItemData(c.spec,null),num);
                             break;
                         default:
                             break;
@@ -108,45 +108,9 @@ public class HSISAShop extends BaseCommandPlugin {
         Iterator<HSISAShopComm> comms = COMM.keySet().iterator();
         while (comms.hasNext()) {
             HSISAShopComm c = comms.next();
-            switch (c.type) {
-                case RESOURCE:
-                    if (stack.isCommodityStack()) {
-                        if (stack.getCommodityId().equals(c.spec)) {
-                            return c;
-                        }
-                    }
-                    break;
-                case SHIP:
-                    if (stack.isSpecialStack()) {
-                        if (stack.getSpecialDataIfSpecial().getData().equals(c.spec)) {
-                            return c;
-                        }
-                    }
-                    break;
-                case WEAPON:
-                    if (stack.isWeaponStack()) {
-                        if (stack.getWeaponSpecIfWeapon().getWeaponId().equals(c.spec)) {
-                            return c;
-                        }
-                    }
-                    break;
-                case FIGHTER:
-                    if (stack.isFighterWingStack()) {
-                        if (stack.getFighterWingSpecIfWing().getId().equals(c.spec)) {
-                            return c;
-                        }
-                    }
-                case SPECIAL:
-                    if(stack.isSpecialStack()){
-                        if(stack.getCommodityId().equals(c.spec)){
-                            return c;
-                        }
-                    }
-                default:
-                    break;
-
+            if (c.matches(stack)) {
+                return c;
             }
-
         }
         return null;
     }

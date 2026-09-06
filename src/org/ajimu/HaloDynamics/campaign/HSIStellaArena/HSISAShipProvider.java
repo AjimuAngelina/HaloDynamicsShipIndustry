@@ -11,6 +11,7 @@ import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.impl.campaign.rulecmd.HSISAShop;
 import com.fs.starfarer.api.impl.campaign.rulecmd.HSISAShopComm;
+import com.fs.starfarer.api.impl.campaign.rulecmd.HSIStalkerShop;
 import com.fs.starfarer.api.loading.Description;
 import com.fs.starfarer.api.loading.Description.Type;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
@@ -21,16 +22,23 @@ import org.ajimu.HaloDynamics.kit.HSII18nUtil;
 public class HSISAShipProvider extends BaseSpecialItemPlugin {
 
     public void performRightClickAction() {
-        String param = stack.getSpecialDataIfSpecial().getData();
-        if (Global.getSector() != null && Global.getSector().getPlayerFleet() != null) {
+        String param = getHullId();
+        ShipHullSpecAPI hullSpec = getHullSpec();
+        if (param != null && hullSpec != null && Global.getSector() != null
+                && Global.getSector().getPlayerFleet() != null) {
             final FleetMemberAPI ship = Global.getFactory().createFleetMember(FleetMemberType.SHIP,
-                    Global.getSettings().createEmptyVariant(param + "_hull", Global.getSettings().getHullSpec(param)));
+                    Global.getSettings().createEmptyVariant(param + "_hull", hullSpec));
             Global.getSector().getPlayerFleet().getFleetData().addFleetMember(ship);
         }
     }
 
     public boolean hasRightClickAction() {
-        return true;
+        return getHullSpec() != null;
+    }
+
+    @Override
+    public boolean shouldRemoveOnRightClickAction() {
+        return getHullSpec() != null;
     }
 
     @Override
@@ -48,7 +56,10 @@ public class HSISAShipProvider extends BaseSpecialItemPlugin {
         float brX = cx + 15f;
         float brY = cy - 18f;
 
-        String hullId = stack.getSpecialDataIfSpecial().getData();
+        String hullId = getHullId();
+        if (hullId == null || getHullSpec() == null || Global.getSector() == null) {
+            return;
+        }
 
         boolean known = Global.getSector().getPlayerFaction().knowsShip(hullId);
 
@@ -82,7 +93,7 @@ public class HSISAShipProvider extends BaseSpecialItemPlugin {
 
     @Override
     public String getName() {
-        ShipHullSpecAPI ship = Global.getSettings().getHullSpec(stack.getSpecialDataIfSpecial().getData());
+        ShipHullSpecAPI ship = getHullSpec();
         if (ship != null) {
             // return ship.getHullName() + " Blueprint";
             return ship.getNameWithDesignationWithDashClass() + super.getName();
@@ -92,18 +103,24 @@ public class HSISAShipProvider extends BaseSpecialItemPlugin {
 
     @Override
     public String getDesignType() {
-        ShipHullSpecAPI ship = Global.getSettings().getHullSpec(stack.getSpecialDataIfSpecial().getData());
+        ShipHullSpecAPI ship = getHullSpec();
         if (ship != null) {
             return ship.getManufacturer();
         }
-        return null;
+        return super.getDesignType();
     }
 
     @Override
     public void createTooltip(TooltipMakerAPI tooltip, boolean expanded, CargoTransferHandlerAPI transferHandler,
             Object stackSource) {
-        ShipHullSpecAPI ship = Global.getSettings().getHullSpec(stack.getSpecialDataIfSpecial().getData());
+        ShipHullSpecAPI ship = getHullSpec();
         super.createTooltip(tooltip, expanded, transferHandler, stackSource);
+
+        if (ship == null) {
+            Global.getLogger(HSISAShipProvider.class).warn(
+                    "Unable to create a ship-provider tooltip: hull spec is missing.");
+            return;
+        }
 
         float pad = 3f;
         float opad = 10f;
@@ -113,24 +130,92 @@ public class HSISAShipProvider extends BaseSpecialItemPlugin {
         Color b = Misc.getButtonTextColor();
         b = Misc.getPositiveHighlightColor();
 
-        String hullId = stack.getSpecialDataIfSpecial().getData();
-        // boolean known = Global.getSector().getPlayerFaction().knowsShip(hullId);
-        Description desc = Global.getSettings().getDescription(ship.getDescriptionId(), Type.SHIP);
+        Description desc = getShipDescription(ship);
 
         String prefix = "";
-        if (ship.getDescriptionPrefix() != null) {
+        if (ship.getDescriptionPrefix() != null && !ship.getDescriptionPrefix().trim().isEmpty()) {
             prefix = ship.getDescriptionPrefix() + "\n\n";
         }
-        tooltip.addPara(prefix + desc.getText1FirstPara(), opad);
+        String description = "";
+        if (desc != null && desc.hasText1()) {
+            description = desc.getText1FirstPara();
+        }
+        if (!prefix.isEmpty() || !description.isEmpty()) {
+            tooltip.addPara(prefix + description, opad);
+        }
 
         HSISAShopComm comm = HSISAShop.getComm(stack);
+        if (comm != null) {
+            tooltip.addPara(HSII18nUtil.getCampaignString("HSISAShipProviderCost")
+                    + String.format("%.1f", (float) comm.cost), opad);
+            tooltip.addPara(HSII18nUtil.getCampaignString("HSISAShipProviderRightClick"), b, opad);
+        } else {
+            HSISAShopComm stalkerComm = HSIStalkerShop.getComm(stack);
+            if (stalkerComm != null) {
+                tooltip.addPara(HSII18nUtil.getCampaignString("HSIStalkerShipProviderCost"), opad,
+                        Misc.getHighlightColor(),
+                        Misc.getDGSCredits(HSIStalkerShop.HSIStalkerShopListener.getValueForComm(stalkerComm)));
+            }
+        }
+    }
 
-        float cost = 0;
-        if(comm!=null) cost = comm.cost;
+    /**
+     * Returns the hull identifier stored in this special-item stack.
+     *
+     * @return hull identifier, or {@code null} for an incomplete stack
+     */
+    private String getHullId()
+    {
+        if (stack == null || !stack.isSpecialStack() || stack.getSpecialDataIfSpecial() == null)
+        {
+            return null;
+        }
+        return stack.getSpecialDataIfSpecial().getData();
+    }
 
-        tooltip.addPara(HSII18nUtil.getCampaignString("HSISAShipProviderCost")+String.format("%.1f", cost), opad);
+    /**
+     * Resolves this provider's hull specification without exposing nullable stack data.
+     *
+     * @return configured hull specification, or {@code null} when unavailable
+     */
+    private ShipHullSpecAPI getHullSpec()
+    {
+        String hullId = getHullId();
+        if (hullId == null || hullId.trim().isEmpty())
+        {
+            return null;
+        }
+        return Global.getSettings().getHullSpec(hullId);
+    }
 
-        tooltip.addPara(HSII18nUtil.getCampaignString("HSISAShipProviderRightClick"), b, opad);
+    /**
+     * Resolves a ship description, falling back from a skin to its base hull.
+     *
+     * @param ship hull specification displayed by the provider
+     * @return usable ship description, or {@code null} when neither hull defines one
+     */
+    private Description getShipDescription(ShipHullSpecAPI ship)
+    {
+        Description description = null;
+        if (ship.getDescriptionId() != null)
+        {
+            description = Global.getSettings().getDescription(ship.getDescriptionId(), Type.SHIP);
+        }
+        if (description != null && description.hasText1())
+        {
+            return description;
+        }
+
+        ShipHullSpecAPI baseHull = ship.getBaseHull();
+        if (baseHull != null && baseHull != ship && baseHull.getDescriptionId() != null)
+        {
+            Description baseDescription = Global.getSettings().getDescription(baseHull.getDescriptionId(), Type.SHIP);
+            if (baseDescription != null && baseDescription.hasText1())
+            {
+                return baseDescription;
+            }
+        }
+        return description;
     }
 
 }

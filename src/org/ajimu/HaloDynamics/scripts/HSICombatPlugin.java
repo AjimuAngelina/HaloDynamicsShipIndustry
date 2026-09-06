@@ -68,7 +68,9 @@ public class HSICombatPlugin extends BaseEveryFrameCombatPlugin {
     @Override
     public void advance(float amount, List<InputEventAPI> events) {
         if(!isFocusing) drawFullUI();
-        if(forceFullAssault){
+        boolean waveAdmiralActive = Boolean.TRUE.equals(
+                Global.getCombatEngine().getCustomData().get(HSIAdmiralAIPlugin.ACTIVE_KEY));
+        if(forceFullAssault && !waveAdmiralActive){
             CombatFleetManagerAPI cfM = Global.getCombatEngine().getFleetManager(FleetSide.ENEMY);
             //cfM.setAdmiralAI(new HSIAdmiralAIPlugin());
             cfM.setCanForceShipsToEngageWhenBattleClearlyLost(true);
@@ -78,7 +80,7 @@ public class HSICombatPlugin extends BaseEveryFrameCombatPlugin {
             ctM.setPreventFullRetreat(true);
         }
 
-        if(!LifeDeployedInEnemy){
+        if(!LifeDeployedInEnemy && !waveAdmiralActive){
             CombatFleetManagerAPI cfM = Global.getCombatEngine().getFleetManager(FleetSide.ENEMY);
             for (FleetMemberAPI rfm:cfM.getReservesCopy()){
                 if(rfm.getHullSpec().getBaseHullId().equals("HSI_Life")){
@@ -110,7 +112,8 @@ public class HSICombatPlugin extends BaseEveryFrameCombatPlugin {
         }
 
         if(bossProtection){
-            if(Global.getCombatEngine().getFleetManager(FleetSide.ENEMY).getMaxStrength()<240){
+            if(!waveAdmiralActive
+                    && Global.getCombatEngine().getFleetManager(FleetSide.ENEMY).getMaxStrength()<240){
                 Global.getCombatEngine().getFleetManager(FleetSide.ENEMY).setMaxStrength(240);
             }
             Global.getCombatEngine().getContext().getPlayerFleet().getMemoryWithoutUpdate().set("$HSI_BlockRepair",true,1f);
